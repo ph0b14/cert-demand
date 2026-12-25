@@ -319,13 +319,24 @@ html[data-theme='dark'] :is(.lg-hero, .lg-toolbar, .lg-sheet, .lg-drawer) {
 }
 
 /* ---------- Demand tracker ---------- */
+/*
+ * The bar hue is the blog's own accent (--phk-acc, #7fb0ff), not a colour of
+ * this site's own choosing: a reader moving from the blog to here should not
+ * feel they have left. The published accent is too light to use raw for a
+ * large filled mark, so each mode uses the nearest step that sits inside the
+ * validated lightness band for its surface.
+ *
+ * Both checked with the palette validator against the surfaces they actually
+ * sit on (#f5f6f8 light, #0c0d10 dark): lightness band, chroma floor and
+ * contrast all pass. Re-run it before changing either value.
+ */
 .viz {
-  --viz-bar: #ab3a5e;
-  --viz-bar-soft: color-mix(in srgb, #ab3a5e 22%, transparent);
+  --viz-bar: #2563ad;
+  --viz-bar-soft: color-mix(in srgb, #2563ad 22%, transparent);
 }
 html[data-theme='dark'] .viz {
-  --viz-bar: #cf6b86;
-  --viz-bar-soft: color-mix(in srgb, #cf6b86 20%, transparent);
+  --viz-bar: #5b92e8;
+  --viz-bar-soft: color-mix(in srgb, #5b92e8 20%, transparent);
 }
 .viz-mono {
   font-family: var(--monoFont);

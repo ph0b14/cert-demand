@@ -48,8 +48,8 @@ const title = 'Certification demand by role — Australia'
 const description = 'Which security certifications Australian employers ask for, by role.'
 ---
 
-<Base title={title} description={description} noindex>
-  <SubNav current="demand" />
+<Base title={title} description={description}>
+  <SubNav current="roles" />
   <main class="viz mx-auto max-w-[1600px] px-3 pb-16 sm:px-4">
     <header class="lg-hero mt-4">
       <div class="flex flex-wrap items-start justify-between gap-4">
@@ -58,14 +58,6 @@ const description = 'Which security certifications Australian employers ask for,
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-dim)]">
             Counted from job postings read one at a time. Nothing here is estimated.
           </p>
-          <nav class="mt-3 flex gap-1.5 text-xs">
-            <a href="/demand/certifications/" class="lg-btn inline-block px-3 py-1.5">
-              Certifications
-            </a>
-            <span
-              class="lg-btn inline-block px-3 py-1.5 font-semibold"
-              style="outline: 1.5px solid var(--color-ink-faint)">By role</span>
-          </nav>
         </div>
         <div class="shrink-0">
           <label
