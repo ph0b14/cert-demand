@@ -1,0 +1,227 @@
+{
+  "$comment": "Role, band and country taxonomy for the demand tracker. Structure, not data: counts come from data/demand/<country>/postings.json. Role ids match roadmap domain ids wherever the two line up, including the separate forensics and incident-response roles.",
+  "bands": [
+    {
+      "id": "offensive",
+      "label": "Offensive"
+    },
+    {
+      "id": "defensive",
+      "label": "Defensive"
+    },
+    {
+      "id": "platform",
+      "label": "Platform & Build"
+    },
+    {
+      "id": "grc",
+      "label": "Governance, Risk & Compliance"
+    },
+    {
+      "id": "specialist",
+      "label": "Specialist"
+    }
+  ],
+  "roles": [
+    {
+      "id": "pentest-role",
+      "label": "Penetration Tester",
+      "band": "offensive",
+      "blurb": "Network, infrastructure and mobile assessment."
+    },
+    {
+      "id": "redteam",
+      "label": "Red Team Operator",
+      "band": "offensive",
+      "blurb": "Adversary simulation and purple teaming."
+    },
+    {
+      "id": "appsec-role",
+      "label": "Application Security Engineer",
+      "band": "offensive",
+      "blurb": "Code review, threat modelling, web and API testing."
+    },
+    {
+      "id": "consultant",
+      "label": "Security Consultant",
+      "band": "offensive",
+      "blurb": "Generalist advisory and assessment delivery. A very large AU category."
+    },
+    {
+      "id": "soc-role",
+      "label": "SOC Analyst",
+      "band": "defensive",
+      "blurb": "Triage and monitoring, L1 through L3."
+    },
+    {
+      "id": "detection",
+      "label": "Detection Engineer",
+      "band": "defensive",
+      "blurb": "Rule authoring, SIEM content, coverage mapping."
+    },
+    {
+      "id": "incident-response",
+      "label": "Incident Response",
+      "band": "defensive",
+      "blurb": "Containment, eradication and recovery. The larger half of what AU ads call DFIR."
+    },
+    {
+      "id": "forensics",
+      "label": "Digital Forensics",
+      "band": "defensive",
+      "blurb": "Evidence handling and artifact analysis. Skews government and law enforcement."
+    },
+    {
+      "id": "cti",
+      "label": "Threat Intelligence Analyst",
+      "band": "defensive",
+      "blurb": "CTI production and adversary tracking."
+    },
+    {
+      "id": "hunter",
+      "label": "Threat Hunter",
+      "band": "defensive",
+      "blurb": "Hypothesis-driven hunting."
+    },
+    {
+      "id": "malware-role",
+      "label": "Malware Analyst",
+      "band": "defensive",
+      "blurb": "Reverse engineering. A genuinely thin AU market."
+    },
+    {
+      "id": "sec-eng",
+      "label": "Security Engineer",
+      "band": "platform",
+      "blurb": "The largest single AU title. Very broad."
+    },
+    {
+      "id": "cloud-eng",
+      "label": "Cloud Security Engineer",
+      "band": "platform",
+      "blurb": "AWS, Azure and GCP posture and controls."
+    },
+    {
+      "id": "iam",
+      "label": "IAM Engineer",
+      "band": "platform",
+      "blurb": "Identity platform engineering: Entra, Okta, PAM."
+    },
+    {
+      "id": "devsecops",
+      "label": "DevSecOps Engineer",
+      "band": "platform",
+      "blurb": "Pipeline and supply-chain security."
+    },
+    {
+      "id": "architect",
+      "label": "Security Architect",
+      "band": "platform",
+      "blurb": "Enterprise and solution architecture."
+    },
+    {
+      "id": "grc-analyst",
+      "label": "GRC Analyst",
+      "band": "grc",
+      "blurb": "Control assurance, policy, framework alignment."
+    },
+    {
+      "id": "risk",
+      "label": "Security Risk & Compliance",
+      "band": "grc",
+      "blurb": "Risk assessment and regulatory compliance."
+    },
+    {
+      "id": "irap",
+      "label": "IRAP Assessor & Gov Assurance",
+      "band": "grc",
+      "blurb": "Australia-only. ISM and PSPF assessment work."
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy Officer",
+      "band": "grc",
+      "blurb": "Privacy Act, notifiable breaches, data governance."
+    },
+    {
+      "id": "ot-role",
+      "label": "OT / ICS Security",
+      "band": "specialist",
+      "blurb": "Mining, utilities and SOCI-regulated operators."
+    },
+    {
+      "id": "ai-role",
+      "label": "AI Security",
+      "band": "specialist",
+      "blurb": "Emerging. Mostly appended to existing roles."
+    },
+    {
+      "id": "vuln-mgmt",
+      "label": "Vulnerability Management",
+      "band": "platform",
+      "blurb": "Scanning, triage, patching and remediation tracking. A distinct AU job title, not a SOC duty."
+    },
+    {
+      "id": "leadership",
+      "label": "Security Leadership",
+      "band": "grc",
+      "blurb": "CISO, security manager, head of function. Hires on breadth and governance, not tooling."
+    }
+  ],
+  "countries": [
+    {
+      "id": "au",
+      "label": "Australia",
+      "demonym": "Australian",
+      "status": "live",
+      "board": {
+        "label": "SEEK “cyber security”",
+        "listed": 2482,
+        "on": "2026-12-25",
+        "note": "Keyword search total. Most results are not security-practitioner work — the same search returns IT support, sales engineers and licensed security guards.",
+        "scans": [
+          {
+            "page": "cyber-security-jobs page 9",
+            "titles": 32,
+            "practitioner": 3
+          },
+          {
+            "page": "cyber-security-jobs page 14",
+            "titles": 55,
+            "practitioner": 14
+          },
+          {
+            "page": "cyber-security-jobs sorted by date, page 1",
+            "titles": 32,
+            "practitioner": 11
+          }
+        ],
+        "scanNote": "Every title on these result pages was read and judged before any advert was opened. The spread is what sets the plausible size of the real pool."
+      }
+    },
+    {
+      "id": "nz",
+      "label": "New Zealand",
+      "demonym": "New Zealand",
+      "status": "planned"
+    },
+    {
+      "id": "gb",
+      "label": "United Kingdom",
+      "demonym": "British",
+      "status": "planned"
+    },
+    {
+      "id": "sg",
+      "label": "Singapore",
+      "demonym": "Singaporean",
+      "status": "planned"
+    },
+    {
+      "id": "us",
+      "label": "United States",
+      "demonym": "American",
+      "status": "planned"
+    }
+  ]
+}

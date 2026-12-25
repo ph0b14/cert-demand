@@ -1,0 +1,624 @@
+---
+import Base from '../../layouts/Base.astro'
+import MockupShell from '../../components/MockupShell.astro'
+import {
+  ROLES,
+  BANDS,
+  SNAPSHOT,
+  COUNTRIES,
+  COUNTRY_BY_ID,
+  DEFAULT_COUNTRY,
+  forRole,
+  bodiesForRole,
+  bodyConcentration,
+  statesForRole,
+  frameworksForRole,
+  roadmapLevel,
+  FMT,
+} from '../../lib/mockDemand'
+
+/*
+ * Design B — Role Lens.
+ *
+ * Built for the person asking "I want to be a SOC analyst in Australia, what do
+ * I actually need". One role at a time, so there is room for the things the
+ * matrix has no space for: clearance rate, geography, the frameworks named in
+ * the ad, and the issuing bodies behind the credentials.
+ *
+ * The roadmap join is carried by the level chip on every certification in every
+ * panel, rather than by a chart. An earlier version plotted demand against
+ * roadmap level, which read well but could only draw scored certifications --
+ * so it dropped the GRC credentials that dominate several of these roles and
+ * drew nothing at all for IRAP. A chart that silently omits the answer is worse
+ * than no chart.
+ *
+ * Every panel is rendered server-side and toggled with hidden, so the page is
+ * static, deep-linkable by hash, and needs no framework island.
+ */
+
+const DEFAULT_ROLE = 'sec-eng'
+const HOME = COUNTRY_BY_ID.get(DEFAULT_COUNTRY)!
+const PLANNED = COUNTRIES.filter((c) => c.status === 'planned')
+
+const panels = ROLES.map((role) => {
+  const rows = forRole(role.id)
+  const maxShare = Math.max(...rows.map((r) => r.share), 0.01)
+  return {
+    role,
+    rows,
+    maxShare,
+    bodies: bodiesForRole(role.id),
+    concentration: bodyConcentration(role.id),
+    states: statesForRole(role.id),
+    frameworks: frameworksForRole(role.id),
+  }
+})
+
+const title = 'Role Lens — mockup'
+---
+
+<Base title={title} description="Mockup of a per-role certification demand view." noindex>
+  <MockupShell current="role" />
+
+  <main class="viz mx-auto max-w-[1600px] px-3 pb-16 sm:px-4">
+    <header class="lg-hero mt-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight sm:text-[27px]">What this role asks for</h1>
+          {/* The standfirst is country-scoped too: claiming Australian counts
+              while the United Kingdom is selected would be the exact error the
+              empty state exists to avoid. */}
+          {
+            COUNTRIES.map((c) => (
+              <p
+                data-country-intro={c.id}
+                hidden={c.id !== DEFAULT_COUNTRY}
+                class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-dim)]"
+              >
+                {c.status === 'live' ? (
+                  <>
+                    Pick a country, then a role. Everything below is drawn from the
+                    {' '}{FMT.num(SNAPSHOT.postings)} {c.demonym} security postings collected over
+                    the {SNAPSHOT.window}, classified to one primary role each.
+                  </>
+                ) : (
+                  <>
+                    Nothing has been collected in {c.label} yet. Below is what adding it would
+                    involve — the vetting scheme, the frameworks and the feeds that can be read
+                    without breaking anyone's terms.
+                  </>
+                )}
+              </p>
+            ))
+          }
+        </div>
+
+        {/*
+          Country is the outermost control, above role, because it changes the
+          clearance scheme, the frameworks and the sources — not just the counts.
+          Countries with no data say so instead of showing an empty chart.
+        */}
+        <div class="shrink-0">
+          <label
+            for="country-picker"
+            class="block pb-1 text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]"
+          >
+            Country
+          </label>
+          <select
+            id="country-picker"
+            class="rounded-full px-3 py-1.5 text-sm"
+            style="background: var(--lg-sheet); box-shadow: inset 0 0 0 0.75px var(--lg-hair); color: var(--color-ink)"
+          >
+            {
+              COUNTRIES.map((c) => (
+                <option value={c.id} selected={c.id === DEFAULT_COUNTRY}>
+                  {c.label}
+                  {c.status === 'planned' ? ' — not collected yet' : ''}
+                </option>
+              ))
+            }
+          </select>
+          <p class="pt-1 text-right text-[10px] text-[var(--color-ink-faint)]">
+            1 of {COUNTRIES.length} collected
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div data-country-panel="au">
+    <div class="mt-5 grid gap-5 lg:grid-cols-[250px_1fr]">
+      <!-- Role picker -->
+      <nav aria-label="Roles" class="lg-sheet self-start py-4">
+        {
+          BANDS.map((band) => (
+            <div class="mb-3 last:mb-0">
+              <p class="px-1 pb-1 text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+                {band.label}
+              </p>
+              <ul>
+                {ROLES.filter((r) => r.band === band.id).map((r) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-role-btn={r.id}
+                      class="flex w-full items-baseline justify-between gap-2 rounded-lg px-2 py-1 text-left text-xs transition-colors hover:bg-[var(--lg-fill)]"
+                    >
+                      <span>{r.label}</span>
+                      <span class="viz-mono text-[10px] text-[var(--color-ink-faint)]">
+                        {FMT.num(r.postings)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+
+      <!-- One panel per role; all but the default start hidden. -->
+      <div>
+        {
+          panels.map(({ role, rows, maxShare, bodies, concentration, states, frameworks }) => (
+            <section data-role-panel={role.id} hidden={role.id !== DEFAULT_ROLE}>
+              <h2 class="text-xl font-bold tracking-tight">{role.label}</h2>
+              <p class="mt-1 text-sm text-[var(--color-ink-dim)]">{role.blurb}</p>
+
+              {/*
+                Stat tiles. Four numbers that do not need a chart.
+                "Name a cert" is the one figure here with no real derivation behind
+                it — mentions overlap, so summing shares overcounts, and this just
+                discounts the sum and caps it. In production it has to be counted
+                per posting (does this ad name >=1 cert), not inferred from shares.
+              */}
+              <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  { k: 'Postings', v: FMT.num(role.postings), s: `${FMT.pct1(role.postings / SNAPSHOT.postings)} of the market` },
+                  { k: 'Name a cert', v: FMT.pct(Math.min(0.88, rows.reduce((a, r) => a + r.share, 0) / 2.6)), s: 'at least one named' },
+                  { k: 'Need a clearance', v: FMT.pct(role.clearanceRate), s: 'Baseline or above' },
+                  { k: 'Employers', v: FMT.num(role.employers), s: `${(role.postings / role.employers).toFixed(1)} postings per employer` },
+                ].map((t) => (
+                  <div class="lg-sheet px-4 py-3">
+                    <p class="text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+                      {t.k}
+                    </p>
+                    <p class="mt-0.5 text-2xl font-bold tracking-tight">{t.v}</p>
+                    <p class="text-[10.5px] text-[var(--color-ink-faint)]">{t.s}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Ranked bars: share of this role's postings naming each cert. */}
+              <div class="lg-sheet mt-3 py-4">
+                <h3 class="px-1 text-sm font-semibold">
+                  Named in {role.label} postings
+                </h3>
+                <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+                  Share of this role's {FMT.num(role.postings)} postings. Chip is the roadmap level.
+                </p>
+                <ul>
+                  {rows.map(({ cert, mentions, share }) => {
+                    const level = roadmapLevel(cert)
+                    return (
+                      <li class="grid grid-cols-[132px_1fr_70px] items-center gap-3 px-1 py-[3px]">
+                        <span class="flex items-center gap-1.5 text-xs">
+                          {level === null ? (
+                            <span
+                              class="viz-mono shrink-0 rounded px-1 text-[9.5px] text-[var(--color-ink-faint)]"
+                              style="background: color-mix(in srgb, var(--color-ink) 8%, transparent)"
+                              data-tip="Outside the roadmap's technical-only scope"
+                              tabindex="0"
+                            >
+                              —
+                            </span>
+                          ) : (
+                            <a
+                              href={`/cert/${cert.roadmapId}/`}
+                              class="viz-mono shrink-0 rounded px-1 text-[9.5px] no-underline"
+                              style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
+                              data-tip={`Roadmap level ${level}`}
+                            >
+                              {level}
+                            </a>
+                          )}
+                          <span class="truncate">{cert.name}</span>
+                        </span>
+                        <span
+                          class="viz-track relative"
+                          data-tip={`<strong>${cert.fullName}</strong><br>${cert.vendor}<br>${FMT.num(mentions)} of ${FMT.num(role.postings)} postings — ${FMT.pct1(share)}`}
+                          tabindex="0"
+                        >
+                          <span
+                            class="viz-bar absolute inset-y-0 left-0"
+                            style={`width: ${(share / maxShare) * 100}%`}
+                          />
+                        </span>
+                        <span class="viz-mono text-right text-[11px] text-[var(--color-ink-dim)]">
+                          {FMT.pct1(share)}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+
+              {/*
+                Grouped by issuing body rather than plotted against roadmap level.
+                A demand-against-difficulty scatter can only draw the certs that
+                have a level, so it dropped CISSP, CISM, CISA, CRISC, ISO 27001
+                and SABSA — and rendered empty for the GRC roles where those are
+                the whole answer. Every certification has an issuing body.
+              */}
+              <div class="lg-sheet mt-3 py-4">
+                <h3 class="px-1 text-sm font-semibold">Who issues what this role asks for</h3>
+                <p class="px-1 pb-3 text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
+                  Every certification named in {role.label} postings, grouped by issuing body —
+                  {' '}{bodies.length} bodies in all, the largest three holding
+                  {' '}{FMT.pct(concentration)} of the mentions. Bars are the body's combined share
+                  of this role's {FMT.num(role.postings)} postings.
+                </p>
+                <ul>
+                  {bodies.map((b) => (
+                    <li class="px-1 py-1.5">
+                      <div class="grid grid-cols-[150px_1fr_78px] items-center gap-3">
+                        <span class="truncate text-xs font-medium" title={b.vendor}>
+                          {b.vendor}
+                        </span>
+                        <span
+                          class="viz-track relative"
+                          data-tip={`<strong>${b.vendor}</strong><br>${FMT.num(b.mentions)} mentions across ${b.certs.length} certification${b.certs.length === 1 ? '' : 's'} — ${FMT.pct1(b.share)} of ${role.label} postings<br>${b.scored} of ${b.certs.length} scored on the roadmap`}
+                          tabindex="0"
+                        >
+                          <span
+                            class="viz-bar absolute inset-y-0 left-0"
+                            style={`width: ${bodies[0].share ? (b.share / bodies[0].share) * 100 : 0}%`}
+                          />
+                        </span>
+                        <span class="viz-mono text-right text-[11px] text-[var(--color-ink-dim)]">
+                          {FMT.pct1(b.share)}
+                        </span>
+                      </div>
+                      {/* The body's own certifications, so a tall bar is never
+                          mistaken for one dominant credential when it is three. */}
+                      <div class="mt-1 ml-[162px] flex flex-wrap gap-1">
+                        {b.certs.map(({ cert, mentions }) => {
+                          const level = roadmapLevel(cert)
+                          return (
+                            <span
+                              class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px]"
+                              style="background: color-mix(in srgb, var(--color-ink) 6%, transparent)"
+                              data-tip={`<strong>${cert.fullName}</strong><br>${FMT.num(mentions)} ${role.label} postings${level === null ? '<br>no roadmap record — outside its technical-only scope' : `<br>roadmap level ${level}`}`}
+                              tabindex="0"
+                            >
+                              {level === null ? (
+                                <span class="viz-mono text-[9px] text-[var(--color-ink-faint)]">—</span>
+                              ) : (
+                                <span
+                                  class="viz-mono rounded px-1 text-[9px]"
+                                  style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
+                                >
+                                  {level}
+                                </span>
+                              )}
+                              <span class="text-[var(--color-ink-dim)]">{cert.name}</span>
+                              <span class="viz-mono text-[var(--color-ink-faint)]">{mentions}</span>
+                            </span>
+                          )
+                        })}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-2 px-1 text-[10.5px] leading-relaxed text-[var(--color-ink-faint)]">
+                  A grey dash means the certification has no roadmap record. Across this role that is
+                  {' '}{bodies.reduce((a, b) => a + (b.certs.length - b.scored), 0)} of
+                  {' '}{bodies.reduce((a, b) => a + b.certs.length, 0)} certifications.
+                </p>
+              </div>
+
+              {/*
+                Geography and frameworks, scoped to the selected role rather than
+                to the country. The national split is the same seven bars on every
+                page and says nothing; the departure from it is the finding. The
+                index chip carries that: 2.4x means this role is two and a bit
+                times as concentrated in that state as security work overall.
+              */}
+              <div class="mt-3 grid gap-3 md:grid-cols-2">
+                <div class="lg-sheet py-4">
+                  <h3 class="px-1 text-sm font-semibold">Where the work is</h3>
+                  <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+                    {FMT.num(role.postings)} postings by state. The chip compares each state with
+                    its share of all Australian security work.
+                  </p>
+                  <ul>
+                    {states.map((st) => (
+                      <li class="grid grid-cols-[92px_1fr_92px] items-center gap-2 px-1 py-[3px]">
+                        <span class="truncate text-[11.5px]">{st.label}</span>
+                        <span
+                          class="viz-track relative"
+                          data-tip={`<strong>${st.label}</strong><br>${FMT.num(st.postings)} of ${FMT.num(role.postings)} ${role.label} postings — ${FMT.pct1(st.share)}<br>${st.index >= 1 ? `${st.index.toFixed(1)}x` : `${st.index.toFixed(2)}x`} this state's share of the whole market`}
+                          tabindex="0"
+                        >
+                          <span
+                            class="viz-bar absolute inset-y-0 left-0"
+                            style={`width: ${states[0].postings ? (st.postings / states[0].postings) * 100 : 0}%`}
+                          />
+                        </span>
+                        <span class="flex items-baseline justify-end gap-1.5">
+                          <span class="viz-mono text-[10.5px] text-[var(--color-ink-dim)]">
+                            {FMT.num(st.postings)}
+                          </span>
+                          <span
+                            class="viz-mono rounded px-1 text-[9.5px]"
+                            style={
+                              st.index >= 1.25 || st.index <= 0.75
+                                ? 'background: var(--viz-bar-soft); color: var(--color-ink-dim)'
+                                : 'color: var(--color-ink-faint)'
+                            }
+                          >
+                            {st.index.toFixed(st.index >= 1 ? 1 : 2)}x
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="lg-sheet py-4">
+                  <h3 class="px-1 text-sm font-semibold">Frameworks named in the ad</h3>
+                  <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+                    Share of {role.label} postings naming each one. Essential Eight,
+                    the ISM, the PSPF and the SOCI Act are Australian instruments with no overseas
+                    equivalent.
+                  </p>
+                  <ul>
+                    {frameworks.map((fw) => (
+                      <li class="grid grid-cols-[92px_1fr_76px] items-center gap-2 px-1 py-[3px]">
+                        <span class="truncate text-[11.5px]">{fw.label}</span>
+                        <span
+                          class="viz-track relative"
+                          data-tip={`<strong>${fw.label}</strong><br>named in ${FMT.num(fw.postings)} of ${FMT.num(role.postings)} ${role.label} postings — ${FMT.pct1(fw.share)}`}
+                          tabindex="0"
+                        >
+                          <span
+                            class="viz-bar absolute inset-y-0 left-0"
+                            style={`width: ${fw.share * 100}%`}
+                          />
+                        </span>
+                        <span class="viz-mono text-right text-[10.5px] text-[var(--color-ink-dim)]">
+                          {FMT.pct(fw.share)}
+                          <span class="text-[var(--color-ink-faint)]"> {FMT.num(fw.postings)}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    {/*
+      Method sits once at the foot of the country, not inside each role panel: it
+      is the same for every role, and a dataset nobody can trace is worth less
+      than no dataset. Same discipline as the `sources` array on every cert.
+      It lives inside the country panel because the feeds differ per country.
+    */}
+    <section class="lg-sheet mt-5 py-4">
+      <h2 class="px-1 text-sm font-semibold">Where the numbers come from</h2>
+      <div class="mt-1 grid gap-x-8 gap-y-2 px-1 lg:grid-cols-2">
+        <div>
+          <p class="text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
+            LinkedIn, SEEK and Indeed all prohibit automated collection in their terms, so none of
+            them is scraped. Coverage comes from aggregator APIs and official Australian government
+            feeds instead — narrower, but publishable and reproducible.
+          </p>
+          <ul class="mt-2">
+            {HOME.sources.map((src) => (
+              <li class="flex items-baseline justify-between gap-3 border-b border-[var(--color-edge)] py-1.5 text-xs last:border-0">
+                <span>
+                  <span class="font-medium">{src.name}</span>
+                  <span class="block text-[10.5px] text-[var(--color-ink-faint)]">{src.note}</span>
+                </span>
+                <span class="viz-mono shrink-0 text-[10px] text-[var(--color-ink-faint)]">
+                  {src.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
+          <p>
+            <strong class="text-[var(--color-ink-dim)]">A mention</strong> is a certification named
+            anywhere in the posting, required or desirable. Separating the two is worth doing later;
+            this snapshot does not.
+          </p>
+          <p class="mt-2">
+            <strong class="text-[var(--color-ink-dim)]">One role per posting.</strong> Each ad is
+            classified to a single primary role, so the role counts add up to the national total.
+            Real ads blur across roles, and a production model will need either multi-label
+            classification or an explicit primary and secondary split.
+          </p>
+          <p class="mt-2">
+            <strong class="text-[var(--color-ink-dim)]">No salary figures.</strong> Advertised pay
+            tracks years of experience at least as much as it tracks credentials, so reporting it
+            against a certification would imply a relationship the data cannot support.
+          </p>
+          <p class="mt-2">
+            <strong class="text-[var(--color-ink-dim)]">Window.</strong> Rolling 90 days,
+            {' '}{SNAPSHOT.window}. Certifications under 40 mentions are too sparse for the
+            quarter-on-quarter change to mean anything.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="lg-note mt-5 text-xs leading-relaxed">
+      <strong>What this design is good at.</strong> It answers the question people actually arrive
+      with, and it has room for the Australian specifics — clearance, geography and the framework
+      names in the ad — that no global tracker can give them. The level chip on every row is the
+      join to the roadmap, and it is the reason for one site rather than two.
+      <br /><br />
+      <strong>What it is bad at.</strong> You see one role at a time, so cross-role patterns are
+      invisible: that CISSP is asked for everywhere, or that GCFA is concentrated in two roles, simply
+      cannot be seen from here.
+    </p>
+    </div>
+
+    {/*
+      The empty state is the honest half of a country picker. Rather than an
+      apology, it shows what adding that country actually costs: its vetting
+      scheme, its national frameworks and the feeds that can be read without
+      breaking anyone's terms. Roles, certifications and layout carry over.
+    */}
+    {
+      PLANNED.map((c) => (
+        <div data-country-panel={c.id} hidden>
+          <section class="lg-sheet mt-5 px-2 py-6">
+            <p class="text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+              Not collected yet
+            </p>
+            <h2 class="mt-1 text-xl font-bold tracking-tight">{c.label}</h2>
+            <p class="mt-1 max-w-3xl text-sm leading-relaxed text-[var(--color-ink-dim)]">{c.note}</p>
+
+            <div class="mt-5 grid gap-5 md:grid-cols-3">
+              <div>
+                <h3 class="text-xs font-semibold">Vetting scheme</h3>
+                {c.clearanceScheme ? (
+                  <>
+                    <p class="mt-1 text-[11px] text-[var(--color-ink-faint)]">
+                      {c.clearanceScheme.name}
+                    </p>
+                    <ul class="mt-1.5 flex flex-wrap gap-1">
+                      {c.clearanceScheme.levels.map((lv) => (
+                        <li
+                          class="viz-mono rounded px-1.5 py-0.5 text-[10px]"
+                          style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
+                        >
+                          {lv}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p class="mt-1 text-[11px] text-[var(--color-ink-faint)]">
+                    No national vetting scheme appears in these ads — the clearance panel would be
+                    dropped for this country.
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold">Frameworks to track</h3>
+                <ul class="mt-1.5 flex flex-wrap gap-1">
+                  {c.frameworks.map((f) => (
+                    <li
+                      class="rounded px-1.5 py-0.5 text-[10px]"
+                      style="background: color-mix(in srgb, var(--color-ink) 7%, transparent); color: var(--color-ink-dim)"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-2 text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
+                  Geography would be split by {c.regionWord}.
+                </p>
+              </div>
+
+              <div>
+                <h3 class="text-xs font-semibold">Candidate sources</h3>
+                <ul class="mt-1">
+                  {c.sources.map((src) => (
+                    <li class="flex items-baseline justify-between gap-3 border-b border-[var(--color-edge)] py-1.5 text-[11px] last:border-0">
+                      <span>
+                        <span class="font-medium">{src.name}</span>
+                        <span class="block text-[10px] text-[var(--color-ink-faint)]">
+                          {src.note}
+                        </span>
+                      </span>
+                      <span class="viz-mono shrink-0 text-[9.5px] text-[var(--color-ink-faint)]">
+                        {src.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <p class="mt-5 text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
+              The {ROLES.length} roles, the certification catalogue and every panel on the
+              {' '}{HOME.label} page carry over unchanged. Only the four columns above are new work,
+              plus whatever the local market names that nothing else does.
+            </p>
+          </section>
+        </div>
+      ))
+    }
+  </main>
+
+  <script is:inline define:vars={{ DEFAULT_ROLE, DEFAULT_COUNTRY }}>
+    ;(() => {
+      /* Country first: it swaps the whole page, including which sources are
+         cited. The hash carries both, as #<country>/<role>, so a link to
+         "SOC analyst in Australia" survives being pasted somewhere. */
+      const cPanels = [...document.querySelectorAll('[data-country-panel]')]
+      const picker = document.getElementById('country-picker')
+      const btns = [...document.querySelectorAll('[data-role-btn]')]
+      const panels = [...document.querySelectorAll('[data-role-panel]')]
+      let country = DEFAULT_COUNTRY
+      let role = DEFAULT_ROLE
+
+      const writeHash = () =>
+        history.replaceState(null, '', `#${country}${country === DEFAULT_COUNTRY ? `/${role}` : ''}`)
+
+      const intros = [...document.querySelectorAll('[data-country-intro]')]
+      const render = () => {
+        for (const p of cPanels) p.hidden = p.dataset.countryPanel !== country
+        for (const p of intros) p.hidden = p.dataset.countryIntro !== country
+        if (picker) picker.value = country
+        for (const p of panels) p.hidden = p.dataset.rolePanel !== role
+        for (const b of btns) {
+          const on = b.dataset.roleBtn === role
+          b.style.background = on ? 'var(--viz-bar-soft)' : ''
+          b.style.fontWeight = on ? '600' : ''
+          b.setAttribute('aria-current', on ? 'true' : 'false')
+        }
+      }
+
+      const readHash = () => {
+        const [c, r] = location.hash.slice(1).split('/')
+        if (c && cPanels.some((p) => p.dataset.countryPanel === c)) country = c
+        if (r && panels.some((p) => p.dataset.rolePanel === r)) role = r
+        // A bare #soc-role from an older link still works.
+        else if (c && panels.some((p) => p.dataset.rolePanel === c)) {
+          role = c
+          country = DEFAULT_COUNTRY
+        }
+      }
+
+      for (const b of btns)
+        b.addEventListener('click', () => {
+          role = b.dataset.roleBtn
+          render()
+          writeHash()
+        })
+      picker?.addEventListener('change', () => {
+        country = picker.value
+        render()
+        writeHash()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+      // Deep links are part of the design, so a hash change from the address bar,
+      // the back button or an outside link has to move the page too.
+      window.addEventListener('hashchange', () => {
+        readHash()
+        render()
+      })
+      readHash()
+      render()
+    })()
+  </script>
+</Base>

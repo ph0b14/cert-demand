@@ -1,0 +1,130 @@
+---
+/*
+ * "Which of these do I already hold?"
+ *
+ * A ranked demand list answers what the market wants. It cannot tell a reader
+ * what to do next without their own position on it, which is what this adds:
+ * a mark per certification, a rail down the rows they hold, and a line saying
+ * which certification is the highest-demand one they do not.
+ *
+ * Marks live in localStorage. Nothing is sent anywhere and no account is
+ * needed; the cost is that they are tied to one browser, which the panel says
+ * rather than letting someone lose them and wonder why.
+ *
+ * The script attaches to any element carrying data-cert-id, so both demand
+ * pages get the behaviour without either knowing about it.
+ */
+---
+
+<section
+  class="lg-sheet mt-3 px-4 py-3"
+  data-held-panel
+  hidden
+  aria-live="polite"
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <p class="text-sm font-semibold">
+      <span data-held-count>0</span> marked as held
+    </p>
+    <button
+      type="button"
+      data-held-clear
+      class="lg-btn text-[11px]"
+      hidden
+    >
+      Clear all marks
+    </button>
+  </div>
+  <p class="mt-0.5 text-[11px] leading-relaxed text-[var(--color-ink-faint)]" data-held-next></p>
+  <p class="mt-0.5 text-[10.5px] text-[var(--color-ink-faint)]">
+    Saved in this browser only — not sent anywhere, and not carried to your other devices.
+  </p>
+</section>
+
+<script>
+  const KEY = 'phk.certs.held'
+
+  const read = (): string[] => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) ?? '[]')
+      return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []
+    } catch {
+      // A corrupt value must not take the page down with it.
+      return []
+    }
+  }
+  const write = (ids: string[]) => localStorage.setItem(KEY, JSON.stringify([...new Set(ids)]))
+
+  function paint() {
+    const held = new Set(read())
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-cert-id]')]
+
+    for (const row of rows) {
+      const id = row.dataset.certId!
+      const on = held.has(id)
+      row.classList.toggle('is-held', on)
+      const btn = row.querySelector<HTMLButtonElement>('.held-btn')
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(on))
+        const name = row.dataset.certName ?? 'this certification'
+        btn.setAttribute('aria-label', on ? `Unmark ${name} as held` : `Mark ${name} as held`)
+        btn.title = on ? `You hold ${name} — click to unmark` : `Mark ${name} as held`
+      }
+    }
+
+    // The counter and the suggestion read off whatever list is on screen, so
+    // on a role page they describe that role rather than the whole country.
+    // Only the panel actually on screen counts. Every role's list is in the
+    // document at once, so counting them all would describe the whole country
+    // while claiming to describe this role.
+    const visible = rows.filter((r) => r.offsetParent !== null && !r.hidden)
+    const onPage = visible.map((r) => r.dataset.certId!).filter((v, i, a) => a.indexOf(v) === i)
+    const heldHere = onPage.filter((id) => held.has(id))
+    const panel = document.querySelector<HTMLElement>('[data-held-panel]')
+    if (!panel) return
+
+    panel.hidden = held.size === 0
+    const count = panel.querySelector('[data-held-count]')
+    if (count) count.textContent = String(heldHere.length)
+
+    const clear = panel.querySelector<HTMLButtonElement>('[data-held-clear]')
+    if (clear) clear.hidden = held.size === 0
+
+    // The first row that is visible, ranked, and not held: the obvious next one.
+    const next = visible.find((r) => !held.has(r.dataset.certId!))
+    const line = panel.querySelector('[data-held-next]')
+    if (line) {
+      line.textContent = next
+        ? `${heldHere.length} of ${onPage.length} named here. The most asked-for one you have not marked is ${next.dataset.certName}.`
+        : `${heldHere.length} of ${onPage.length} named here — every one on this list is marked.`
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>('.held-btn')
+    if (!btn) return
+    e.preventDefault()
+    const id = btn.closest<HTMLElement>('[data-cert-id]')?.dataset.certId
+    if (!id) return
+    const held = read()
+    write(held.includes(id) ? held.filter((x) => x !== id) : [...held, id])
+    paint()
+  })
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement)?.closest('[data-held-clear]')) return
+    write([])
+    paint()
+  })
+
+  // Repaint when the country or role panel changes, and when another tab edits
+  // the same list.
+  window.addEventListener('hashchange', () => setTimeout(paint, 0))
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY) paint()
+  })
+  document.addEventListener('change', (e) => {
+    if ((e.target as HTMLElement)?.id === 'country-picker') setTimeout(paint, 0)
+  })
+  paint()
+</script>

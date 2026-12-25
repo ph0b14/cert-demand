@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro'
+import MockupShell from '../../components/MockupShell.astro'
+import {
+  ROLES,
+  BANDS,
+  SNAPSHOT,
+  ranked,
+  roadmapLevel,
+  heatStep,
+  HEAT_STEPS,
+  MAX_CELL,
+  FMT,
+  ROLE_BY_ID,
+} from '../../lib/mockDemand'
+
+/*
+ * Design A — Demand Matrix.
+ *
+ * The direct sibling of the roadmap chart: one grid, certifications down, roles
+ * across, colour for magnitude. Anyone who can read the roadmap can read this
+ * without being taught. It answers "which roles ask for this cert" and "which
+ * certs does this role ask for" in the same picture, which neither of the other
+ * two designs does.
+ */
+
+const rows = ranked()
+const rolesByBand = BANDS.map((b) => ({
+  band: b,
+  roles: ROLES.filter((r) => r.band === b.id),
+}))
+
+const title = 'Demand Matrix — mockup'
+---
+
+<Base title={title} description="Mockup of a certification demand matrix." noindex>
+  <MockupShell current="matrix" />
+
+  <main class="viz mx-auto max-w-[1600px] px-3 pb-16 sm:px-4">
+    <header class="lg-hero mt-4">
+      <h1 class="text-2xl font-bold tracking-tight sm:text-[27px]">
+        Which certifications Australian employers actually ask for
+      </h1>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--color-ink-dim)]">
+        {FMT.num(SNAPSHOT.postings)} Australian security postings from {SNAPSHOT.employers} employers,
+        {SNAPSHOT.window}. Each cell counts the postings for that role that named that certification.
+        {FMT.pct(SNAPSHOT.withAnyCert)} of postings named at least one.
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px]">
+        <div class="flex items-center gap-2">
+          <span class="text-[var(--color-ink-faint)]">Mentions</span>
+          <span class="flex">
+            {
+              Array.from({ length: HEAT_STEPS }, (_, i) => (
+                <span
+                  class="inline-block h-3 w-6 first:rounded-l-sm last:rounded-r-sm"
+                  style={`background: var(--heat-${i})`}
+                />
+              ))
+            }
+          </span>
+          <span class="viz-mono text-[var(--color-ink-faint)]">1</span>
+          <span class="text-[var(--color-ink-faint)]">→</span>
+          <span class="viz-mono text-[var(--color-ink-faint)]">{MAX_CELL}</span>
+        </div>
+        <span class="text-[var(--color-ink-faint)]">
+          Scaled by square root, so the long tail stays visible next to CISSP.
+        </span>
+        <span class="text-[var(--color-ink-faint)]">
+          <span
+            class="mr-1 inline-block h-2.5 w-2.5 rounded-full align-middle"
+            style="background: var(--color-ink-faint)"></span>
+          not on the roadmap
+        </span>
+      </div>
+    </header>
+
+    <!-- Grid. Scrolls horizontally below ~1100px; the certification column stays put. -->
+    <div class="chart-scroll mt-5 overflow-x-auto">
+      <table class="border-separate" style="border-spacing: 2px; width: max-content">
+        <thead>
+          <tr>
+            <th class="sticky left-0 z-20 bg-[var(--color-surface)]"></th>
+            {
+              rolesByBand.map(({ band, roles }) => (
+                <th
+                  colspan={roles.length}
+                  class="px-2 pb-1 text-left text-[11px] font-semibold tracking-wide uppercase text-[var(--color-ink-dim)]"
+                  style="border-bottom: 1px solid var(--color-edge)"
+                >
+                  {band.label}
+                </th>
+              ))
+            }
+          </tr>
+          <tr>
+            <th
+              class="sticky left-0 z-20 bg-[var(--color-surface)] pr-3 text-left align-bottom text-[11px] font-semibold text-[var(--color-ink-dim)]"
+            >
+              Certification
+            </th>
+            {
+              rolesByBand.flatMap(({ roles }) =>
+                roles.map((r) => (
+                  <th class="align-bottom" style="width: 38px; height: 132px">
+                    <div
+                      class="mx-auto whitespace-nowrap text-[11px] font-medium text-[var(--color-ink-dim)]"
+                      style="writing-mode: vertical-rl; transform: rotate(180deg)"
+                      data-tip={`<strong>${r.label}</strong><br>${FMT.num(r.postings)} postings · ${FMT.pct(r.clearanceRate)} need a clearance<br>${FMT.num(r.employers)} employers`}
+                      tabindex="0"
+                    >
+                      {r.label}
+                      <span class="viz-mono text-[var(--color-ink-faint)]"> {r.postings}</span>
+                    </div>
+                  </th>
+                )),
+              )
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ cert, mentions }) => {
+              const level = roadmapLevel(cert)
+              return (
+                <tr>
+                  <th
+                    class="sticky left-0 z-10 bg-[var(--color-surface)] py-0.5 pr-3 text-left text-xs font-medium whitespace-nowrap"
+                  >
+                    {level === null ? (
+                      <span
+                        class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle"
+                        style="background: var(--color-ink-faint)"
+                        data-tip="Outside the roadmap's technical-only scope — no level score exists for it"
+                        tabindex="0"
+                      />
+                    ) : (
+                      <a
+                        href={`/cert/${cert.roadmapId}/`}
+                        class="viz-mono mr-1.5 inline-block rounded px-1 align-middle text-[10px] no-underline"
+                        style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
+                        data-tip={`Roadmap level ${level} — open the certification page`}
+                      >
+                        {level}
+                      </a>
+                    )}
+                    <span class="text-[var(--color-ink)]">{cert.name}</span>
+                    <span class="viz-mono ml-1.5 text-[10px] text-[var(--color-ink-faint)]">
+                      {FMT.num(mentions)}
+                    </span>
+                  </th>
+                  {rolesByBand.flatMap(({ roles }) =>
+                    roles.map((r) => {
+                      const v = cert.byRole[r.id] ?? 0
+                      const step = heatStep(v)
+                      const share = v / r.postings
+                      return (
+                        <td
+                          class="lg-cell text-center align-middle"
+                          style={
+                            step < 0
+                              ? 'background: var(--heat-empty); height: 24px'
+                              : `background: var(--heat-${step}); color: var(--heat-ink-${step >= 5 ? 'b' : 'a'}); height: 24px`
+                          }
+                          data-tip={
+                            v
+                              ? `<strong>${cert.name}</strong> in <strong>${r.label}</strong><br>${FMT.num(v)} of ${FMT.num(r.postings)} postings — ${FMT.pct1(share)}`
+                              : `${cert.name} is never named in ${r.label} postings`
+                          }
+                          tabindex={v ? 0 : undefined}
+                        >
+                          {v ? <span class="viz-mono text-[10px]">{v}</span> : null}
+                        </td>
+                      )
+                    }),
+                  )}
+                </tr>
+              )
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="lg-note mt-6 text-xs leading-relaxed">
+      <strong>What this design is good at.</strong> It is the only one of the three that reads in both
+      directions at once, and it inherits the roadmap's visual grammar, so the two pages feel like one
+      product. The level chip on each row is the join to the roadmap: grey dot means the certification
+      sits outside its technical-only scope, which here is true of six of the ten most-wanted
+      credentials in the country.
+      <br /><br />
+      <strong>What it is bad at.</strong> It is a wall. At {rows.length} rows and {ROLES.length} columns
+      it is already near the limit, and the real catalogue has {ROLE_BY_ID.size > 0 ? '250+' : ''} certifications
+      — so it needs a mentions floor, and it will never work on a phone without becoming a different
+      component.
+    </p>
+  </main>
+</Base>

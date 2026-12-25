@@ -1,0 +1,46 @@
+---
+/**
+ * Cert Demand's own views, plus a way back to the roadmap.
+ *
+ * The roadmap answers "which certification should I take next"; this site
+ * answers "which one are employers actually asking for". They are separate
+ * sites, so the link out is explicit rather than a shared tab bar.
+ */
+import { ROADMAP_SITE } from '../site'
+
+interface Props {
+  current?: 'roles' | 'certifications'
+}
+const { current } = Astro.props
+const ITEMS = [
+  { id: 'roles', label: 'By role', href: '/' },
+  { id: 'certifications', label: 'By certification', href: '/certifications/' },
+]
+---
+
+<nav aria-label="Cert Demand views" class="mx-auto max-w-[1600px] px-3 pt-3 sm:px-4">
+  <ul class="flex flex-wrap items-center gap-1.5 text-xs">
+    {
+      ITEMS.map((i) => (
+        <li>
+          <a
+            href={i.href}
+            aria-current={current === i.id ? 'page' : undefined}
+            class:list={[
+              'lg-btn inline-block px-3 py-1.5',
+              current === i.id && 'font-semibold text-[var(--color-ink)]',
+            ]}
+            style={current === i.id ? 'outline: 1.5px solid var(--color-ink-faint)' : undefined}
+          >
+            {i.label}
+          </a>
+        </li>
+      ))
+    }
+    <li class="ml-auto">
+      <a href={ROADMAP_SITE} class="lg-btn inline-block px-3 py-1.5 text-[var(--color-ink-soft)]">
+        Certification roadmap →
+      </a>
+    </li>
+  </ul>
+</nav>

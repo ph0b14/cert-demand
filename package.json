@@ -1,0 +1,29 @@
+{
+  "name": "cert-demand",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Which certifications employers actually ask for, counted from real job advertisements",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validate && astro build",
+    "preview": "astro preview",
+    "validate": "tsx scripts/validate.ts",
+    "sync:certs": "node scripts/sync-certs.mjs",
+    "dict": "node scripts/build-dictionary.mjs",
+    "rescan": "node scripts/demand-extract.mjs --rescan au",
+    "classify": "node scripts/classify-roles.mjs",
+    "unknown": "node scripts/demand-unknown.mjs au",
+    "review": "node scripts/demand-review.mjs au"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.2.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  }
+}

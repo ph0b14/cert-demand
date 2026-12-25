@@ -1,0 +1,2745 @@
+{
+  "source": "https://certs.pyaeheinnkyaw.com/api/certs.json",
+  "license": "CC-BY-4.0",
+  "attribution": "Technical Security Certification Roadmap — https://certs.pyaeheinnkyaw.com",
+  "fetchedAt": "2026-12-25",
+  "tiers": [
+    {
+      "id": "entry",
+      "label": "Entry",
+      "min": 0,
+      "max": 24,
+      "blurb": "No experience assumed. Vocabulary and fundamentals."
+    },
+    {
+      "id": "associate",
+      "label": "Associate",
+      "min": 25,
+      "max": 44,
+      "blurb": "0-2 years. Can execute defined tasks under supervision."
+    },
+    {
+      "id": "professional",
+      "label": "Professional",
+      "min": 45,
+      "max": 69,
+      "blurb": "2-5 years. Works independently on real engagements."
+    },
+    {
+      "id": "expert",
+      "label": "Expert",
+      "min": 70,
+      "max": 89,
+      "blurb": "5-10 years. Handles novel problems; often practical multi-day exams."
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "min": 90,
+      "max": 100,
+      "blurb": "10+ years. Field-defining difficulty; very low pass rates."
+    }
+  ],
+  "certifications": [
+    {
+      "id": "13cubed-ild",
+      "name": "ILD",
+      "vendor": "13Cubed",
+      "level": 44,
+      "fullName": "13Cubed Investigating Linux Devices",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "13cubed-ime",
+      "name": "IME",
+      "vendor": "13Cubed",
+      "level": 44,
+      "fullName": "13Cubed Investigating macOS Endpoints",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "13cubed-iwe",
+      "name": "IWE",
+      "vendor": "13Cubed",
+      "level": 44,
+      "fullName": "13Cubed Investigating Windows Endpoints",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "13cubed-iwm",
+      "name": "IWM",
+      "vendor": "13Cubed",
+      "level": 45,
+      "fullName": "13Cubed Investigating Windows Memory",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "13cubed-xpfi",
+      "name": "XPFI",
+      "vendor": "13Cubed",
+      "level": 48,
+      "fullName": "13Cubed XPlat Forensic Investigator",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "altsec-cairtp",
+      "name": "CAIRTP",
+      "vendor": "Altered Security",
+      "level": 45,
+      "fullName": "Altered Security Certified AI Red Team Professional",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "apisec-acp",
+      "name": "ACP",
+      "vendor": "APIsec University",
+      "level": 18,
+      "fullName": "APIsec University APIsec Certified Practitioner",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "apisec-apisec-power-user",
+      "name": "APIsec Power User",
+      "vendor": "APIsec University",
+      "level": 7,
+      "fullName": "APIsec University APIsec Power User Certification",
+      "domain": "webapp",
+      "status": "retired"
+    },
+    {
+      "id": "apisec-ascp",
+      "name": "ASCP",
+      "vendor": "APIsec University",
+      "level": 45,
+      "fullName": "APIsec University API Security Certified Professional",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "apisec-caap",
+      "name": "CAAP",
+      "vendor": "APIsec University",
+      "level": 18,
+      "fullName": "APIsec University Certified AI AppSec Practitioner",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "apisec-casa",
+      "name": "CASA",
+      "vendor": "APIsec University",
+      "level": 17,
+      "fullName": "APIsec University Certified API Security Analyst",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "as-acpt",
+      "name": "ACPT",
+      "vendor": "Altered Security",
+      "level": 45,
+      "fullName": "Altered Security Certified Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "as-carte",
+      "name": "CARTE",
+      "vendor": "Altered Security",
+      "level": 64,
+      "fullName": "Altered Security Certified Azure Red Team Expert",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "as-cartp",
+      "name": "CARTP",
+      "vendor": "Altered Security",
+      "level": 47,
+      "fullName": "Altered Security Certified Azure Red Team Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "as-cespadcs",
+      "name": "CESP-ADCS",
+      "vendor": "Altered Security",
+      "level": 55,
+      "fullName": "Altered Security Certified Enterprise Security Professional — AD CS",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "as-cetp",
+      "name": "CETP",
+      "vendor": "Altered Security",
+      "level": 67,
+      "fullName": "Altered Security Certified Evasion Techniques Professional",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "as-crte",
+      "name": "CRTE",
+      "vendor": "Altered Security",
+      "level": 60,
+      "fullName": "Altered Security Certified Red Team Expert",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "as-crtm",
+      "name": "CRTM",
+      "vendor": "Altered Security",
+      "level": 68,
+      "fullName": "Altered Security Certified Red Team Master",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "as-crtp",
+      "name": "CRTP",
+      "vendor": "Altered Security",
+      "level": 48,
+      "fullName": "Altered Security Certified Red Team Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "aws-security-specialty",
+      "name": "AWS Security",
+      "vendor": "AWS",
+      "level": 46,
+      "fullName": "AWS Certified Security — Specialty",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "btl1",
+      "name": "BTL1",
+      "vendor": "Centri",
+      "level": 42,
+      "fullName": "Blue Team Level 1",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "btl2",
+      "name": "BTL2",
+      "vendor": "Centri",
+      "level": 57,
+      "fullName": "Blue Team Level 2",
+      "domain": "malware-re",
+      "status": "active"
+    },
+    {
+      "id": "case-java",
+      "name": "CASE Java",
+      "vendor": "EC-Council",
+      "level": 40,
+      "fullName": "Certified Application Security Engineer (Java)",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "case-net",
+      "name": "CASE .NET",
+      "vendor": "EC-Council",
+      "level": 40,
+      "fullName": "Certified Application Security Engineer (.NET)",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "ccse",
+      "name": "CCSE",
+      "vendor": "EC-Council",
+      "level": 40,
+      "fullName": "Certified Cloud Security Engineer",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "cct",
+      "name": "CCT",
+      "vendor": "EC-Council",
+      "level": 34,
+      "fullName": "Certified Cybersecurity Technician",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "cd-ccdl1",
+      "name": "CCDL1",
+      "vendor": "CyberDefenders",
+      "level": 44,
+      "fullName": "Certified CyberDefender Level 1",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cd-ccdl2",
+      "name": "CCDL2",
+      "vendor": "CyberDefenders",
+      "level": 56,
+      "fullName": "Certified CyberDefender Level 2",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "ceh",
+      "name": "CEH",
+      "vendor": "EC-Council",
+      "level": 40,
+      "fullName": "Certified Ethical Hacker",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "ceh-master",
+      "name": "CEH Master",
+      "vendor": "EC-Council",
+      "level": 50,
+      "fullName": "Certified Ethical Hacker Master",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "ceh-practical",
+      "name": "CEH Practical",
+      "vendor": "EC-Council",
+      "level": 47,
+      "fullName": "Certified Ethical Hacker Practical",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "centri-cpta",
+      "name": "CPTA",
+      "vendor": "Centri",
+      "level": 40,
+      "fullName": "Centri Certified Penetration Testing Associate",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "chfi",
+      "name": "CHFI",
+      "vendor": "EC-Council",
+      "level": 42,
+      "fullName": "Computer Hacking Forensic Investigator",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "cisco-ccie-security",
+      "name": "CCIE Security",
+      "vendor": "Cisco",
+      "level": 78,
+      "fullName": "Cisco Certified Internetwork Expert Security",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "cisco-ccna-cybersecurity",
+      "name": "CCNA Cyber",
+      "vendor": "Cisco",
+      "level": 37,
+      "fullName": "Cisco Certified Network Associate Cybersecurity",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cisco-ccnp-security",
+      "name": "CCNP Security",
+      "vendor": "Cisco",
+      "level": 52,
+      "fullName": "Cisco Certified Network Professional Security",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "cisco-cyberops-professional",
+      "name": "CCNP Cybersecurity",
+      "vendor": "Cisco",
+      "level": 49,
+      "fullName": "Cisco Certified Network Professional Cybersecurity",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cisco-ot-security-practitioner",
+      "name": "Cisco OT Practitioner",
+      "vendor": "Cisco",
+      "level": 30,
+      "fullName": "Cisco OT Security Practitioner",
+      "domain": "ot-ics-iot",
+      "status": "announced"
+    },
+    {
+      "id": "cjde",
+      "name": "CDEA",
+      "vendor": "Centri",
+      "level": 44,
+      "fullName": "Certified Detection Engineering Associate",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cncf-cks",
+      "name": "CKS",
+      "vendor": "CNCF",
+      "level": 63,
+      "fullName": "Certified Kubernetes Security Specialist",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "cncf-kcsa",
+      "name": "KCSA",
+      "vendor": "CNCF",
+      "level": 21,
+      "fullName": "Kubernetes and Cloud Native Security Associate",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "cnd",
+      "name": "CND",
+      "vendor": "EC-Council",
+      "level": 36,
+      "fullName": "Certified Network Defender",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "coasp",
+      "name": "COASP",
+      "vendor": "EC-Council",
+      "level": 46,
+      "fullName": "Certified Offensive AI Security Professional",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "comptia-cysa-plus",
+      "name": "CySA+",
+      "vendor": "CompTIA",
+      "level": 42,
+      "fullName": "CompTIA Cybersecurity Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "comptia-pentest-plus",
+      "name": "PenTest+",
+      "vendor": "CompTIA",
+      "level": 42,
+      "fullName": "CompTIA PenTest+",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "comptia-secai-plus",
+      "name": "SecAI+",
+      "vendor": "CompTIA",
+      "level": 38,
+      "fullName": "CompTIA SecAI+",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "comptia-secot-plus",
+      "name": "SecOT+",
+      "vendor": "CompTIA",
+      "level": 40,
+      "fullName": "CompTIA SecOT+",
+      "domain": "ot-ics-iot",
+      "status": "active"
+    },
+    {
+      "id": "comptia-security-plus",
+      "name": "Security+",
+      "vendor": "CompTIA",
+      "level": 34,
+      "fullName": "CompTIA Security+",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "comptia-securityx",
+      "name": "SecurityX",
+      "vendor": "CompTIA",
+      "level": 50,
+      "fullName": "CompTIA SecurityX",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "cpent",
+      "name": "CPENT",
+      "vendor": "EC-Council",
+      "level": 62,
+      "fullName": "Certified Penetration Testing Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "crest-ccim",
+      "name": "CCIM",
+      "vendor": "CREST",
+      "level": 51,
+      "fullName": "CREST Certified Incident Manager",
+      "domain": "incident-response",
+      "status": "active"
+    },
+    {
+      "id": "crest-ccrtm",
+      "name": "CCRTM",
+      "vendor": "CREST",
+      "level": 56,
+      "fullName": "CREST Certified Red Team Manager",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "crest-ccrts",
+      "name": "CCRTS",
+      "vendor": "CREST",
+      "level": 62,
+      "fullName": "CREST Certified Red Team Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "crest-cct-app",
+      "name": "CCT APP",
+      "vendor": "CREST",
+      "level": 62,
+      "fullName": "CREST Certified Tester — Application",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "crest-cct-inf",
+      "name": "CCT INF",
+      "vendor": "CREST",
+      "level": 62,
+      "fullName": "CREST Certified Tester — Infrastructure",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "crest-cctim",
+      "name": "CCTIM",
+      "vendor": "CREST",
+      "level": 51,
+      "fullName": "CREST Certified Threat Intelligence Manager",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "crest-cpia",
+      "name": "CPIA",
+      "vendor": "CREST",
+      "level": 33,
+      "fullName": "CREST Practitioner Intrusion Analyst",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "crest-cpsa",
+      "name": "CPSA",
+      "vendor": "CREST",
+      "level": 33,
+      "fullName": "CREST Practitioner Security Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "crest-cptia",
+      "name": "CPTIA",
+      "vendor": "CREST",
+      "level": 33,
+      "fullName": "CREST Practitioner Threat Intelligence Analyst",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "crest-cria",
+      "name": "CRIA",
+      "vendor": "CREST",
+      "level": 53,
+      "fullName": "CREST Registered Intrusion Analyst",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "crest-crt",
+      "name": "CRT",
+      "vendor": "CREST",
+      "level": 55,
+      "fullName": "CREST Registered Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "crest-crtia",
+      "name": "CRTIA",
+      "vendor": "CREST",
+      "level": 45,
+      "fullName": "CREST Registered Threat Intelligence Analyst",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "crowdstrike-ccfp",
+      "name": "CCFP",
+      "vendor": "CrowdStrike",
+      "level": 23,
+      "fullName": "CrowdStrike Certified Falcon Practitioner",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cs-cccs",
+      "name": "CCCS",
+      "vendor": "CrowdStrike",
+      "level": 35,
+      "fullName": "CrowdStrike Certified Cloud Specialist",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "cs-ccfa",
+      "name": "CCFA",
+      "vendor": "CrowdStrike",
+      "level": 34,
+      "fullName": "CrowdStrike Certified Falcon Administrator",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "cs-ccfh",
+      "name": "CCFH",
+      "vendor": "CrowdStrike",
+      "level": 37,
+      "fullName": "CrowdStrike Certified Falcon Hunter",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "cs-ccfr",
+      "name": "CCFR",
+      "vendor": "CrowdStrike",
+      "level": 35,
+      "fullName": "CrowdStrike Certified Falcon Responder",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cs-ccis",
+      "name": "CCIS",
+      "vendor": "CrowdStrike",
+      "level": 34,
+      "fullName": "CrowdStrike Certified Identity Specialist",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "cs-ccsa",
+      "name": "CCSA",
+      "vendor": "CrowdStrike",
+      "level": 35,
+      "fullName": "CrowdStrike Certified SIEM Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cs-ccse",
+      "name": "CCSE",
+      "vendor": "CrowdStrike",
+      "level": 36,
+      "fullName": "CrowdStrike Certified SIEM Engineer",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "csa",
+      "name": "CSA",
+      "vendor": "EC-Council",
+      "level": 40,
+      "fullName": "Certified SOC Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "csa-ccsk",
+      "name": "CCSK",
+      "vendor": "Cloud Security Alliance",
+      "level": 28,
+      "fullName": "Certificate of Cloud Security Knowledge",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "csa-cczt",
+      "name": "CCZT",
+      "vendor": "Cloud Security Alliance",
+      "level": 24,
+      "fullName": "Certificate of Competence in Zero Trust",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "csa-taise",
+      "name": "TAISE",
+      "vendor": "Cloud Security Alliance",
+      "level": 22,
+      "fullName": "Trusted AI Safety Expert Certificate",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "csom",
+      "name": "CSOM",
+      "vendor": "Centri",
+      "level": 45,
+      "fullName": "Certified Security Operations Manager",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "ctia",
+      "name": "CTIA",
+      "vendor": "EC-Council",
+      "level": 40,
+      "fullName": "Certified Threat Intelligence Analyst",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "cwl-adrts",
+      "name": "AD-RTS",
+      "vendor": "CyberWarFare Labs",
+      "level": 39,
+      "fullName": "CyberWarFare Labs Active Directory Red Team Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-ai-rta",
+      "name": "AI-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs AI Red Team Analyst",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "cwl-api-rta",
+      "name": "API-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs API Red Team Analyst",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "cwl-azrts",
+      "name": "AzRTS",
+      "vendor": "CyberWarFare Labs",
+      "level": 50,
+      "fullName": "CyberWarFare Labs Azure Red Team Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-carts-v2",
+      "name": "CARTS-V2",
+      "vendor": "CyberWarFare Labs",
+      "level": 50,
+      "fullName": "CyberWarFare Labs AWS Cloud Red Team Specialist V2",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-caz-th",
+      "name": "CAZ-TH",
+      "vendor": "CyberWarFare Labs",
+      "level": 44,
+      "fullName": "CyberWarFare Labs Azure Threat Hunter",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "cwl-ccda",
+      "name": "CCDA",
+      "vendor": "CyberWarFare Labs",
+      "level": 42,
+      "fullName": "CyberWarFare Labs Certified Cyber Defence Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cwl-ccse",
+      "name": "CCSE",
+      "vendor": "CyberWarFare Labs",
+      "level": 48,
+      "fullName": "CyberWarFare Labs Cyber Security Engineer",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-cdfa",
+      "name": "CDFA",
+      "vendor": "CyberWarFare Labs",
+      "level": 48,
+      "fullName": "CyberWarFare Labs Certified Digital Forensics Analyst",
+      "domain": "forensics",
+      "status": "announced"
+    },
+    {
+      "id": "cwl-cedp",
+      "name": "CEDP",
+      "vendor": "CyberWarFare Labs",
+      "level": 52,
+      "fullName": "CyberWarFare Labs Certified Exploit Development Professional",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "cwl-celms",
+      "name": "CELMS",
+      "vendor": "CyberWarFare Labs",
+      "level": 48,
+      "fullName": "CyberWarFare Labs Enterprise Lateral Movement Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-ceth",
+      "name": "CETH",
+      "vendor": "CyberWarFare Labs",
+      "level": 44,
+      "fullName": "CyberWarFare Labs Certified Enterprise Threat Hunter",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "cwl-chmrts",
+      "name": "CHMRTS",
+      "vendor": "CyberWarFare Labs",
+      "level": 48,
+      "fullName": "CyberWarFare Labs Hybrid Multi-Cloud Red Team Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-co3",
+      "name": "CO3",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs Offensive OSINT Operator",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-copo",
+      "name": "COPO",
+      "vendor": "CyberWarFare Labs",
+      "level": 39,
+      "fullName": "CyberWarFare Labs Offensive Phishing Operator",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-cpta",
+      "name": "CPTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 42,
+      "fullName": "CyberWarFare Labs Certified Purple Team Analyst (V2)",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cwl-crta",
+      "name": "CRTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 30,
+      "fullName": "CyberWarFare Labs Certified Red Team Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-crtid",
+      "name": "CRT-ID",
+      "vendor": "CyberWarFare Labs",
+      "level": 30,
+      "fullName": "CyberWarFare Labs Certified Red Team Infra Developer",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-crts",
+      "name": "CRTS",
+      "vendor": "CyberWarFare Labs",
+      "level": 48,
+      "fullName": "CyberWarFare Labs Certified Red Team Specialist (V2)",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-csco",
+      "name": "CSCO",
+      "vendor": "CyberWarFare Labs",
+      "level": 56,
+      "fullName": "CyberWarFare Labs Certified Stealth Cyber Operator",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-ctia",
+      "name": "CTIA",
+      "vendor": "CyberWarFare Labs",
+      "level": 39,
+      "fullName": "CyberWarFare Labs Certified Threat Intelligence Analyst",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "cwl-cwi-rto",
+      "name": "CWI-RTO",
+      "vendor": "CyberWarFare Labs",
+      "level": 52,
+      "fullName": "CyberWarFare Labs Windows Internals Red Team Operator",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "cwl-do-rta",
+      "name": "DO-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 44,
+      "fullName": "CyberWarFare Labs DevOps Red Team Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-gcrts",
+      "name": "GCRTS",
+      "vendor": "CyberWarFare Labs",
+      "level": 50,
+      "fullName": "CyberWarFare Labs Google Cloud Red Team Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-k8s-rta",
+      "name": "K8S-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs K8s Red Team Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-llm-rta",
+      "name": "LLM-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 40,
+      "fullName": "CyberWarFare Labs LLM Red Team Analyst",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "cwl-mc-airta",
+      "name": "MC-AIRTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs Multi-Cloud AI Red Team Analyst",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "cwl-mcbta",
+      "name": "MCBTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs Multi-Cloud Blue Team Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "cwl-mcp-rta",
+      "name": "MCP-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 30,
+      "fullName": "CyberWarFare Labs MCP Red Team Analyst",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "cwl-mcrta",
+      "name": "MCRTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs Multi-Cloud Red Team Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-oc2a",
+      "name": "OC2A",
+      "vendor": "CyberWarFare Labs",
+      "level": 30,
+      "fullName": "CyberWarFare Labs Offensive C2 Analyst",
+      "domain": "pentest",
+      "status": "announced"
+    },
+    {
+      "id": "cwl-oco-ai",
+      "name": "OCO-AI",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs Offensive Cyber Operations with AI",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "cwl-web-rta",
+      "name": "WEB-RTA",
+      "vendor": "CyberWarFare Labs",
+      "level": 28,
+      "fullName": "CyberWarFare Labs Web Red Team Analyst",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "ecde",
+      "name": "ECDE",
+      "vendor": "EC-Council",
+      "level": 43,
+      "fullName": "EC-Council Certified DevSecOps Engineer",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "eces",
+      "name": "ECES",
+      "vendor": "EC-Council",
+      "level": 27,
+      "fullName": "EC-Council Certified Encryption Specialist",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "ecih",
+      "name": "ECIH",
+      "vendor": "EC-Council",
+      "level": 41,
+      "fullName": "EC-Council Certified Incident Handler",
+      "domain": "incident-response",
+      "status": "active"
+    },
+    {
+      "id": "ecsa",
+      "name": "ECSA",
+      "vendor": "EC-Council",
+      "level": 39,
+      "fullName": "EC-Council Certified Security Analyst",
+      "domain": "pentest",
+      "status": "retired"
+    },
+    {
+      "id": "gcp-security-engineer",
+      "name": "GCP PCSE",
+      "vendor": "Google Cloud",
+      "level": 42,
+      "fullName": "Google Cloud Professional Cloud Security Engineer",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "gcp-security-operations-engineer",
+      "name": "GCP PSOE",
+      "vendor": "Google Cloud",
+      "level": 40,
+      "fullName": "Google Cloud Professional Security Operations Engineer",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-aws-secure-builder",
+      "name": "AWS Secure Builder",
+      "vendor": "GIAC",
+      "level": 22,
+      "fullName": "GIAC AWS Secure Builder Micro-Credential",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "giac-gaips",
+      "name": "GAIPS",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC AI Platform Security",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "giac-gaipt",
+      "name": "GAIPT",
+      "vendor": "GIAC",
+      "level": 54,
+      "fullName": "GIAC AI Penetration Tester",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "giac-gasae",
+      "name": "GASAE",
+      "vendor": "GIAC",
+      "level": 56,
+      "fullName": "GIAC AI Security Automation Engineer",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gasf",
+      "name": "GASF",
+      "vendor": "GIAC",
+      "level": 55,
+      "fullName": "GIAC Advanced Smartphone Forensics",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gawn",
+      "name": "GAWN",
+      "vendor": "GIAC",
+      "level": 58,
+      "fullName": "GIAC Assessing and Auditing Wireless Networks",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gbfa",
+      "name": "GBFA",
+      "vendor": "GIAC",
+      "level": 42,
+      "fullName": "GIAC Battlefield Forensics and Acquisition",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcad",
+      "name": "GCAD",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Cloud Security Architecture and Design",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcda",
+      "name": "GCDA",
+      "vendor": "GIAC",
+      "level": 54,
+      "fullName": "GIAC Certified Detection Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gced",
+      "name": "GCED",
+      "vendor": "GIAC",
+      "level": 54,
+      "fullName": "GIAC Certified Enterprise Defender",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcfa",
+      "name": "GCFA",
+      "vendor": "GIAC",
+      "level": 67,
+      "fullName": "GIAC Certified Forensic Analyst",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcfe",
+      "name": "GCFE",
+      "vendor": "GIAC",
+      "level": 55,
+      "fullName": "GIAC Certified Forensic Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcfr",
+      "name": "GCFR",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Cloud Forensics Responder",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcia",
+      "name": "GCIA",
+      "vendor": "GIAC",
+      "level": 63,
+      "fullName": "GIAC Certified Intrusion Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcih",
+      "name": "GCIH",
+      "vendor": "GIAC",
+      "level": 55,
+      "fullName": "GIAC Certified Incident Handler",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcip",
+      "name": "GCIP",
+      "vendor": "GIAC",
+      "level": 44,
+      "fullName": "GIAC Critical Infrastructure Protection",
+      "domain": "ot-ics-iot",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcld",
+      "name": "GCLD",
+      "vendor": "GIAC",
+      "level": 50,
+      "fullName": "GIAC Cloud Security Essentials",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcpn",
+      "name": "GCPN",
+      "vendor": "GIAC",
+      "level": 56,
+      "fullName": "GIAC Cloud Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcsa",
+      "name": "GCSA",
+      "vendor": "GIAC",
+      "level": 58,
+      "fullName": "GIAC Cloud Security Automation",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "giac-gctd",
+      "name": "GCTD",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Cloud Threat Detection",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcti",
+      "name": "GCTI",
+      "vendor": "GIAC",
+      "level": 61,
+      "fullName": "GIAC Cyber Threat Intelligence",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "giac-gcux",
+      "name": "GCUX",
+      "vendor": "GIAC",
+      "level": 50,
+      "fullName": "GIAC UNIX Security Administrator",
+      "domain": "security-engineering",
+      "status": "retired"
+    },
+    {
+      "id": "giac-gdat",
+      "name": "GDAT",
+      "vendor": "GIAC",
+      "level": 56,
+      "fullName": "GIAC Defending Advanced Threats",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gdsa",
+      "name": "GDSA",
+      "vendor": "GIAC",
+      "level": 56,
+      "fullName": "GIAC Defensible Security Architect",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-geir",
+      "name": "GEIR",
+      "vendor": "GIAC",
+      "level": 63,
+      "fullName": "GIAC Enterprise Incident Response",
+      "domain": "incident-response",
+      "status": "active"
+    },
+    {
+      "id": "giac-geva",
+      "name": "GEVA",
+      "vendor": "GIAC",
+      "level": 50,
+      "fullName": "GIAC Enterprise Vulnerability Assessor",
+      "domain": "pentest",
+      "status": "retired"
+    },
+    {
+      "id": "giac-gfact",
+      "name": "GFACT",
+      "vendor": "GIAC",
+      "level": 26,
+      "fullName": "GIAC Foundational Cybersecurity Technologies",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-gicsp",
+      "name": "GICSP",
+      "vendor": "GIAC",
+      "level": 48,
+      "fullName": "GIAC Global Industrial Cyber Security Professional",
+      "domain": "ot-ics-iot",
+      "status": "active"
+    },
+    {
+      "id": "giac-gime",
+      "name": "GIME",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC iOS and macOS Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gisf",
+      "name": "GISF",
+      "vendor": "GIAC",
+      "level": 25,
+      "fullName": "GIAC Information Security Fundamentals",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-glir",
+      "name": "GLIR",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Linux Incident Responder",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gmle",
+      "name": "GMLE",
+      "vendor": "GIAC",
+      "level": 62,
+      "fullName": "GIAC Machine Learning Engineer",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "giac-gmob",
+      "name": "GMOB",
+      "vendor": "GIAC",
+      "level": 54,
+      "fullName": "GIAC Mobile Device Security Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gmon",
+      "name": "GMON",
+      "vendor": "GIAC",
+      "level": 59,
+      "fullName": "GIAC Continuous Monitoring",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gnfa",
+      "name": "GNFA",
+      "vendor": "GIAC",
+      "level": 65,
+      "fullName": "GIAC Network Forensic Analyst",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-goaa",
+      "name": "GOAA",
+      "vendor": "GIAC",
+      "level": 52,
+      "fullName": "GIAC Offensive AI Analyst",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gosi",
+      "name": "GOSI",
+      "vendor": "GIAC",
+      "level": 54,
+      "fullName": "GIAC Open Source Intelligence",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "giac-gpcs",
+      "name": "GPCS",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Public Cloud Security",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "giac-gpen",
+      "name": "GPEN",
+      "vendor": "GIAC",
+      "level": 61,
+      "fullName": "GIAC Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gppa",
+      "name": "GPPA",
+      "vendor": "GIAC",
+      "level": 50,
+      "fullName": "GIAC Perimeter Protection Analyst",
+      "domain": "security-engineering",
+      "status": "retired"
+    },
+    {
+      "id": "giac-gpyc",
+      "name": "GPYC",
+      "vendor": "GIAC",
+      "level": 52,
+      "fullName": "GIAC Python Coder",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "giac-grem",
+      "name": "GREM",
+      "vendor": "GIAC",
+      "level": 72,
+      "fullName": "GIAC Reverse Engineering Malware",
+      "domain": "malware-re",
+      "status": "active"
+    },
+    {
+      "id": "giac-grid",
+      "name": "GRID",
+      "vendor": "GIAC",
+      "level": 58,
+      "fullName": "GIAC Response and Industrial Defense",
+      "domain": "ot-ics-iot",
+      "status": "active"
+    },
+    {
+      "id": "giac-grtp",
+      "name": "GRTP",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Red Team Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gse",
+      "name": "GSE",
+      "vendor": "GIAC",
+      "level": 95,
+      "fullName": "GIAC Security Expert",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-gsec",
+      "name": "GSEC",
+      "vendor": "GIAC",
+      "level": 42,
+      "fullName": "GIAC Security Essentials",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-gsoa",
+      "name": "GSOA",
+      "vendor": "GIAC",
+      "level": 62,
+      "fullName": "GIAC Strategic OSINT Analyst",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "giac-gsoc",
+      "name": "GSOC",
+      "vendor": "GIAC",
+      "level": 52,
+      "fullName": "GIAC Security Operations Certified",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gsp",
+      "name": "GSP",
+      "vendor": "GIAC",
+      "level": 84,
+      "fullName": "GIAC Security Professional",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-gssp-java",
+      "name": "GSSP-JAVA",
+      "vendor": "GIAC",
+      "level": 50,
+      "fullName": "GIAC Secure Software Programmer - Java",
+      "domain": "appsec",
+      "status": "retired"
+    },
+    {
+      "id": "giac-gssp-net",
+      "name": "GSSP-NET",
+      "vendor": "GIAC",
+      "level": 50,
+      "fullName": "GIAC Secure Software Programmer - .NET",
+      "domain": "appsec",
+      "status": "retired"
+    },
+    {
+      "id": "giac-gwapt",
+      "name": "GWAPT",
+      "vendor": "GIAC",
+      "level": 60,
+      "fullName": "GIAC Web Application Penetration Tester",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "giac-gweb",
+      "name": "GWEB",
+      "vendor": "GIAC",
+      "level": 58,
+      "fullName": "GIAC Certified Web Application Defender",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "giac-gx-cs",
+      "name": "GX-CS",
+      "vendor": "GIAC",
+      "level": 70,
+      "fullName": "GIAC Experienced Cybersecurity Specialist",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "giac-gx-fa",
+      "name": "GX-FA",
+      "vendor": "GIAC",
+      "level": 77,
+      "fullName": "GIAC Experienced Forensics Analyst",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gx-fe",
+      "name": "GX-FE",
+      "vendor": "GIAC",
+      "level": 72,
+      "fullName": "GIAC Experienced Forensics Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "giac-gx-ia",
+      "name": "GX-IA",
+      "vendor": "GIAC",
+      "level": 75,
+      "fullName": "GIAC Experienced Intrusion Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "giac-gx-ih",
+      "name": "GX-IH",
+      "vendor": "GIAC",
+      "level": 73,
+      "fullName": "GIAC Experienced Incident Handler",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gx-pt",
+      "name": "GX-PT",
+      "vendor": "GIAC",
+      "level": 76,
+      "fullName": "GIAC Experienced Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "giac-gxpn",
+      "name": "GXPN",
+      "vendor": "GIAC",
+      "level": 72,
+      "fullName": "GIAC Exploit Researcher and Advanced Penetration Tester",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "htb-cape",
+      "name": "CAPE",
+      "vendor": "Hack The Box",
+      "level": 69,
+      "fullName": "HTB Certified Active Directory Pentesting Expert",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "htb-cbbh",
+      "name": "CBBH",
+      "vendor": "Hack The Box",
+      "level": 55,
+      "fullName": "HTB Certified Bug Bounty Hunter",
+      "domain": "webapp",
+      "status": "retired"
+    },
+    {
+      "id": "htb-cdep",
+      "name": "CDEP",
+      "vendor": "Hack The Box",
+      "level": 64,
+      "fullName": "HTB Certified Detection Engineering Principal",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "htb-cdsa",
+      "name": "CDSA",
+      "vendor": "Hack The Box",
+      "level": 57,
+      "fullName": "HTB Certified Defensive Security Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "htb-cjca",
+      "name": "CJCA",
+      "vendor": "Hack The Box",
+      "level": 40,
+      "fullName": "HTB Certified Junior Cybersecurity Associate",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "htb-coae",
+      "name": "COAE",
+      "vendor": "Hack The Box",
+      "level": 62,
+      "fullName": "HTB Certified Offensive AI Expert",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "htb-cpts",
+      "name": "CPTS",
+      "vendor": "Hack The Box",
+      "level": 62,
+      "fullName": "HTB Certified Penetration Testing Specialist",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "htb-cwee",
+      "name": "CWEE",
+      "vendor": "Hack The Box",
+      "level": 70,
+      "fullName": "HTB Certified Web Exploitation Expert",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "htb-cwes",
+      "name": "CWES",
+      "vendor": "Hack The Box",
+      "level": 56,
+      "fullName": "HTB Certified Web Exploitation Specialist",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "htb-cwpe",
+      "name": "CWPE",
+      "vendor": "Hack The Box",
+      "level": 55,
+      "fullName": "HTB Certified Wi-Fi Pentesting Expert",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "iacis-cawfe",
+      "name": "CAWFE",
+      "vendor": "IACIS",
+      "level": 66,
+      "fullName": "IACIS Certified Advanced Windows Forensic Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "iacis-cfce",
+      "name": "CFCE",
+      "vendor": "IACIS",
+      "level": 64,
+      "fullName": "IACIS Certified Forensic Computer Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "iacis-icmde",
+      "name": "ICMDE",
+      "vendor": "IACIS",
+      "level": 58,
+      "fullName": "IACIS Certified Mobile Device Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "ics-scada",
+      "name": "ICS/SCADA",
+      "vendor": "EC-Council",
+      "level": 36,
+      "fullName": "ICS/SCADA Cybersecurity",
+      "domain": "ot-ics-iot",
+      "status": "active"
+    },
+    {
+      "id": "ine-eais",
+      "name": "eAIS",
+      "vendor": "INE Security",
+      "level": 26,
+      "fullName": "INE AI Systems Security Specialist",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "ine-ecdfp",
+      "name": "eCDFP",
+      "vendor": "INE Security",
+      "level": 52,
+      "fullName": "INE Certified Digital Forensics Professional",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "ine-ecir",
+      "name": "eCIR",
+      "vendor": "INE Security",
+      "level": 52,
+      "fullName": "INE Certified Incident Responder",
+      "domain": "incident-response",
+      "status": "active"
+    },
+    {
+      "id": "ine-ecmap",
+      "name": "eCMAP",
+      "vendor": "INE Security",
+      "level": 58,
+      "fullName": "eLearnSecurity Certified Malware Analysis Professional",
+      "domain": "malware-re",
+      "status": "retired"
+    },
+    {
+      "id": "ine-ecppt",
+      "name": "eCPPT",
+      "vendor": "INE Security",
+      "level": 53,
+      "fullName": "INE Certified Professional Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "ine-ecptx",
+      "name": "eCPTX",
+      "vendor": "INE Security",
+      "level": 64,
+      "fullName": "eLearnSecurity Certified Penetration Tester eXtreme",
+      "domain": "pentest",
+      "status": "retired"
+    },
+    {
+      "id": "ine-ecre",
+      "name": "eCRE",
+      "vendor": "INE Security",
+      "level": 51,
+      "fullName": "eLearnSecurity Certified Reverse Engineer",
+      "domain": "malware-re",
+      "status": "retired"
+    },
+    {
+      "id": "ine-ecthp",
+      "name": "eCTHP",
+      "vendor": "INE Security",
+      "level": 52,
+      "fullName": "INE Certified Threat Hunting Professional",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "ine-ecxd",
+      "name": "eCXD",
+      "vendor": "INE Security",
+      "level": 64,
+      "fullName": "eLearnSecurity Certified eXploit Developer",
+      "domain": "exploitdev",
+      "status": "retired"
+    },
+    {
+      "id": "ine-eeda",
+      "name": "eEDA",
+      "vendor": "INE Security",
+      "level": 40,
+      "fullName": "INE Enterprise Defense Administrator",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "ine-eiama",
+      "name": "eIAMA",
+      "vendor": "INE Security",
+      "level": 38,
+      "fullName": "INE Certified Identity and Access Management Technologist",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "ine-ejpt",
+      "name": "eJPT",
+      "vendor": "INE Security",
+      "level": 30,
+      "fullName": "INE Junior Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "ine-emapt",
+      "name": "eMAPT",
+      "vendor": "INE Security",
+      "level": 52,
+      "fullName": "INE Mobile Application Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "ine-esoc",
+      "name": "eSOC",
+      "vendor": "INE Security",
+      "level": 38,
+      "fullName": "INE Security Operations Certified – Level 1",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "ine-ewdp",
+      "name": "eWDP",
+      "vendor": "INE Security",
+      "level": 50,
+      "fullName": "eLearnSecurity Web Defense Professional",
+      "domain": "appsec",
+      "status": "retired"
+    },
+    {
+      "id": "ine-ewpt",
+      "name": "eWPT",
+      "vendor": "INE Security",
+      "level": 50,
+      "fullName": "INE Web Application Penetration Tester",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "ine-ewptxv2",
+      "name": "eWPTX",
+      "vendor": "INE Security",
+      "level": 60,
+      "fullName": "INE Web Application Penetration Tester eXtreme",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "isaca-aaia",
+      "name": "AAIA",
+      "vendor": "ISACA",
+      "level": 46,
+      "fullName": "ISACA Advanced in AI Audit",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "isaca-aair",
+      "name": "AAIR",
+      "vendor": "ISACA",
+      "level": 45,
+      "fullName": "ISACA Advanced in AI Risk",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "isaca-aaism",
+      "name": "AAISM",
+      "vendor": "ISACA",
+      "level": 47,
+      "fullName": "ISACA Advanced in AI Security Management",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "isaca-ccoa",
+      "name": "CCOA",
+      "vendor": "ISACA",
+      "level": 47,
+      "fullName": "ISACA Certified Cybersecurity Operations Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "isaca-ccs",
+      "name": "CCS",
+      "vendor": "ISACA",
+      "level": 29,
+      "fullName": "ISACA Certified Cybersecurity Specialist",
+      "domain": "security-engineering",
+      "status": "announced"
+    },
+    {
+      "id": "isc2-ai-security",
+      "name": "ISC2 AI",
+      "vendor": "ISC²",
+      "level": 44,
+      "fullName": "ISC2 AI Security Certification (pilot; name and acronym not yet announced)",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "isc2-cc",
+      "name": "CC",
+      "vendor": "ISC²",
+      "level": 24,
+      "fullName": "ISC² Certified in Cybersecurity",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "isc2-ccsp",
+      "name": "CCSP",
+      "vendor": "ISC²",
+      "level": 50,
+      "fullName": "ISC² Certified Cloud Security Professional",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "isc2-csslp",
+      "name": "CSSLP",
+      "vendor": "ISC²",
+      "level": 50,
+      "fullName": "ISC² Certified Secure Software Lifecycle Professional",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "isc2-issap",
+      "name": "ISSAP",
+      "vendor": "ISC²",
+      "level": 56,
+      "fullName": "ISC² Information Systems Security Architecture Professional",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "isc2-issep",
+      "name": "ISSEP",
+      "vendor": "ISC²",
+      "level": 56,
+      "fullName": "ISC² Information Systems Security Engineering Professional",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "isc2-sscp",
+      "name": "SSCP",
+      "vendor": "ISC²",
+      "level": 38,
+      "fullName": "ISC² Systems Security Certified Practitioner",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "isfce-cce",
+      "name": "CCE",
+      "vendor": "ISFCE",
+      "level": 52,
+      "fullName": "ISFCE Certified Computer Examiner",
+      "domain": "forensics",
+      "status": "active"
+    },
+    {
+      "id": "klcp",
+      "name": "KLCP",
+      "vendor": "OffSec",
+      "level": 24,
+      "fullName": "Kali Linux Certified Professional",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "lf-saia",
+      "name": "SAIA",
+      "vendor": "Linux Foundation",
+      "level": 22,
+      "fullName": "Linux Foundation Secure AI Associate",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "lpt-master",
+      "name": "LPT Master",
+      "vendor": "EC-Council",
+      "level": 66,
+      "fullName": "Licensed Penetration Tester Master",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "mad20-adem",
+      "name": "MAD ADEM",
+      "vendor": "MAD20",
+      "level": 37,
+      "fullName": "MAD20 ATT&CK Adversary Emulation",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "mad20-cti",
+      "name": "MAD CTI",
+      "vendor": "MAD20",
+      "level": 37,
+      "fullName": "MAD20 ATT&CK Cyber Threat Intelligence",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "mad20-fund",
+      "name": "MAD FUND",
+      "vendor": "MAD20",
+      "level": 11,
+      "fullName": "MAD20 ATT&CK Fundamentals",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "mad20-pt",
+      "name": "MAD PT",
+      "vendor": "MAD20",
+      "level": 37,
+      "fullName": "MAD20 ATT&CK Purple Teaming",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "mad20-soc",
+      "name": "MAD SOC",
+      "vendor": "MAD20",
+      "level": 36,
+      "fullName": "MAD20 ATT&CK SOC Assessments",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "mad20-thde",
+      "name": "MAD THDE",
+      "vendor": "MAD20",
+      "level": 36,
+      "fullName": "MAD20 ATT&CK Threat Hunting and Detection Engineering",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "ms-az-500",
+      "name": "AZ-500",
+      "vendor": "Microsoft",
+      "level": 38,
+      "fullName": "Microsoft Azure Security Engineer Associate",
+      "domain": "cloud",
+      "status": "retired"
+    },
+    {
+      "id": "ms-sc-100",
+      "name": "SC-100",
+      "vendor": "Microsoft",
+      "level": 45,
+      "fullName": "Microsoft Cybersecurity Architect Expert",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "ms-sc-200",
+      "name": "SC-200",
+      "vendor": "Microsoft",
+      "level": 35,
+      "fullName": "Microsoft Security Operations Analyst Associate",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "ms-sc-300",
+      "name": "SC-300",
+      "vendor": "Microsoft",
+      "level": 34,
+      "fullName": "Microsoft Identity and Access Administrator Associate",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "ms-sc-401",
+      "name": "SC-401",
+      "vendor": "Microsoft",
+      "level": 33,
+      "fullName": "Microsoft Information Security Administrator Associate",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "ms-sc-500",
+      "name": "SC-500",
+      "vendor": "Microsoft",
+      "level": 35,
+      "fullName": "Microsoft Cloud and AI Security Engineer Associate",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "ms-sc-900",
+      "name": "SC-900",
+      "vendor": "Microsoft",
+      "level": 20,
+      "fullName": "Microsoft Security, Compliance and Identity Fundamentals",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "osai",
+      "name": "OSAI",
+      "vendor": "OffSec",
+      "level": 70,
+      "fullName": "OffSec AI Red Teamer",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "oscc-sec",
+      "name": "OSCC-SEC",
+      "vendor": "OffSec",
+      "level": 32,
+      "fullName": "OffSec CyberCore Certified",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "oscc-sjd",
+      "name": "OSCC-SJD",
+      "vendor": "OffSec",
+      "level": 34,
+      "fullName": "OffSec CyberCore Certified – Secure Java Development",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "osce3",
+      "name": "OSCE³",
+      "vendor": "OffSec",
+      "level": 83,
+      "fullName": "OffSec Certified Expert ³",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "oscp",
+      "name": "OSCP",
+      "vendor": "OffSec",
+      "level": 64,
+      "fullName": "OffSec Certified Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "osda",
+      "name": "OSDA",
+      "vendor": "OffSec",
+      "level": 53,
+      "fullName": "OffSec Defense Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "osed",
+      "name": "OSED",
+      "vendor": "OffSec",
+      "level": 75,
+      "fullName": "OffSec Exploit Developer",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "osee",
+      "name": "OSEE",
+      "vendor": "OffSec",
+      "level": 90,
+      "fullName": "OffSec Exploitation Expert",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "osep",
+      "name": "OSEP",
+      "vendor": "OffSec",
+      "level": 74,
+      "fullName": "OffSec Experienced Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "osir",
+      "name": "OSIR",
+      "vendor": "OffSec",
+      "level": 50,
+      "fullName": "OffSec Incident Responder",
+      "domain": "incident-response",
+      "status": "active"
+    },
+    {
+      "id": "osmr",
+      "name": "OSMR",
+      "vendor": "OffSec",
+      "level": 74,
+      "fullName": "OffSec macOS Researcher",
+      "domain": "exploitdev",
+      "status": "retired"
+    },
+    {
+      "id": "osth",
+      "name": "OSTH",
+      "vendor": "OffSec",
+      "level": 50,
+      "fullName": "OffSec Threat Hunter",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "oswa",
+      "name": "OSWA",
+      "vendor": "OffSec",
+      "level": 52,
+      "fullName": "OffSec Web Assessor",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "oswe",
+      "name": "OSWE",
+      "vendor": "OffSec",
+      "level": 74,
+      "fullName": "OffSec Web Expert",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "oswp",
+      "name": "OSWP",
+      "vendor": "OffSec",
+      "level": 46,
+      "fullName": "OffSec Wireless Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "pdso-caase",
+      "name": "CAASE",
+      "vendor": "Practical DevSecOps",
+      "level": 42,
+      "fullName": "Practical DevSecOps Certified Agentic AI Security Expert",
+      "domain": "ai-security",
+      "status": "announced"
+    },
+    {
+      "id": "pdso-caisp",
+      "name": "CAISP",
+      "vendor": "Practical DevSecOps",
+      "level": 42,
+      "fullName": "Practical DevSecOps Certified AI Security Professional",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "pdso-casp",
+      "name": "CASP",
+      "vendor": "Practical DevSecOps",
+      "level": 42,
+      "fullName": "Practical DevSecOps Certified API Security Professional",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "pdso-ccnse",
+      "name": "CCNSE",
+      "vendor": "Practical DevSecOps",
+      "level": 52,
+      "fullName": "Practical DevSecOps Certified Cloud-Native Security Expert",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "pdso-ccse",
+      "name": "PDSO-CCSE",
+      "vendor": "Practical DevSecOps",
+      "level": 43,
+      "fullName": "Practical DevSecOps Certified Container Security Expert",
+      "domain": "cloud",
+      "status": "active"
+    },
+    {
+      "id": "pdso-cde",
+      "name": "CDE",
+      "vendor": "Practical DevSecOps",
+      "level": 56,
+      "fullName": "Practical DevSecOps Certified DevSecOps Expert",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "pdso-cdp",
+      "name": "CDP",
+      "vendor": "Practical DevSecOps",
+      "level": 42,
+      "fullName": "Practical DevSecOps Certified DevSecOps Professional",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "pdso-cmcpse",
+      "name": "CMCPSE",
+      "vendor": "Practical DevSecOps",
+      "level": 41,
+      "fullName": "Practical DevSecOps Certified MCP Security Expert",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "pdso-csc",
+      "name": "CSC",
+      "vendor": "Practical DevSecOps",
+      "level": 31,
+      "fullName": "Practical DevSecOps Certified Security Champion",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "pdso-csse",
+      "name": "CSSE",
+      "vendor": "Practical DevSecOps",
+      "level": 42,
+      "fullName": "Practical DevSecOps Certified Software Supply Chain Security Expert",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "pdso-ctmp",
+      "name": "CTMP",
+      "vendor": "Practical DevSecOps",
+      "level": 41,
+      "fullName": "Practical DevSecOps Certified Threat Modeling Professional",
+      "domain": "appsec",
+      "status": "active"
+    },
+    {
+      "id": "portswigger-bscp",
+      "name": "BSCP",
+      "vendor": "PortSwigger",
+      "level": 67,
+      "fullName": "Burp Suite Certified Practitioner",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "securitypaths-crp",
+      "name": "CRP",
+      "vendor": "SecurityPaths Academy",
+      "level": 32,
+      "fullName": "SecurityPaths Certified Recon Professional",
+      "domain": "pentest",
+      "status": "announced"
+    },
+    {
+      "id": "splunk-cyber-defense-architect",
+      "name": "Splunk Defense Architect",
+      "vendor": "Splunk",
+      "level": 42,
+      "fullName": "Splunk Certified Cybersecurity Defense Architect",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "splunk-soar-automation-developer",
+      "name": "Splunk SOAR Dev",
+      "vendor": "Splunk",
+      "level": 38,
+      "fullName": "Splunk SOAR Certified Automation Developer",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "splunk-splk-5001",
+      "name": "Splunk Defense Analyst",
+      "vendor": "Splunk",
+      "level": 36,
+      "fullName": "Splunk Certified Cybersecurity Defense Analyst",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "splunk-splk-5002",
+      "name": "Splunk Defense Engineer",
+      "vendor": "Splunk",
+      "level": 39,
+      "fullName": "Splunk Certified Cybersecurity Defense Engineer",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "splunk-splunk-es-admin",
+      "name": "Splunk ES Admin",
+      "vendor": "Splunk",
+      "level": 37,
+      "fullName": "Splunk Enterprise Security Certified Admin",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "tcm-papa",
+      "name": "PAPA",
+      "vendor": "TCM Security",
+      "level": 42,
+      "fullName": "TCM Security Practical AI Pentest Associate",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "tcm-phda",
+      "name": "PHDA",
+      "vendor": "TCM Security",
+      "level": 27,
+      "fullName": "TCM Security Practical Help Desk Associate",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pipa",
+      "name": "PIPA",
+      "vendor": "TCM Security",
+      "level": 42,
+      "fullName": "TCM Security Practical IoT Pentest Associate",
+      "domain": "ot-ics-iot",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pjpt",
+      "name": "PJPT",
+      "vendor": "TCM Security",
+      "level": 40,
+      "fullName": "TCM Security Practical Junior Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pmpa",
+      "name": "PMPA",
+      "vendor": "TCM Security",
+      "level": 42,
+      "fullName": "TCM Security Practical Mobile Pentest Associate",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pmrp",
+      "name": "PMRP",
+      "vendor": "TCM Security",
+      "level": 55,
+      "fullName": "TCM Security Practical Malware Research Professional",
+      "domain": "malware-re",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pnpt",
+      "name": "PNPT",
+      "vendor": "TCM Security",
+      "level": 54,
+      "fullName": "TCM Security Practical Network Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "tcm-porp",
+      "name": "PORP",
+      "vendor": "TCM Security",
+      "level": 50,
+      "fullName": "TCM Security Practical OSINT Research Professional",
+      "domain": "threat-intel",
+      "status": "active"
+    },
+    {
+      "id": "tcm-psaa",
+      "name": "PSAA",
+      "vendor": "TCM Security",
+      "level": 42,
+      "fullName": "TCM Security Practical SOC Analyst Associate",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "tcm-psap",
+      "name": "PSAP",
+      "vendor": "TCM Security",
+      "level": 52,
+      "fullName": "TCM Security Practical SOC Analyst Professional",
+      "domain": "incident-response",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pwpa",
+      "name": "PWPA",
+      "vendor": "TCM Security",
+      "level": 42,
+      "fullName": "TCM Security Practical Web Pentest Associate",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pwpe",
+      "name": "PWPE",
+      "vendor": "TCM Security",
+      "level": 60,
+      "fullName": "TCM Security Practical Web Pentest Expert",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "tcm-pwpp",
+      "name": "PWPP",
+      "vendor": "TCM Security",
+      "level": 52,
+      "fullName": "TCM Security Practical Web Pentest Professional",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "thm-ai1",
+      "name": "AI1",
+      "vendor": "TryHackMe",
+      "level": 30,
+      "fullName": "TryHackMe AI Security Level 1",
+      "domain": "ai-security",
+      "status": "active"
+    },
+    {
+      "id": "thm-pt1",
+      "name": "PT1",
+      "vendor": "TryHackMe",
+      "level": 38,
+      "fullName": "TryHackMe Junior Penetration Tester",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "thm-pt2",
+      "name": "PT2",
+      "vendor": "TryHackMe",
+      "level": 58,
+      "fullName": "TryHackMe Penetration Tester Level 2",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "thm-sal1",
+      "name": "SAL1",
+      "vendor": "TryHackMe",
+      "level": 38,
+      "fullName": "TryHackMe Security Analyst Level 1",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "thm-sal2",
+      "name": "SAL2",
+      "vendor": "TryHackMe",
+      "level": 50,
+      "fullName": "TryHackMe Security Analyst Level 2",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "thm-sec0",
+      "name": "SEC0",
+      "vendor": "TryHackMe",
+      "level": 17,
+      "fullName": "TryHackMe Pre Security",
+      "domain": "security-engineering",
+      "status": "active"
+    },
+    {
+      "id": "thm-sec1",
+      "name": "SEC1",
+      "vendor": "TryHackMe",
+      "level": 31,
+      "fullName": "TryHackMe Cyber Security 101",
+      "domain": "soc",
+      "status": "active"
+    },
+    {
+      "id": "thm-web1",
+      "name": "WEB1",
+      "vendor": "TryHackMe",
+      "level": 48,
+      "fullName": "TryHackMe Web App Pentester Level 1",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "wahs",
+      "name": "WAHS",
+      "vendor": "EC-Council",
+      "level": 43,
+      "fullName": "Web Application Hacking and Security (Certified Web Application Associate / Professional / Expert)",
+      "domain": "webapp",
+      "status": "active"
+    },
+    {
+      "id": "wifichallenge-cwp",
+      "name": "CWP",
+      "vendor": "SecurityPaths Academy",
+      "level": 32,
+      "fullName": "Certified WiFiChallenge Professional",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "wkl-artoc",
+      "name": "ARTOC",
+      "vendor": "White Knight Labs",
+      "level": 66,
+      "fullName": "White Knight Labs Advanced Red Team Operations Certification",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "wkl-ascpc",
+      "name": "ASCPC",
+      "vendor": "White Knight Labs",
+      "level": 53,
+      "fullName": "White Knight Labs Attacking and Securing CI/CD Pipeline Certification",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "wkl-elpt",
+      "name": "ELPT",
+      "vendor": "White Knight Labs",
+      "level": 44,
+      "fullName": "White Knight Labs Entry-Level Penetration Tester Certification",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "wkl-oadoc",
+      "name": "OADOC",
+      "vendor": "White Knight Labs",
+      "level": 55,
+      "fullName": "White Knight Labs Offensive Active Directory Operations Certification",
+      "domain": "pentest",
+      "status": "announced"
+    },
+    {
+      "id": "wkl-oaotc",
+      "name": "OAOTC",
+      "vendor": "White Knight Labs",
+      "level": 55,
+      "fullName": "White Knight Labs Offensive Azure Operations and Tactics Certification",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "wkl-odpc",
+      "name": "ODPC",
+      "vendor": "White Knight Labs",
+      "level": 66,
+      "fullName": "White Knight Labs Offensive Development Practitioner Certification",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "wkl-ogotc",
+      "name": "OGOTC",
+      "vendor": "White Knight Labs",
+      "level": 55,
+      "fullName": "White Knight Labs Offensive GCP Operations and Tactics Certification",
+      "domain": "pentest",
+      "status": "active"
+    },
+    {
+      "id": "zps-crtl",
+      "name": "CRTL",
+      "vendor": "Zero-Point Security",
+      "level": 65,
+      "fullName": "Zero-Point Certified Red Team Lead",
+      "domain": "exploitdev",
+      "status": "active"
+    },
+    {
+      "id": "zps-crto",
+      "name": "CRTO",
+      "vendor": "Zero-Point Security",
+      "level": 56,
+      "fullName": "Zero-Point Certified Red Team Operator",
+      "domain": "pentest",
+      "status": "active"
+    }
+  ]
+}

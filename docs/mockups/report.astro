@@ -1,0 +1,299 @@
+---
+import Base from '../../layouts/Base.astro'
+import MockupShell from '../../components/MockupShell.astro'
+import {
+  SNAPSHOT,
+  AU,
+  SOURCES,
+  ranked,
+  byVendor,
+  movers,
+  roadmapLevel,
+  total,
+  FMT,
+  ROLES,
+} from '../../lib/mockDemand'
+
+/*
+ * Design C — Market Report.
+ *
+ * Not a tool. A quarterly read of the Australian market that someone can
+ * skim in ninety seconds and link to in a Slack channel. It leans on the
+ * things a per-country tracker knows that nobody else publishes: clearance
+ * requirements, state split, and which framework names appear in the ads.
+ *
+ * This is also the design that survives a thin data month, because a number
+ * with a sentence around it is still worth reading when the matrix would be
+ * too sparse to render.
+ */
+
+const top = ranked().slice(0, 14)
+const maxTop = top[0].mentions
+const vendors = byVendor().slice(0, 10)
+const maxVendor = vendors[0].mentions
+const mv = movers()
+const rising = mv.slice(0, 6)
+const falling = mv.slice(-5).reverse()
+
+const maxState = Math.max(...AU.states.map((s) => s.postings))
+const maxClear = Math.max(...AU.clearance.map((s) => s.postings))
+const maxFw = Math.max(...AU.frameworks.map((s) => s.postings))
+const clearedShare =
+  AU.clearance.filter((c) => c.id !== 'none').reduce((a, c) => a + c.postings, 0) / SNAPSHOT.postings
+const topRole = [...ROLES].sort((a, b) => b.postings - a.postings)[0]
+
+const title = 'Market Report — mockup'
+---
+
+<Base title={title} description="Mockup of a quarterly certification demand report." noindex>
+  <MockupShell current="report" />
+
+  <main class="viz mx-auto max-w-[1600px] px-3 pb-16 sm:px-4">
+    <header class="lg-hero mt-4">
+      <p class="text-[11px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+        Australia · {SNAPSHOT.window}
+      </p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-[27px]">
+        What the Australian security market asked for this quarter
+      </h1>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--color-ink-dim)]">
+        CISSP is still named in more than one in four postings and nothing is close. The fastest
+        growth is in AI governance and Microsoft security operations. {FMT.pct(clearedShare)} of all
+        postings require a government security clearance, which remains the single biggest barrier in
+        this market and the one no certification fixes.
+      </p>
+    </header>
+
+    <!-- Hero stat tiles. No chart: these are single numbers. -->
+    <div class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+      {
+        [
+          { k: 'Postings analysed', v: FMT.num(SNAPSHOT.postings), s: `${FMT.num(SNAPSHOT.employers)} employers` },
+          { k: 'Name a certification', v: FMT.pct(SNAPSHOT.withAnyCert), s: 'at least one, anywhere in the ad' },
+          { k: 'Require a clearance', v: FMT.pct(clearedShare), s: 'Baseline, NV1, NV2 or PV' },
+          { k: 'Largest role', v: topRole.label, s: `${FMT.num(topRole.postings)} postings`, small: true },
+        ].map((t) => (
+          <div class="lg-sheet px-5 py-4">
+            <p class="text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+              {t.k}
+            </p>
+            <p class:list={['mt-1 font-bold tracking-tight', t.small ? 'text-lg' : 'text-3xl']}>
+              {t.v}
+            </p>
+            <p class="text-[11px] text-[var(--color-ink-faint)]">{t.s}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-3 grid gap-3 lg:grid-cols-[1.35fr_1fr]">
+      <!-- Most-named certifications -->
+      <section class="lg-sheet py-4">
+        <h2 class="px-1 text-sm font-semibold">Most-named certifications</h2>
+        <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+          Total mentions across all {ROLES.length} roles. A grey dash means the certification sits
+          outside the roadmap's technical-only scope.
+        </p>
+        <ul>
+          {
+            top.map(({ cert, mentions }) => {
+              const level = roadmapLevel(cert)
+              return (
+                <li class="grid grid-cols-[150px_1fr_86px] items-center gap-3 px-1 py-[3.5px]">
+                  <span class="flex items-center gap-1.5 text-xs">
+                    {level === null ? (
+                      <span
+                        class="viz-mono shrink-0 rounded px-1 text-[9.5px] text-[var(--color-ink-faint)]"
+                        style="background: color-mix(in srgb, var(--color-ink) 8%, transparent)"
+                        data-tip="Outside the roadmap's technical-only scope"
+                        tabindex="0"
+                      >
+                        —
+                      </span>
+                    ) : (
+                      <a
+                        href={`/cert/${cert.roadmapId}/`}
+                        class="viz-mono shrink-0 rounded px-1 text-[9.5px] no-underline"
+                        style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
+                        data-tip={`Roadmap level ${level}`}
+                      >
+                        {level}
+                      </a>
+                    )}
+                    <span class="truncate font-medium">{cert.name}</span>
+                  </span>
+                  <span
+                    class="viz-track relative"
+                    data-tip={`<strong>${cert.fullName}</strong><br>${cert.vendor}<br>${FMT.num(mentions)} mentions · ${FMT.pct1(mentions / SNAPSHOT.postings)} of all postings`}
+                    tabindex="0"
+                  >
+                    <span
+                      class="viz-bar absolute inset-y-0 left-0"
+                      style={`width: ${(mentions / maxTop) * 100}%`}
+                    />
+                  </span>
+                  <span class="viz-mono text-right text-[11px] text-[var(--color-ink-dim)]">
+                    {FMT.num(mentions)}
+                    <span class="text-[var(--color-ink-faint)]">
+                      {' '}
+                      {FMT.pct(mentions / SNAPSHOT.postings)}
+                    </span>
+                  </span>
+                </li>
+              )
+            })
+          }
+        </ul>
+      </section>
+
+      <!-- Movers. Delta carries an arrow and a sign, never colour alone. -->
+      <section class="lg-sheet py-4">
+        <h2 class="px-1 text-sm font-semibold">Movers</h2>
+        <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+          Change against the previous 90 days. Certifications under 40 mentions are excluded, because
+          at that volume the change is noise.
+        </p>
+        {
+          [
+            { head: 'Rising', rows: rising, dir: 'up' as const },
+            { head: 'Falling', rows: falling, dir: 'down' as const },
+          ].map((group) => (
+            <div class="mb-3 last:mb-0">
+              <p class="px-1 pb-1 text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+                {group.head}
+              </p>
+              <ul>
+                {group.rows.map(({ name, vendor, change }) => (
+                  <li class="flex items-baseline justify-between gap-2 px-1 py-[3px] text-xs">
+                    <span class="truncate">
+                      <span class="font-medium">{name}</span>
+                      <span class="ml-1.5 text-[10.5px] text-[var(--color-ink-faint)]">{vendor}</span>
+                    </span>
+                    <span
+                      class="viz-mono shrink-0 text-[11px] font-semibold"
+                      style={`color: var(--delta-${change >= 0 ? 'up' : 'down'})`}
+                    >
+                      <span aria-hidden="true">{change >= 0 ? '▲' : '▼'}</span>
+                      {FMT.change(change)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+
+    <!-- The Australia-only panel. This is the part a global tracker cannot copy. -->
+    <section class="mt-3">
+      <h2 class="px-1 text-sm font-semibold">Only visible in Australia</h2>
+      <div class="mt-2 grid gap-3 lg:grid-cols-3">
+        {
+          [
+            { head: 'Security clearance required', rows: AU.clearance, max: maxClear, note: 'Most ACT postings and a large share of defence-adjacent consulting. No certification substitutes for it, and most require citizenship.' },
+            { head: 'Where the work is', rows: AU.states, max: maxState, note: 'ACT punches far above its population because of government and the consultancies serving it.' },
+            { head: 'Frameworks named in the ad', rows: AU.frameworks, max: maxFw, note: 'Essential Eight and the ISM are Australian instruments that appear in ads the way NIST does elsewhere.' },
+          ].map((panel) => (
+            <div class="lg-sheet py-4">
+              <h3 class="px-1 text-xs font-semibold">{panel.head}</h3>
+              <ul class="mt-2">
+                {panel.rows.map((r) => (
+                  <li class="grid grid-cols-[94px_1fr_64px] items-center gap-2 px-1 py-[3px]">
+                    <span class="truncate text-[11.5px]">{r.label}</span>
+                    <span
+                      class="viz-track relative"
+                      data-tip={`<strong>${r.label}</strong><br>${FMT.num(r.postings)} postings — ${FMT.pct1(r.postings / SNAPSHOT.postings)}`}
+                      tabindex="0"
+                    >
+                      <span
+                        class="viz-bar absolute inset-y-0 left-0"
+                        style={`width: ${(r.postings / panel.max) * 100}%`}
+                      />
+                    </span>
+                    <span class="viz-mono text-right text-[10.5px] text-[var(--color-ink-dim)]">
+                      {FMT.num(r.postings)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-2 px-1 text-[10.5px] leading-relaxed text-[var(--color-ink-faint)]">
+                {panel.note}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="mt-3 grid gap-3 lg:grid-cols-[1fr_1fr]">
+      <!-- Issuing bodies -->
+      <section class="lg-sheet py-4">
+        <h2 class="px-1 text-sm font-semibold">Issuing bodies by share of voice</h2>
+        <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+          Mentions of all of a body's certifications, combined.
+        </p>
+        <ul>
+          {
+            vendors.map((v) => (
+              <li class="grid grid-cols-[150px_1fr_72px] items-center gap-3 px-1 py-[3px]">
+                <span class="truncate text-xs">{v.vendor}</span>
+                <span
+                  class="viz-track relative"
+                  data-tip={`<strong>${v.vendor}</strong><br>${FMT.num(v.mentions)} mentions across ${v.certs} certification${v.certs === 1 ? '' : 's'}`}
+                  tabindex="0"
+                >
+                  <span
+                    class="viz-bar absolute inset-y-0 left-0"
+                    style={`width: ${(v.mentions / maxVendor) * 100}%`}
+                  />
+                </span>
+                <span class="viz-mono text-right text-[11px] text-[var(--color-ink-dim)]">
+                  {FMT.num(v.mentions)}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Method. Non-negotiable: the same discipline as the cert `sources` arrays. -->
+      <section class="lg-sheet py-4">
+        <h2 class="px-1 text-sm font-semibold">Where the numbers come from</h2>
+        <p class="px-1 pb-3 text-[11px] leading-relaxed text-[var(--color-ink-faint)]">
+          LinkedIn, SEEK and Indeed all prohibit automated collection in their terms, so none of them
+          is scraped. Coverage comes from aggregator APIs and official Australian government feeds
+          instead, which is narrower but can be published and reproduced.
+        </p>
+        <ul class="px-1">
+          {
+            SOURCES.map((s) => (
+              <li class="flex items-baseline justify-between gap-3 border-b border-[var(--color-edge)] py-1.5 text-xs last:border-0">
+                <span>
+                  <span class="font-medium">{s.name}</span>
+                  <span class="block text-[10.5px] text-[var(--color-ink-faint)]">{s.note}</span>
+                </span>
+                <span class="viz-mono shrink-0 text-[10px] text-[var(--color-ink-faint)]">
+                  {s.status}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-3 px-1 text-[10.5px] leading-relaxed text-[var(--color-ink-faint)]">
+          A mention is a certification named anywhere in the posting, required or desirable. The two
+          are worth separating later; this snapshot does not.
+        </p>
+      </section>
+    </div>
+
+    <p class="lg-note mt-6 text-xs leading-relaxed">
+      <strong>What this design is good at.</strong> It is the one people will share, and the only one
+      that reads well when the dataset is thin or a month is missing. It also makes room to say what a
+      certification cannot buy you in this market, which is the honest headline: a clearance.
+      <br /><br />
+      <strong>What it is bad at.</strong> You cannot interrogate it. Nobody can answer "what should I
+      take for a DFIR role in Brisbane" from this page — it tells, it does not let you ask.
+    </p>
+  </main>
+</Base>

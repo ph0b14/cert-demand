@@ -1,0 +1,180 @@
+---
+/**
+ * Shared chrome for the three demand-tracker mockups: the "this data is fake"
+ * banner, the switcher between designs, and the visualisation colour tokens.
+ *
+ * The tokens are the one part worth keeping when a design is chosen. They are a
+ * seven-step sequential crimson ramp built from the site's own --pri-color,
+ * chosen light-to-dark and checked for monotonic OKLab lightness; dark mode is a
+ * separately chosen set of steps against the dark surface, not an inverted copy.
+ * Cell labels take ink A on steps 0-4 and ink B on steps 5-6, which keeps every
+ * label at or above 4.5:1 in both themes.
+ *
+ * The site's four band hues are deliberately NOT used as a categorical series
+ * palette here: defensive blue and platform green sit 9.5 ΔE apart in normal
+ * vision, which is fine for large labelled column headers on the roadmap but
+ * fails as small chart marks. Magnitude is the job in every chart below, so
+ * these views encode it with one hue and carry grouping through layout instead.
+ */
+interface Props {
+  current: 'matrix' | 'role' | 'report'
+}
+const { current } = Astro.props
+const DESIGNS = [
+  { id: 'matrix', label: 'A · Demand Matrix', href: '/demand-mockups/matrix/' },
+  { id: 'role', label: 'B · Role Lens', href: '/demand-mockups/role/' },
+  { id: 'report', label: 'C · Market Report', href: '/demand-mockups/report/' },
+]
+---
+
+<div class="mx-auto max-w-[1600px] px-3 pt-3 sm:px-4">
+  <p
+    class="rounded-2xl px-4 py-2.5 text-xs leading-relaxed"
+    style="background: color-mix(in srgb, #b32024 12%, var(--lg-sheet)); box-shadow: inset 0 0 0 0.75px var(--lg-hair);"
+  >
+    <strong>Mockup — every number on this page is invented.</strong> No job board has been queried.
+    The counts exist only so the layout can be judged; they are plausible shapes for the Australian
+    market, not measurements.
+  </p>
+
+  <nav aria-label="Mockup designs" class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+    <a href="/demand-mockups/" class="lg-btn inline-block px-3 py-1.5">← All three</a>
+    {
+      DESIGNS.map((d) => (
+        <a
+          href={d.href}
+          aria-current={current === d.id ? 'page' : undefined}
+          class:list={['lg-btn inline-block px-3 py-1.5', current === d.id && 'font-semibold']}
+          style={current === d.id ? 'outline: 1.5px solid var(--color-ink-faint)' : undefined}
+        >
+          {d.label}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<style is:global>
+  .viz {
+    --heat-0: #fbeef1;
+    --heat-1: #f3d3dc;
+    --heat-2: #e8b0c0;
+    --heat-3: #d9869f;
+    --heat-4: #c55c7d;
+    --heat-5: #ab3a5e;
+    --heat-6: #8c1a38;
+    /* Labels on steps 0-4 */
+    --heat-ink-a: #141418;
+    /* Labels on steps 5-6 */
+    --heat-ink-b: #ffffff;
+    --heat-empty: color-mix(in srgb, var(--color-ink) 5%, transparent);
+    --viz-bar: #ab3a5e;
+    --viz-bar-soft: color-mix(in srgb, #ab3a5e 22%, transparent);
+    --viz-grid: #e7e7e7;
+    --viz-axis: #c2c2c2;
+    --delta-up: #006c10;
+    --delta-down: #b32024;
+  }
+  html[data-theme='dark'] .viz {
+    --heat-0: #241017;
+    --heat-1: #3a1521;
+    --heat-2: #5a2031;
+    --heat-3: #853048;
+    --heat-4: #ae4461;
+    --heat-5: #cf6b86;
+    --heat-6: #eb9db0;
+    --heat-ink-a: #ffffff;
+    --heat-ink-b: #141418;
+    --viz-bar: #cf6b86;
+    --viz-bar-soft: color-mix(in srgb, #cf6b86 20%, transparent);
+    --viz-grid: #303030;
+    --viz-axis: #474747;
+    --delta-up: #53c556;
+    --delta-down: #eb6263;
+  }
+
+  .viz-mono {
+    font-family: var(--monoFont);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A single-series bar. 4px rounded ends on the data end only, anchored to the
+     baseline, so the bar reads as growing from zero rather than floating. */
+  .viz-bar {
+    background: var(--viz-bar);
+    border-radius: 0 4px 4px 0;
+    height: 10px;
+  }
+  .viz-track {
+    background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+    border-radius: 0 4px 4px 0;
+    height: 10px;
+  }
+
+  /* Floating tooltip shared by the matrix and the scatter. */
+  #viz-tip {
+    position: fixed;
+    z-index: 60;
+    max-width: 280px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s;
+    background: color-mix(in srgb, var(--box-color) 96%, transparent);
+    color: var(--color-ink);
+    box-shadow: var(--lg-rim), var(--lg-shadow);
+  }
+  #viz-tip[data-open='true'] {
+    opacity: 1;
+  }
+</style>
+
+<div id="viz-tip" role="status" aria-live="polite"></div>
+
+<script is:inline>
+  /* One delegated listener drives every tooltip on the page. Any element with a
+     data-tip attribute gets a hover card; keyboard focus opens the same card, so
+     the information is not mouse-only. */
+  ;(() => {
+    const tip = document.getElementById('viz-tip')
+    if (!tip) return
+    let raf = 0
+    const place = (x, y) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const r = tip.getBoundingClientRect()
+        const left = Math.min(Math.max(8, x + 14), window.innerWidth - r.width - 8)
+        const top = y - r.height - 14 < 8 ? y + 18 : y - r.height - 14
+        tip.style.left = `${left}px`
+        tip.style.top = `${top}px`
+      })
+    }
+    const show = (el, x, y) => {
+      tip.innerHTML = el.getAttribute('data-tip') || ''
+      tip.dataset.open = 'true'
+      place(x, y)
+    }
+    const hide = () => {
+      tip.dataset.open = 'false'
+    }
+    document.addEventListener('mousemove', (e) => {
+      const el = e.target instanceof Element ? e.target.closest('[data-tip]') : null
+      if (el) show(el, e.clientX, e.clientY)
+      else hide()
+    })
+    document.addEventListener(
+      'focusin',
+      (e) => {
+        const el = e.target instanceof Element ? e.target.closest('[data-tip]') : null
+        if (!el) return hide()
+        const r = el.getBoundingClientRect()
+        show(el, r.left + r.width / 2, r.top)
+      },
+      true,
+    )
+    document.addEventListener('scroll', hide, true)
+  })()
+</script>

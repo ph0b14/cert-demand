@@ -1,0 +1,724 @@
+{
+  "$comment": "Hand-written half of the term dictionary. Everything here is either (a) a certification the roadmap does not carry, because the roadmap is technical-only and these are management, audit, privacy or architecture credentials that employers still ask for, or (b) an override for a roadmap certification whose generated pattern is not good enough. data/demand/patterns.json is BUILT from this file plus data/certs/*.json -- edit this one, then run `npm run demand:dict`. Never edit patterns.json by hand.",
+  "offRoadmap": [
+    {
+      "id": "isc2-cissp",
+      "name": "CISSP",
+      "vendor": "ISC²",
+      "roadmap": null,
+      "pattern": "\\bCISSP\\b"
+    },
+    {
+      "id": "isaca-cism",
+      "name": "CISM",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "\\bCISM\\b"
+    },
+    {
+      "id": "isaca-cisa",
+      "name": "CISA",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "\\bCISA\\b",
+      "note": "Ambiguous: CISA is also the US Cybersecurity and Infrastructure Security Agency. Review every hit before counting."
+    },
+    {
+      "id": "isaca-crisc",
+      "name": "CRISC",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "\\bCRISC\\b"
+    },
+    {
+      "id": "isaca-cgeit",
+      "name": "CGEIT",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "\\bCGEIT\\b"
+    },
+    {
+      "id": "comptia-network-plus",
+      "name": "Network+",
+      "vendor": "CompTIA",
+      "roadmap": null,
+      "pattern": "Network\\s?\\+|CompTIA Network"
+    },
+    {
+      "id": "giac-any",
+      "name": "GIAC (unspecified)",
+      "vendor": "GIAC",
+      "roadmap": null,
+      "pattern": "\\bGIAC\\b|\\bSANS\\b",
+      "note": "Catch-all. Only counts when no specific G-code matched in the same posting."
+    },
+    {
+      "id": "iso27001-la",
+      "name": "ISO 27001 LA",
+      "vendor": "PECB, BSI and others",
+      "roadmap": null,
+      "pattern": "ISO\\s?\\/?\\s?IEC\\s?27001[^.]{0,40}(Lead Auditor|Lead Implementer)|27001 Lead (Auditor|Implementer)"
+    },
+    {
+      "id": "sabsa",
+      "name": "SABSA",
+      "vendor": "The SABSA Institute",
+      "roadmap": null,
+      "pattern": "\\bSABSA\\b"
+    },
+    {
+      "id": "togaf",
+      "name": "TOGAF",
+      "vendor": "The Open Group",
+      "roadmap": null,
+      "pattern": "\\bTOGAF\\b"
+    },
+    {
+      "id": "splunk-any",
+      "name": "Splunk (certified)",
+      "vendor": "Splunk",
+      "roadmap": null,
+      "pattern": "Splunk (Core )?Certified"
+    },
+    {
+      "id": "iapp-cipm",
+      "name": "CIPM",
+      "vendor": "IAPP",
+      "roadmap": null,
+      "pattern": "\\bCIPM\\b"
+    },
+    {
+      "id": "iapp-cipp",
+      "name": "CIPP",
+      "vendor": "IAPP",
+      "roadmap": null,
+      "pattern": "\\bCIPP\\b"
+    },
+    {
+      "id": "iapp-aigp",
+      "name": "AIGP",
+      "vendor": "IAPP",
+      "roadmap": null,
+      "pattern": "\\bAIGP\\b"
+    },
+    {
+      "id": "irap",
+      "name": "IRAP Assessor",
+      "vendor": "ASD",
+      "roadmap": null,
+      "pattern": "\\bIRAP\\b(?![\\s-]*(?:assessment|readiness|pre-assessment|process|engagement))",
+      "note": "IRAP names both an ASD-endorsed assessor credential and the assessment regime every Australian government supplier works under. The pattern refuses \"IRAP assessments\" and the sentence must also be talking about credentials — but that is still not proof. Read every hit.",
+      "requires": "certificat|credential|qualificat|accredit|endorse|assessor"
+    },
+    {
+      "id": "crest-any",
+      "name": "CREST (unspecified)",
+      "vendor": "CREST",
+      "roadmap": null,
+      "pattern": "\\bCREST\\b",
+      "note": "Catch-all. AU pentest ads name CREST as often as OSCP but rarely say which CREST exam."
+    },
+    {
+      "id": "sei-csih",
+      "name": "CSIH",
+      "vendor": "SEI/CERT",
+      "roadmap": null,
+      "pattern": "\\bCSIH\\b|CERT[\\s-]?Certified Computer Security Incident Handler",
+      "note": "Retired by Carnegie Mellon's Software Engineering Institute in April 2021. Still named in advertisements, so it is still counted."
+    },
+    {
+      "id": "ms-md-102",
+      "name": "MD-102",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "MD[\\s\\-]?102",
+      "note": "Endpoint Administrator. Not a security certification, but named in security advertisements, so it is counted as asked for."
+    },
+    {
+      "id": "itil4-foundation",
+      "name": "ITIL 4 Foundation",
+      "vendor": "PeopleCert",
+      "roadmap": null,
+      "pattern": "ITIL\\s?4?\\s?Foundation|\\bITIL\\b[^.]{0,20}certif",
+      "note": "Service management, not security. Named often enough beside SC-200 and Security+ that leaving it out misrepresents what the advertisement asked for."
+    },
+    {
+      "id": "iso27001-li",
+      "name": "ISO 27001 LI",
+      "vendor": "PECB, BSI and others",
+      "roadmap": null,
+      "pattern": "ISO\\s?\\/?\\s?(?:IEC\\s?)?27001[^.]{0,40}Lead Implementer|Lead Implementer[^.]{0,30}27001",
+      "note": "Lead Implementer, distinct from Lead Auditor. Advertisements frequently list both."
+    },
+    {
+      "id": "isc2-cgrc",
+      "name": "CGRC",
+      "vendor": "ISC²",
+      "roadmap": null,
+      "pattern": "\\bCGRC\\b|Certified in Governance, Risk and Compliance",
+      "note": "ISC2's governance credential, formerly CAP. Named beside CRISC and CISM in GRC advertisements."
+    },
+    {
+      "id": "cisco-ccna",
+      "name": "CCNA",
+      "vendor": "Cisco",
+      "roadmap": null,
+      "pattern": "\\bCCNA\\b",
+      "note": "Networking, not security, but named in security advertisements beside PCNSE and AZ-500."
+    },
+    {
+      "id": "cisco-ccnp",
+      "name": "CCNP",
+      "vendor": "Cisco",
+      "roadmap": null,
+      "pattern": "\\bCCNP\\b",
+      "note": "As CCNA. Advertisements usually write “CCNA/CCNP”."
+    },
+    {
+      "id": "paloalto-pcnse",
+      "name": "PCNSE",
+      "vendor": "Palo Alto Networks",
+      "roadmap": null,
+      "pattern": "\\bPCNSE\\b",
+      "note": "Palo Alto Networks Certified Network Security Engineer."
+    },
+    {
+      "id": "ms-az-104",
+      "name": "AZ-104",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "AZ[\\s-]?104"
+    },
+    {
+      "id": "ms-az-305",
+      "name": "AZ-305",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "AZ[\\s-]?305"
+    },
+    {
+      "id": "ms-az-700",
+      "name": "AZ-700",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "AZ[\\s-]?700"
+    },
+    {
+      "id": "ms-az-900",
+      "name": "AZ-900",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "AZ[\\s-]?900"
+    },
+    {
+      "id": "ms-sc-400",
+      "name": "SC-400",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "SC[\\s-]?400"
+    },
+    {
+      "id": "giac-gslc",
+      "name": "GSLC",
+      "vendor": "GIAC",
+      "roadmap": null,
+      "pattern": "\\bGSLC\\b",
+      "note": "GIAC Security Leadership. Not on the roadmap: management rather than technical."
+    },
+    {
+      "id": "offsec-osce",
+      "name": "OSCE",
+      "vendor": "OffSec",
+      "roadmap": null,
+      "pattern": "\\bOSCE\\b(?!\\u00b3|3)",
+      "note": "Retired OffSec Certified Expert, superseded by OSCE³. Advertisements still name it."
+    },
+    {
+      "id": "crest-ccsas",
+      "name": "CCSAS",
+      "vendor": "CREST",
+      "roadmap": null,
+      "pattern": "\\bCCSAS\\b|Certified Simulated Attack Specialist"
+    },
+    {
+      "id": "ence",
+      "name": "EnCE",
+      "vendor": "OpenText",
+      "roadmap": null,
+      "pattern": "\\bEnCE\\b|EnCase Certified Examiner",
+      "note": "Forensics examiner credential, named beside GCFA and GCFE."
+    },
+    {
+      "id": "accessdata-ace",
+      "name": "ACE",
+      "vendor": "AccessData",
+      "roadmap": null,
+      "pattern": "\\bACE\\b",
+      "note": "AccessData Certified Examiner. Three letters and a common word, so it needs a forensics credential beside it.",
+      "requires": "EnCE|GCFA|GCFE|forensic|certif"
+    },
+    {
+      "id": "isa-62443",
+      "name": "ISA/IEC 62443",
+      "vendor": "ISA",
+      "roadmap": null,
+      "pattern": "ISA\\s?\\/?\\s?IEC\\s?62443[^.]{0,30}certif|certif[^.]{0,30}ISA\\s?\\/?\\s?IEC\\s?62443",
+      "note": "ISA's 62443 certificate programme, distinct from the standard itself — which is why the sentence must be about certification."
+    },
+    {
+      "id": "pmi-pmp",
+      "name": "PMP",
+      "vendor": "PMI",
+      "roadmap": null,
+      "pattern": "\\bPMP\\b",
+      "note": "Project management, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "prince2",
+      "name": "PRINCE2",
+      "vendor": "PeopleCert",
+      "roadmap": null,
+      "pattern": "PRINCE\\s?2"
+    },
+    {
+      "id": "crest-cct",
+      "name": "CREST CCT",
+      "vendor": "CREST",
+      "roadmap": null,
+      "pattern": "\\bCCT\\b",
+      "requires": "crest|penetration|certif|tester",
+      "note": "CREST Certified Tester. Three letters, so the sentence must also be about testing or certification."
+    },
+    {
+      "id": "ms-az-400",
+      "name": "AZ-400",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "AZ[\\s-]?400"
+    },
+    {
+      "id": "paloalto-pcsse",
+      "name": "PCSSE",
+      "vendor": "Palo Alto Networks",
+      "roadmap": null,
+      "pattern": "\\bPCSSE\\b"
+    },
+    {
+      "id": "cisco-ccie",
+      "name": "CCIE",
+      "vendor": "Cisco",
+      "roadmap": null,
+      "pattern": "\\bCCIE\\b",
+      "note": "Expert-level Cisco. The roadmap carries CCIE Security; advertisements often write just CCIE."
+    },
+    {
+      "id": "fortinet-nse",
+      "name": "NSE",
+      "vendor": "Fortinet",
+      "roadmap": null,
+      "pattern": "\\bNSE\\s?\\d?\\b|Fortinet NSE",
+      "note": "Fortinet's Network Security Expert series."
+    },
+    {
+      "id": "f5-ca",
+      "name": "F5-CA",
+      "vendor": "F5",
+      "roadmap": null,
+      "pattern": "F5[\\s-]?CA\\b|F5 Certified Administrator"
+    },
+    {
+      "id": "f5-cts",
+      "name": "F5-CTS",
+      "vendor": "F5",
+      "roadmap": null,
+      "pattern": "F5[\\s-]?CTS\\b|F5 Certified Technology Specialist"
+    },
+    {
+      "id": "pmi-capm",
+      "name": "CAPM",
+      "vendor": "PMI",
+      "roadmap": null,
+      "pattern": "\\bCAPM\\b"
+    },
+    {
+      "id": "pci-qsa",
+      "name": "QSA",
+      "vendor": "PCI SSC",
+      "roadmap": null,
+      "pattern": "\\bQSA\\b|Qualified Security Assessor",
+      "note": "PCI Qualified Security Assessor."
+    },
+    {
+      "id": "htb-any",
+      "name": "Hack The Box (unspecified)",
+      "vendor": "Hack The Box",
+      "roadmap": null,
+      "pattern": "\\bHTB\\b|Hack The Box",
+      "requires": "certif|credential|qualificat",
+      "note": "Catch-all. Advertisements name the vendor without saying which examination."
+    },
+    {
+      "id": "ncsc-check",
+      "name": "CHECK",
+      "vendor": "NCSC",
+      "roadmap": null,
+      "pattern": "\\bCHECK\\s+(?:team|scheme|certif)|(?:CREST|accredit\\w*)[^.]{0,40}\\bCHECK\\b",
+      "note": "The NCSC CHECK scheme. Needs CREST or accreditation beside it, because “check” is an ordinary word."
+    },
+    {
+      "id": "tcm-any",
+      "name": "TCM Security (unspecified)",
+      "vendor": "TCM Security",
+      "roadmap": null,
+      "pattern": "\\bTCM\\b|TCM Security",
+      "requires": "certif|credential|qualificat",
+      "note": "Catch-all. Counted only when no specific TCM examination (PNPT, PJPT, ...) matched the same advert."
+    },
+    {
+      "id": "cpa-australia",
+      "name": "CPA",
+      "vendor": "CPA Australia",
+      "roadmap": null,
+      "pattern": "\\bCPA\\b",
+      "requires": "certif|qualifi|accredit|\\bCIA\\b|\\bCA\\b|chartered|designation|CPA Australia"
+    },
+    {
+      "id": "iia-cia",
+      "name": "CIA",
+      "vendor": "IIA",
+      "roadmap": null,
+      "pattern": "\\bCIA\\b",
+      "requires": "certif|qualifi|accredit|\\bCPA\\b|\\bCA\\b|chartered|designation"
+    },
+    {
+      "id": "ca-anz",
+      "name": "CA",
+      "vendor": "CA ANZ",
+      "roadmap": null,
+      "pattern": "Chartered Accountant|\\bCA\\b",
+      "requires": "\\bCPA\\b|\\bCIA\\b|chartered|professional qualificat|designation"
+    }
+  ],
+  "$comment_overrides": "Keyed by roadmap certification id. `pattern` replaces the generated one; `name` replaces the display name; `note` is carried through. A generated pattern is just the acronym, so anything with a spelled-out form, a plus sign, a slash or a collision needs one.",
+  "overrides": {
+    "isc2-ccsp": {
+      "name": "CCSP",
+      "pattern": "\\bCCSP\\b"
+    },
+    "isc2-issap": {
+      "name": "ISSAP",
+      "pattern": "\\bISSAP\\b"
+    },
+    "isc2-cc": {
+      "name": "ISC2 CC",
+      "pattern": "\\bISC2 CC\\b|Certified in Cybersecurity"
+    },
+    "isaca-aaism": {
+      "name": "AAISM",
+      "pattern": "\\bAAISM\\b"
+    },
+    "comptia-security-plus": {
+      "name": "Security+",
+      "pattern": "Security\\s?\\+|CompTIA Security"
+    },
+    "comptia-cysa-plus": {
+      "name": "CySA+",
+      "pattern": "CySA\\s?\\+|\\bCySA\\b"
+    },
+    "comptia-pentest-plus": {
+      "name": "PenTest+",
+      "pattern": "PenTest\\s?\\+"
+    },
+    "oscp": {
+      "name": "OSCP",
+      "pattern": "\\bOSCP\\b|Offensive Security Certified Professional"
+    },
+    "osep": {
+      "name": "OSEP",
+      "pattern": "\\bOSEP\\b"
+    },
+    "oswe": {
+      "name": "OSWE",
+      "pattern": "\\bOSWE\\b|\\bAWAE\\b"
+    },
+    "ceh": {
+      "name": "CEH",
+      "pattern": "\\bCEH\\b|Certified Ethical Hacker"
+    },
+    "cpent": {
+      "name": "CPENT",
+      "pattern": "\\bCPENT\\b"
+    },
+    "chfi": {
+      "name": "CHFI",
+      "pattern": "\\bCHFI\\b"
+    },
+    "giac-gcih": {
+      "name": "GCIH",
+      "pattern": "\\bGCIH\\b"
+    },
+    "giac-gcfa": {
+      "name": "GCFA",
+      "pattern": "\\bGCFA\\b"
+    },
+    "giac-gcia": {
+      "name": "GCIA",
+      "pattern": "\\bGCIA\\b"
+    },
+    "giac-gsec": {
+      "name": "GSEC",
+      "pattern": "\\bGSEC\\b"
+    },
+    "giac-gpen": {
+      "name": "GPEN",
+      "pattern": "\\bGPEN\\b"
+    },
+    "giac-gwapt": {
+      "name": "GWAPT",
+      "pattern": "\\bGWAPT\\b"
+    },
+    "giac-grem": {
+      "name": "GREM",
+      "pattern": "\\bGREM\\b"
+    },
+    "giac-gnfa": {
+      "name": "GNFA",
+      "pattern": "\\bGNFA\\b"
+    },
+    "giac-gcti": {
+      "name": "GCTI",
+      "pattern": "\\bGCTI\\b"
+    },
+    "giac-gicsp": {
+      "name": "GICSP",
+      "pattern": "\\bGICSP\\b"
+    },
+    "ms-az-500": {
+      "name": "AZ-500",
+      "pattern": "AZ[\\s-]?500"
+    },
+    "ms-sc-200": {
+      "name": "SC-200",
+      "pattern": "SC[\\s-]?200"
+    },
+    "ms-sc-100": {
+      "name": "SC-100",
+      "pattern": "SC[\\s-]?100"
+    },
+    "ms-sc-300": {
+      "name": "SC-300",
+      "pattern": "SC[\\s-]?300"
+    },
+    "ms-sc-900": {
+      "name": "SC-900",
+      "pattern": "SC[\\s-]?900"
+    },
+    "aws-security-specialty": {
+      "name": "AWS Security",
+      "pattern": "AWS Certified Security|AWS Security Specialty"
+    },
+    "cncf-cks": {
+      "name": "CKS",
+      "pattern": "\\bCKS\\b|Certified Kubernetes Security"
+    },
+    "csa-ccsk": {
+      "name": "CCSK",
+      "pattern": "\\bCCSK\\b"
+    },
+    "zps-crto": {
+      "name": "CRTO",
+      "pattern": "\\bCRTO\\b"
+    },
+    "htb-cpts": {
+      "name": "CPTS",
+      "pattern": "\\bCPTS\\b"
+    },
+    "portswigger-bscp": {
+      "name": "BSCP",
+      "pattern": "\\bBSCP\\b|Burp Suite Certified"
+    },
+    "ine-ejpt": {
+      "name": "eJPT",
+      "pattern": "\\beJPT\\b"
+    },
+    "crest-crt": {
+      "name": "CREST CRT",
+      "pattern": "\\bCRT\\b|Registered Tester"
+    },
+    "crest-cct-inf": {
+      "name": "CREST CCT INF",
+      "pattern": "\\bCCT\\s?INF\\b|Certified Tester \\(Infrastructure"
+    },
+    "oswa": {
+      "name": "OSWA",
+      "pattern": "\\bOSWA\\b"
+    },
+    "osed": {
+      "name": "OSED",
+      "pattern": "\\bOSED\\b"
+    },
+    "crest-cct-app": {
+      "name": "CREST CCT APP",
+      "pattern": "\\bCCT\\s?APP\\b|Certified Tester \\(Web|Certified Web Application Tester"
+    },
+    "osce3": {
+      "pattern": "OSCE\\s?3"
+    },
+    "cd-ccdl2": {
+      "pattern": "\\bCCD\\b",
+      "requires": "certif|credential|qualificat|CyberDefender",
+      "note": "CCDL2 was called CCD until CyberDefenders split the certification into two levels; both spellings count here."
+    },
+    "tcm-pwpp": {
+      "name": "PWPP",
+      "pattern": "\\bPWPP\\b|\\bPWPT\\b|Practical Web Pentest Professional|Practical Web Penetration Tester"
+    },
+    "tcm-pwpa": {
+      "name": "PWPA",
+      "pattern": "\\bPWPA\\b|\\bPJWT\\b|Practical Web Pentest Associate|Practical Junior Web Tester"
+    }
+  },
+  "clearance": [
+    {
+      "id": "pv",
+      "label": "Positive Vetting",
+      "rank": 4,
+      "pattern": "Positive Vetting|\\bPV\\b clearance|\\bTSPV\\b"
+    },
+    {
+      "id": "nv2",
+      "label": "NV2",
+      "rank": 3,
+      "pattern": "\\bNV2\\b|Negative Vetting Level 2"
+    },
+    {
+      "id": "nv1",
+      "label": "NV1",
+      "rank": 2,
+      "pattern": "\\bNV1\\b|Negative Vetting Level 1"
+    },
+    {
+      "id": "baseline",
+      "label": "Baseline",
+      "rank": 1,
+      "pattern": "Baseline[\\s-]?(security)?[\\s-]?clearance|\\bBaseline\\b[^.]{0,30}clearance"
+    },
+    {
+      "id": "unspecified",
+      "label": "Clearance, level unstated",
+      "rank": 0,
+      "pattern": "security clearance|AGSVA|ability to obtain.{0,30}clearance"
+    }
+  ],
+  "$comment_clearance": "Australian vetting levels. Order matters: the collector takes the highest match, since ads often say 'Baseline, NV1 preferred'.",
+  "frameworks": [
+    {
+      "id": "e8",
+      "label": "Essential Eight",
+      "pattern": "Essential Eight|Essential 8|\\bASD E8\\b"
+    },
+    {
+      "id": "ism",
+      "label": "ISM",
+      "pattern": "Information Security Manual|\\bISM\\b"
+    },
+    {
+      "id": "pspf",
+      "label": "PSPF",
+      "pattern": "\\bPSPF\\b|Protective Security Policy Framework"
+    },
+    {
+      "id": "soci",
+      "label": "SOCI Act",
+      "pattern": "\\bSOCI\\b|Security of Critical Infrastructure"
+    },
+    {
+      "id": "apra",
+      "label": "APRA CPS 234",
+      "pattern": "CPS\\s?234|\\bAPRA\\b"
+    },
+    {
+      "id": "iso27001",
+      "label": "ISO/IEC 27001",
+      "pattern": "ISO\\s?\\/?\\s?(?:IEC\\s?)?27001"
+    },
+    {
+      "id": "nist",
+      "label": "NIST CSF",
+      "pattern": "NIST (CSF|Cybersecurity Framework)|NIST 800"
+    },
+    {
+      "id": "attack",
+      "label": "MITRE ATT&CK",
+      "pattern": "MITRE ATT&?CK|ATT&CK"
+    },
+    {
+      "id": "pci",
+      "label": "PCI DSS",
+      "pattern": "PCI[\\s-]?DSS"
+    },
+    {
+      "id": "iec62443",
+      "label": "IEC 62443",
+      "pattern": "ISA\\s?\\/?\\s?IEC\\s?62443|IEC[\\s-]?62443"
+    },
+    {
+      "id": "cobit",
+      "label": "COBIT",
+      "pattern": "\\bCOBIT\\b"
+    },
+    {
+      "id": "corie",
+      "label": "CORIE",
+      "pattern": "\\bCORIE\\b"
+    },
+    {
+      "id": "dspf",
+      "label": "DSPF",
+      "pattern": "\\bDSPF\\b|Defence Security Principles Framework|Defence Security Practices Framework"
+    },
+    {
+      "id": "cmmc",
+      "label": "CMMC",
+      "pattern": "\\bCMMC\\b"
+    },
+    {
+      "id": "scada",
+      "label": "SCADA",
+      "pattern": "\\bSCADA\\b"
+    },
+    {
+      "id": "cis",
+      "label": "CIS Benchmarks",
+      "pattern": "CIS\\s?(?:Controls|Benchmark)"
+    }
+  ],
+  "$comment_frameworks": "Named in the ad, not held by the candidate. Separate from certifications on purpose: 'experience with ISO 27001' is not 'holds ISO 27001 Lead Auditor'.",
+  "residency": [
+    {
+      "id": "citizen",
+      "label": "Australian citizenship",
+      "rank": 3,
+      "pattern": "Australian\\s+citizen|citizenship\\s+is\\s+(?:a\\s+)?(?:mandatory|required|essential)|must\\s+(?:be|hold).{0,25}Australian\\s+citizen"
+    },
+    {
+      "id": "pr",
+      "label": "Citizen or permanent resident",
+      "rank": 2,
+      "pattern": "permanent\\s+resident|permanent\\s+residency|\\bPR\\s+holder|citizen(?:s)?\\s+or\\s+permanent"
+    },
+    {
+      "id": "workrights",
+      "label": "Work rights only",
+      "rank": 1,
+      "pattern": "(?:full|unrestricted|valid)\\s+(?:working\\s+rights|work\\s+rights|rights\\s+to\\s+work)|rights?\\s+to\\s+work\\s+in\\s+Australia"
+    }
+  ],
+  "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless.",
+  "genericCert": {
+    "id": "generic",
+    "label": "Certification wanted, none named",
+    "pattern": "(?:relevant|industry|professional|recognised|recognized|appropriate|privacy|security|cyber\\w*|technical)\\s+certificat|certificat\\w*\\s+(?:is|are|would be)\\s+(?:desirable|preferred|advantageous|highly regarded|well regarded|an advantage)|certificat\\w*\\s+such as|hold\\w*\\s+(?:a\\s+)?relevant\\s+certificat"
+  },
+  "$comment_genericCert": ""
+}

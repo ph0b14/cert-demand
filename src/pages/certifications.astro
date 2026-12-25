@@ -1,0 +1,256 @@
+---
+import Base from '../layouts/Base.astro'
+import SubNav from '../components/SubNav.astro'
+import HeldCerts from '../components/HeldCerts.astro'
+import { COUNTRIES, certStats, vendorStats, countrySummary, FMT, axisMax } from '../lib/demand'
+import { tierFor } from '../tiers'
+
+/*
+ * The headline view: certifications, ranked, with no role to pick first.
+ *
+ * The role lens answers "I want to be a SOC analyst, what do I need". This
+ * answers the question the project is named after — which certifications does
+ * this market ask for, and who issues them. It is also the view that survives a
+ * thin dataset: a role with two postings has nothing to show, but a cert with
+ * three mentions is still a cert with three mentions.
+ */
+
+const DEFAULT_COUNTRY = 'au'
+const panels = COUNTRIES.map((c) => ({
+  country: c,
+  summary: countrySummary(c.id),
+  certs: certStats(c.id),
+  vendors: vendorStats(c.id),
+}))
+
+const title = 'Certifications Australian employers ask for'
+const description =
+  'Every security certification named in collected Australian job postings, ranked by how many ask for it.'
+---
+
+<Base title={title} description={description} noindex>
+  <SubNav current="demand" />
+  <main class="viz mx-auto max-w-[1600px] px-3 pb-16 sm:px-4">
+    <header class="lg-hero mt-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight sm:text-[27px]">
+            Which certifications employers ask for
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-dim)]">
+            Counted from job postings read one at a time. Every figure carries the number of
+            postings behind it.
+          </p>
+          <nav class="mt-3 flex gap-1.5 text-xs">
+            <span
+              class="lg-btn inline-block px-3 py-1.5 font-semibold"
+              style="outline: 1.5px solid var(--color-ink-faint)">Certifications</span>
+            <a href="/demand/" class="lg-btn inline-block px-3 py-1.5">By role</a>
+          </nav>
+        </div>
+        <div class="shrink-0">
+          <label
+            for="country-picker"
+            class="block pb-1 text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]"
+          >
+            Country
+          </label>
+          <select
+            id="country-picker"
+            class="rounded-full px-3 py-1.5 text-sm"
+            style="background: var(--lg-sheet); box-shadow: inset 0 0 0 0.75px var(--lg-hair); color: var(--color-ink)"
+          >
+            {
+              panels.map((p) => (
+                <option value={p.country.id} selected={p.country.id === DEFAULT_COUNTRY}>
+                  {p.country.label} — {p.summary.n ? `${p.summary.n} postings` : 'none yet'}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+      </div>
+    </header>
+
+    {
+      panels.map(({ country, summary, certs, vendors }) => (
+        <div data-country-panel={country.id} hidden={country.id !== DEFAULT_COUNTRY}>
+          {summary.n === 0 ? (
+            <section class="lg-sheet mt-4 px-2 py-8 text-center">
+              <p class="text-sm font-semibold">Nothing collected in {country.label} yet</p>
+            </section>
+          ) : (
+            <>
+              <HeldCerts />
+
+              <div class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+                {[
+                  { k: 'Certifications named', v: `${certs.length}`, s: `across ${summary.n} postings` },
+                  { k: 'Issuing bodies', v: `${vendors.length}`, s: `${vendors[0]?.vendor ?? '—'} leads` },
+                  { k: 'Postings naming one', v: `${summary.withCert}`, s: `of ${summary.n} — ${FMT.pct(summary.withCert / summary.n)}` },
+                  { k: 'Most asked for', v: certs[0]?.name ?? '—', s: `${certs[0]?.n ?? 0} postings`, small: true },
+                ].map((t) => (
+                  <div class="lg-sheet px-4 py-3">
+                    <p class="text-[10px] font-semibold tracking-wide uppercase text-[var(--color-ink-faint)]">
+                      {t.k}
+                    </p>
+                    <p class:list={['mt-0.5 font-bold tracking-tight', t.small ? 'text-lg' : 'text-2xl']}>
+                      {t.v}
+                    </p>
+                    <p class="text-[10.5px] text-[var(--color-ink-faint)]">{t.s}</p>
+                  </div>
+                ))}
+              </div>
+
+
+              {/* The list. This is the page. */}
+              <section class="lg-sheet mt-3 py-4">
+                <h2 class="px-1 text-sm font-semibold">
+                  Every certification named, ranked
+                </h2>
+                <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+                  The chip is how hard the certification is, on the roadmap's five tiers —
+                  <strong>Entry</strong> (no experience assumed) through <strong>Associate</strong>,
+                  <strong>Professional</strong> and <strong>Expert</strong> to
+                  <strong>Master</strong> (field-defining, very low pass rates). Hover it for the
+                  score out of 100, or follow it to the certification's page.
+                  <em>Not scored</em> means the certification sits outside the roadmap's
+                  technical-only scope — management, audit, privacy or a vendor platform — so it
+                  has no difficulty rating here, though employers still ask for it.
+                  Bars run from 0 to the scale shown above them, not to 100%.
+                </p>
+                <p class="px-1 pb-2 text-[10px] text-[var(--color-ink-faint)]">
+                  Bars run from 0 to {FMT.pct(axisMax(certs.map((c) => c.share)))} of the
+                  {' '}{summary.n} postings collected, not to 100%.
+                </p>
+                <ol>
+                  {certs.map((c, i) => (
+                    <li
+                      class="viz-row grid grid-cols-[22px_minmax(0,190px)_1fr_96px_28px] items-start gap-3 px-1 py-2.5"
+                      data-cert-id={c.id}
+                      data-cert-name={c.name}
+                    >
+                      <span class="viz-mono pt-0.5 text-right text-[11px] text-[var(--color-ink-faint)]">
+                        {i + 1}
+                      </span>
+                      <span class="grid grid-cols-[70px_1fr] items-baseline gap-1.5">
+                        {/* The tier a visitor can read, not the raw 0-100 score
+                            that means nothing without the roadmap beside it.
+                            Fixed width so a tier and a dash line up. */}
+                        {c.level === null ? (
+                          <span
+                            class="shrink-0 rounded px-1 py-px text-center text-[9.5px] text-[var(--color-ink-faint)]"
+                            style="background: color-mix(in srgb, var(--color-ink) 8%, transparent)"
+                            title="Not on the roadmap — it is management, audit, privacy or vendor-platform rather than technical, so it has no difficulty score and no page."
+                          >
+                            not scored
+                          </span>
+                        ) : (
+                          <a
+                            href={`/cert/${c.roadmapId}/`}
+                            class="shrink-0 rounded px-1 py-px text-center text-[9.5px] font-semibold no-underline"
+                            style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
+                            title={`${tierFor(c.level).label} tier — ${tierFor(c.level).blurb} Difficulty ${c.level}/100 on the roadmap.`}
+                          >
+                            {tierFor(c.level).label}
+                          </a>
+                        )}
+                        <span>
+                          <span class="text-[13px] font-semibold">{c.name}</span>
+                          <span class="block text-[10px] text-[var(--color-ink-faint)]">
+                            {c.vendor}
+                          </span>
+                        </span>
+                      </span>
+                      <span>
+                        <span class="viz-track relative block">
+                          <span
+                            class="viz-bar absolute inset-y-0 left-0"
+                            style={`width: ${Math.min(100, (c.share / axisMax(certs.map((x) => x.share))) * 100)}%`}
+                          />
+                          <span class="viz-axis-cap" style="right: 0" />
+                        </span>
+                        <span class="mt-1 block text-[10.5px] leading-relaxed text-[var(--color-ink-faint)]">
+                          {c.roles
+                            .slice(0, 4)
+                            .map((r) => `${r.label} ${r.n}/${r.ofRole}`)
+                            .join(' · ')}
+                          {c.roles.length > 4 && ` · +${c.roles.length - 4} more`}
+                        </span>
+                      </span>
+                      <span class="viz-mono pt-0.5 text-right">
+                        <span class="text-[13px] font-semibold">{c.n}</span>
+                        <span class="block text-[10px] text-[var(--color-ink-faint)]">
+                          {FMT.pct(c.share)} of {summary.n}
+                        </span>
+                      </span>
+                      <span class="flex justify-end pt-0.5">
+                        <button type="button" class="held-btn" aria-pressed="false">✓</button>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              {/* Grouped by issuing body, as asked for. */}
+              <section class="lg-sheet mt-3 py-4">
+                <h2 class="px-1 text-sm font-semibold">Grouped by issuing body</h2>
+                <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
+                  A posting counts once per body however many of its certifications it names.
+                </p>
+                <ul>
+                  {vendors.map((v) => (
+                    <li class="grid grid-cols-[minmax(0,175px)_1fr_60px] items-start gap-3 px-1 py-1.5">
+                      <span class="truncate text-xs font-medium" title={v.vendor}>
+                        {v.vendor}
+                      </span>
+                      <span>
+                        <span class="viz-track relative block">
+                          <span
+                            class="viz-bar absolute inset-y-0 left-0"
+                            style={`width: ${Math.min(100, (v.share / axisMax(vendors.map((x) => x.share))) * 100)}%`}
+                          />
+                          <span class="viz-axis-cap" style="right: 0" />
+                        </span>
+                        <span class="mt-1 flex flex-wrap gap-1">
+                          {v.certs.map((c) => (
+                            <span
+                              class="viz-mono rounded px-1.5 py-0.5 text-[9.5px] text-[var(--color-ink-dim)]"
+                              style="background: color-mix(in srgb, var(--color-ink) 6%, transparent)"
+                            >
+                              {c.name} {c.n}
+                            </span>
+                          ))}
+                        </span>
+                      </span>
+                      <span class="viz-mono pt-0.5 text-right text-[11px] text-[var(--color-ink-dim)]">
+                        {v.n}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </>
+          )}
+        </div>
+      ))
+    }
+  </main>
+
+  <script is:inline define:vars={{ DEFAULT_COUNTRY }}>
+    ;(() => {
+      const panels = [...document.querySelectorAll('[data-country-panel]')]
+      const picker = document.getElementById('country-picker')
+      const render = (id) => {
+        for (const p of panels) p.hidden = p.dataset.countryPanel !== id
+        if (picker) picker.value = id
+      }
+      picker?.addEventListener('change', () => {
+        render(picker.value)
+        history.replaceState(null, '', `#${picker.value}`)
+      })
+      const h = location.hash.slice(1)
+      render(panels.some((p) => p.dataset.countryPanel === h) ? h : DEFAULT_COUNTRY)
+    })()
+  </script>
+</Base>
