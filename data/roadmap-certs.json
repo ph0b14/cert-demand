@@ -2196,7 +2196,7 @@
       "id": "oscp",
       "name": "OSCP",
       "vendor": "OffSec",
-      "level": 64,
+      "level": 69,
       "fullName": "OffSec Certified Professional",
       "domain": "pentest",
       "status": "active"
@@ -2394,7 +2394,7 @@
       "id": "portswigger-bscp",
       "name": "BSCP",
       "vendor": "PortSwigger",
-      "level": 67,
+      "level": 62,
       "fullName": "Burp Suite Certified Practitioner",
       "domain": "webapp",
       "status": "active"
