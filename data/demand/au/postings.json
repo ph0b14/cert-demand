@@ -292,8 +292,8 @@
     "role": "iam",
     "certs": [
       "isc2-ccsp",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-300"
     ],
     "clearance": null,
@@ -610,10 +610,10 @@
     "certs": [
       "crest-any",
       "crest-crt",
-      "osep",
-      "oswe",
       "oscp",
+      "osep",
       "oswa",
+      "oswe",
       "zps-crto"
     ],
     "clearance": null,
@@ -781,8 +781,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "csa-ccsk",
-      "ceh"
+      "ceh",
+      "csa-ccsk"
     ],
     "clearance": null,
     "residency": null,
@@ -1542,8 +1542,8 @@
     "role": "forensics",
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
       "giac-gcfe",
+      "giac-gcfr",
       "giac-gcih"
     ],
     "clearance": null,
@@ -1694,10 +1694,10 @@
     "bodyChars": 5277,
     "role": "forensics",
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-grem"
     ],
     "clearance": null,
     "residency": null,
@@ -2990,8 +2990,8 @@
       "as-crtp",
       "crest-crt",
       "htb-cpts",
-      "oswe",
       "oscp",
+      "oswe",
       "zps-crto"
     ],
     "clearance": null,
@@ -3030,8 +3030,8 @@
     "role": "redteam",
     "certs": [
       "giac-gxpn",
-      "osep",
       "oscp",
+      "osep",
       "zps-crtl",
       "zps-crto"
     ],
@@ -3571,8 +3571,8 @@
     "role": "sec-eng",
     "certs": [
       "isc2-cissp",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "clearance": null,
     "residency": null,
@@ -3961,8 +3961,8 @@
       "giac-gwapt",
       "ine-ewptxv2",
       "isc2-csslp",
-      "oswe",
       "oscp",
+      "oswe",
       "portswigger-bscp"
     ],
     "clearance": null,
@@ -4621,8 +4621,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "clearance": null,
     "residency": null,
@@ -4783,9 +4783,9 @@
     "bodyChars": 3478,
     "role": "soc-role",
     "certs": [
+      "giac-gced",
       "giac-gcia",
       "giac-gmon",
-      "giac-gced",
       "giac-gsec",
       "oscp"
     ],
@@ -6188,8 +6188,8 @@
     "role": "sec-eng",
     "certs": [
       "ms-az-700",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200",
       "ms-sc-300"
     ],
@@ -7636,10 +7636,10 @@
     "bodyChars": 2010,
     "role": "ot-role",
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
       "comptia-security-plus",
-      "giac-gcih",
-      "btl1"
+      "giac-gcih"
     ],
     "clearance": null,
     "residency": null,
@@ -8194,10 +8194,10 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gced",
       "giac-gcfa",
       "giac-gcia",
-      "giac-gcih",
-      "giac-gced"
+      "giac-gcih"
     ],
     "clearance": null,
     "residency": null,
@@ -8547,12 +8547,12 @@
     "bodyChars": 7187,
     "role": "pentest-role",
     "certs": [
-      "giac-gxpn",
-      "giac-grtp",
       "giac-gpen",
+      "giac-grtp",
+      "giac-gxpn",
       "oscp",
-      "tcm-pnpt",
       "tcm-pjpt",
+      "tcm-pnpt",
       "zps-crto"
     ],
     "clearance": "nv1",
@@ -9414,11 +9414,11 @@
     "bodyChars": 5503,
     "role": "soc-role",
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
       "comptia-security-plus",
       "giac-gcia",
-      "giac-gcih",
-      "btl1"
+      "giac-gcih"
     ],
     "clearance": null,
     "residency": null,
@@ -9851,9 +9851,9 @@
     "bodyChars": 2560,
     "role": "detection",
     "certs": [
-      "giac-gcti",
+      "giac-gcda",
       "giac-gcsa",
-      "giac-gcda"
+      "giac-gcti"
     ],
     "clearance": null,
     "residency": null,
@@ -9899,10 +9899,10 @@
     "certs": [
       "isc2-cissp",
       "comptia-cysa-plus",
-      "giac-grem",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
+      "giac-grem",
       "ms-az-500",
       "ms-sc-200",
       "oscp"
@@ -10645,9 +10645,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "clearance": "nv1",
     "residency": "citizen",
@@ -10763,9 +10763,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "clearance": "nv1",
     "residency": "citizen",
@@ -10943,9 +10943,9 @@
       "isc2-cissp",
       "isaca-cism",
       "isaca-crisc",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "clearance": null,
     "residency": null,
@@ -11354,13 +11354,13 @@
     "bodyChars": 7102,
     "role": "forensics",
     "certs": [
-      "giac-grem",
-      "giac-geir",
       "giac-gcfa",
-      "giac-gcia",
-      "giac-gmon",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcia",
+      "giac-gcih",
+      "giac-geir",
+      "giac-gmon",
+      "giac-grem"
     ],
     "clearance": null,
     "residency": null,
@@ -11414,9 +11414,9 @@
     "bodyChars": 6307,
     "role": "incident-response",
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcih",
+      "giac-grem",
       "oscp"
     ],
     "clearance": null,
@@ -11466,12 +11466,12 @@
     "bodyChars": 4656,
     "role": "soc-role",
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
-      "ms-sc-200",
-      "btl1"
+      "ms-sc-200"
     ],
     "clearance": "nv1",
     "residency": "citizen",
@@ -11514,9 +11514,9 @@
     "certs": [
       "isaca-cism",
       "comptia-security-plus",
-      "ms-sc-500",
       "ms-sc-200",
-      "ms-sc-300"
+      "ms-sc-300",
+      "ms-sc-500"
     ],
     "clearance": null,
     "residency": null,
@@ -11822,9 +11822,9 @@
     "role": "soc-role",
     "certs": [
       "aws-security-specialty",
+      "btl1",
       "giac-gcfa",
-      "giac-gcih",
-      "btl1"
+      "giac-gcih"
     ],
     "clearance": null,
     "residency": "pr",
@@ -12072,11 +12072,11 @@
     "role": "forensics",
     "certs": [
       "isc2-cissp",
+      "giac-gasf",
       "giac-gcfa",
-      "giac-gnfa",
       "giac-gcfe",
       "giac-gcih",
-      "giac-gasf"
+      "giac-gnfa"
     ],
     "clearance": null,
     "residency": null,
@@ -12243,8 +12243,8 @@
     "certs": [
       "isc2-cissp",
       "comptia-security-plus",
-      "isc2-issep",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issep"
     ],
     "clearance": null,
     "residency": null,
@@ -12797,8 +12797,8 @@
     "role": "forensics",
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
       "giac-gcfe",
+      "giac-gcfr",
       "giac-gcih"
     ],
     "clearance": null,
@@ -12842,9 +12842,9 @@
     "bodyChars": 5236,
     "role": "soc-role",
     "certs": [
+      "btl1",
       "giac-gcda",
-      "ms-sc-200",
-      "btl1"
+      "ms-sc-200"
     ],
     "clearance": null,
     "residency": "workrights",
@@ -13004,12 +13004,12 @@
       "crest-ccsas",
       "crest-crt",
       "giac-grtp",
-      "osee",
-      "osep",
-      "oswe",
-      "osmr",
       "osai",
       "oscp",
+      "osee",
+      "osep",
+      "osmr",
+      "oswe",
       "zps-crtl"
     ],
     "clearance": null,
@@ -13103,9 +13103,9 @@
     "role": "pentest-role",
     "certs": [
       "giac-any",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "clearance": null,
     "residency": null,
@@ -13180,14 +13180,14 @@
       "togaf",
       "crest-any",
       "crest-ccrts",
-      "crest-crt",
       "crest-cpsa",
+      "crest-crt",
       "giac-gpen",
       "isc2-ccsp",
       "osce3",
+      "oscp",
       "osep",
       "oswe",
-      "oscp",
       "zps-crto"
     ],
     "clearance": null,
@@ -13297,9 +13297,9 @@
     "role": "pentest-role",
     "certs": [
       "isc2-cissp",
+      "oscp",
       "osep",
       "oswe",
-      "oscp",
       "zps-crto"
     ],
     "clearance": null,
@@ -13343,8 +13343,8 @@
     "role": "appsec-role",
     "certs": [
       "giac-any",
-      "oswe",
       "oscp",
+      "oswe",
       "tcm-pjpt"
     ],
     "clearance": null,
@@ -13937,10 +13937,10 @@
     "bodyChars": 5559,
     "role": "forensics",
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-grem"
     ],
     "clearance": null,
     "residency": null,
@@ -14696,8 +14696,8 @@
     "bodyChars": 3439,
     "role": "soc-role",
     "certs": [
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200",
       "ms-sc-300"
     ],
@@ -15270,8 +15270,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "ms-sc-100",
-      "ms-az-500"
+      "ms-az-500",
+      "ms-sc-100"
     ],
     "clearance": null,
     "residency": null,
@@ -15838,10 +15838,10 @@
     "certs": [
       "isc2-cissp",
       "aws-security-specialty",
-      "giac-grem",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
+      "giac-grem",
       "ms-az-500",
       "oscp"
     ],
@@ -15967,8 +15967,8 @@
     "bodyChars": 7967,
     "role": "devsecops",
     "certs": [
-      "comptia-security-plus",
       "ceh",
+      "comptia-security-plus",
       "giac-gwapt",
       "portswigger-bscp"
     ],
@@ -16044,8 +16044,8 @@
     "bodyChars": 4095,
     "role": "sec-eng",
     "certs": [
-      "comptia-security-plus",
       "ceh",
+      "comptia-security-plus",
       "isc2-csslp"
     ],
     "clearance": null,
@@ -16211,8 +16211,8 @@
     "bodyChars": 4112,
     "role": "incident-response",
     "certs": [
-      "giac-gcih",
-      "btl1"
+      "btl1",
+      "giac-gcih"
     ],
     "clearance": null,
     "residency": null,
@@ -16876,8 +16876,8 @@
     "role": "soc-role",
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
-      "giac-gcfe"
+      "giac-gcfe",
+      "giac-gcfr"
     ],
     "clearance": "nv1",
     "residency": null,
@@ -17001,8 +17001,8 @@
     "role": "soc-role",
     "certs": [
       "giac-any",
-      "comptia-security-plus",
-      "btl1"
+      "btl1",
+      "comptia-security-plus"
     ],
     "clearance": null,
     "residency": null,
@@ -17976,8 +17976,8 @@
     "bodyChars": 3578,
     "role": "soc-role",
     "certs": [
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200",
       "ms-sc-300"
     ],
@@ -18189,9 +18189,9 @@
     "bodyChars": 6994,
     "role": "sec-eng",
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
-      "comptia-security-plus",
-      "btl1"
+      "comptia-security-plus"
     ],
     "clearance": null,
     "residency": null,
@@ -20603,8 +20603,8 @@
     "certs": [
       "isc2-cissp",
       "comptia-security-plus",
-      "isc2-issep",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issep"
     ],
     "clearance": null,
     "residency": null,
@@ -20812,10 +20812,10 @@
     "bodyChars": 2858,
     "role": "hunter",
     "certs": [
-      "giac-grem",
       "giac-gcfa",
+      "giac-gcti",
       "giac-gnfa",
-      "giac-gcti"
+      "giac-grem"
     ],
     "clearance": null,
     "residency": null,
@@ -20858,14 +20858,14 @@
       "togaf",
       "crest-any",
       "crest-ccrts",
-      "crest-crt",
       "crest-cpsa",
+      "crest-crt",
       "giac-gpen",
       "isc2-ccsp",
       "osce3",
+      "oscp",
       "osep",
       "oswe",
-      "oscp",
       "zps-crto"
     ],
     "clearance": null,
@@ -23056,10 +23056,10 @@
     "bodyChars": 5686,
     "role": "redteam",
     "certs": [
-      "giac-gxpn",
       "giac-gpen",
-      "osep",
+      "giac-gxpn",
       "oscp",
+      "osep",
       "zps-crto"
     ],
     "clearance": null,
@@ -23690,8 +23690,8 @@
     "bodyChars": 6569,
     "role": "cti",
     "certs": [
-      "crest-crtia",
       "crest-cptia",
+      "crest-crtia",
       "giac-gcti"
     ],
     "clearance": null,
@@ -23740,13 +23740,13 @@
     "certs": [
       "isc2-cissp",
       "sei-csih",
+      "btl1",
       "ecih",
-      "giac-gx-fa",
-      "giac-gx-ih",
       "giac-gcfa",
       "giac-gcfe",
       "giac-gcih",
-      "btl1"
+      "giac-gx-fa",
+      "giac-gx-ih"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -25769,10 +25769,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "btl1",
       "giac-gcia",
       "giac-gcih",
       "ms-sc-200",
-      "btl1",
       "splunk-splunk-es-admin"
     ],
     "reviewCerts": [],
@@ -26726,10 +26726,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
       "giac-gcih",
-      "ms-sc-200",
-      "btl1"
+      "ms-sc-200"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -27152,8 +27152,8 @@
     "harness": 4,
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
       "giac-gcfe",
+      "giac-gcfr",
       "giac-gcih"
     ],
     "reviewCerts": [],
@@ -27354,8 +27354,8 @@
     "harness": 4,
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
       "giac-gcfe",
+      "giac-gcfr",
       "giac-gcih"
     ],
     "reviewCerts": [],
@@ -27871,8 +27871,8 @@
     "certs": [
       "isc2-cissp",
       "cisco-ccna",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -28179,9 +28179,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "giac-gced",
       "giac-gcia",
       "giac-gmon",
-      "giac-gced",
       "giac-gsec",
       "oscp"
     ],
@@ -29143,8 +29143,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "comptia-cysa-plus",
       "ceh",
+      "comptia-cysa-plus",
       "giac-gcih"
     ],
     "reviewCerts": [
@@ -29211,9 +29211,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "btl1",
       "giac-gcda",
-      "ms-sc-200",
-      "btl1"
+      "ms-sc-200"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -29427,8 +29427,8 @@
     "harness": 4,
     "certs": [
       "isc2-ccsp",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-300"
     ],
     "reviewCerts": [],
@@ -29467,8 +29467,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "crest-crtia",
       "crest-cptia",
+      "crest-crtia",
       "giac-gcti"
     ],
     "reviewCerts": [],
@@ -29872,8 +29872,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -30534,12 +30534,12 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
-      "ms-sc-200",
-      "btl1"
+      "ms-sc-200"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -30709,9 +30709,9 @@
       "isc2-cissp",
       "isaca-cism",
       "giac-any",
+      "ceh",
       "comptia-cysa-plus",
-      "comptia-security-plus",
-      "ceh"
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -30791,8 +30791,8 @@
     "certs": [
       "offsec-osce",
       "ceh",
-      "giac-gxpn",
       "giac-gpen",
+      "giac-gxpn",
       "ine-ewpt",
       "oscp"
     ],
@@ -30923,9 +30923,9 @@
     "certs": [
       "giac-any",
       "crest-any",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -31032,14 +31032,14 @@
     "certs": [
       "crest-any",
       "htb-any",
-      "giac-gxpn",
       "giac-gpen",
       "giac-gwapt",
+      "giac-gxpn",
       "htb-cwee",
       "osce3",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -31178,8 +31178,8 @@
     "certs": [
       "crest-any",
       "giac-gwapt",
-      "oswe",
       "oscp",
+      "oswe",
       "portswigger-bscp"
     ],
     "reviewCerts": [],
@@ -31394,8 +31394,8 @@
       "as-crtp",
       "crest-crt",
       "htb-cpts",
-      "oswe",
       "oscp",
+      "oswe",
       "zps-crto"
     ],
     "reviewCerts": [
@@ -31742,9 +31742,9 @@
     "harness": 4,
     "certs": [
       "giac-any",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -32615,8 +32615,8 @@
     "harness": 4,
     "certs": [
       "giac-gcfa",
-      "giac-gnfa",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-gnfa"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -32702,13 +32702,13 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
-      "giac-geir",
       "giac-gcfa",
-      "giac-gcia",
-      "giac-gmon",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcia",
+      "giac-gcih",
+      "giac-geir",
+      "giac-gmon",
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -33217,10 +33217,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
       "giac-gcfa",
+      "giac-gcti",
       "giac-gnfa",
-      "giac-gcti"
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -33517,8 +33517,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "csa-ccsk",
-      "ceh"
+      "ceh",
+      "csa-ccsk"
     ],
     "reviewCerts": [
       "ceh"
@@ -34600,9 +34600,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -34668,9 +34668,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -35133,8 +35133,8 @@
       "giac-any",
       "cncf-cks",
       "isc2-csslp",
-      "oswe",
       "oscp",
+      "oswe",
       "zps-crto"
     ],
     "reviewCerts": [
@@ -36936,8 +36936,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [
@@ -37001,8 +37001,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -38499,8 +38499,8 @@
     "harness": 4,
     "certs": [
       "isc2-cissp",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -38546,8 +38546,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -38755,8 +38755,8 @@
     "harness": 4,
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
       "giac-gcfe",
+      "giac-gcfr",
       "giac-gcih"
     ],
     "reviewCerts": [],
@@ -40432,8 +40432,8 @@
     "harness": 4,
     "certs": [
       "ms-az-700",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200",
       "ms-sc-300"
     ],
@@ -41636,8 +41636,8 @@
       "isc2-cissp",
       "sabsa",
       "togaf",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -43627,8 +43627,8 @@
       "comptia-cysa-plus",
       "comptia-security-plus",
       "giac-gcfa",
-      "giac-gnfa",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-gnfa"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -44099,10 +44099,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -44236,10 +44236,10 @@
       "isc2-cissp",
       "isaca-cism",
       "giac-any",
-      "ms-sc-500",
       "ms-az-500",
       "ms-sc-200",
-      "ms-sc-300"
+      "ms-sc-300",
+      "ms-sc-500"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -44719,8 +44719,8 @@
     "certs": [
       "isc2-cissp",
       "cisco-ccna",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -44797,8 +44797,8 @@
     "certs": [
       "isc2-cissp",
       "cisco-ccna",
-      "comptia-security-plus",
-      "ceh"
+      "ceh",
+      "comptia-security-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -46872,8 +46872,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -46942,8 +46942,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -47127,8 +47127,8 @@
     "certs": [
       "crest-any",
       "giac-gwapt",
-      "oswe",
       "oscp",
+      "oswe",
       "portswigger-bscp"
     ],
     "reviewCerts": [],
@@ -47227,9 +47227,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -47811,10 +47811,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -48434,8 +48434,8 @@
       "comptia-cysa-plus",
       "comptia-security-plus",
       "giac-gcfa",
-      "giac-gnfa",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-gnfa"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -49032,10 +49032,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-gxpn",
       "giac-gpen",
-      "osep",
+      "giac-gxpn",
       "oscp",
+      "osep",
       "zps-crto"
     ],
     "reviewCerts": [],
@@ -49573,9 +49573,9 @@
       "crest-crt",
       "giac-gpen",
       "giac-gwapt",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [
       "crest-crt"
@@ -51162,8 +51162,8 @@
     "harness": 4,
     "certs": [
       "ms-az-700",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200",
       "ms-sc-300"
     ],
@@ -51741,8 +51741,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "crest-crtia",
       "crest-cptia",
+      "crest-crtia",
       "giac-gcti"
     ],
     "reviewCerts": [],
@@ -52404,8 +52404,8 @@
     "certs": [
       "isc2-cissp",
       "giac-gcfa",
-      "giac-gcia",
       "giac-gcfe",
+      "giac-gcia",
       "giac-gcih"
     ],
     "reviewCerts": [],
@@ -52546,8 +52546,8 @@
       "isc2-cissp",
       "sabsa",
       "togaf",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -52652,9 +52652,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "giac-gced",
       "giac-gcia",
       "giac-gmon",
-      "giac-gced",
       "giac-gsec",
       "oscp"
     ],
@@ -53194,8 +53194,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "comptia-cysa-plus",
       "ceh",
+      "comptia-cysa-plus",
       "giac-gcih"
     ],
     "reviewCerts": [
@@ -53382,9 +53382,9 @@
     "certs": [
       "crest-any",
       "giac-gpen",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -53907,9 +53907,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -53969,8 +53969,8 @@
       "isc2-cissp",
       "sabsa",
       "togaf",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -54030,8 +54030,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -54095,9 +54095,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -54454,9 +54454,9 @@
     "harness": 4,
     "certs": [
       "isc2-cissp",
+      "oscp",
       "osep",
       "oswe",
-      "oscp",
       "zps-crto"
     ],
     "reviewCerts": [],
@@ -54656,8 +54656,8 @@
     "harness": 4,
     "certs": [
       "giac-any",
-      "comptia-security-plus",
-      "btl1"
+      "btl1",
+      "comptia-security-plus"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -56133,12 +56133,12 @@
       "crest-ccsas",
       "crest-crt",
       "giac-grtp",
-      "osee",
-      "osep",
-      "oswe",
-      "osmr",
       "osai",
       "oscp",
+      "osee",
+      "osep",
+      "osmr",
+      "oswe",
       "zps-crtl"
     ],
     "reviewCerts": [
@@ -56297,9 +56297,9 @@
     "harness": 4,
     "certs": [
       "giac-any",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -56453,14 +56453,14 @@
     "certs": [
       "crest-any",
       "htb-any",
-      "giac-gxpn",
       "giac-gpen",
       "giac-gwapt",
+      "giac-gxpn",
       "htb-cwee",
       "osce3",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -56505,10 +56505,10 @@
       "crest-any",
       "htb-cpts",
       "oscp",
+      "tcm-pjpt",
       "tcm-pnpt",
-      "tcm-pwpp",
       "tcm-pwpa",
-      "tcm-pjpt"
+      "tcm-pwpp"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -56680,14 +56680,14 @@
       "togaf",
       "crest-any",
       "crest-ccrts",
-      "crest-crt",
       "crest-cpsa",
+      "crest-crt",
       "giac-gpen",
       "isc2-ccsp",
       "osce3",
+      "oscp",
       "osep",
       "oswe",
-      "oscp",
       "zps-crto"
     ],
     "reviewCerts": [
@@ -56784,10 +56784,10 @@
       "crest-any",
       "htb-cpts",
       "oscp",
+      "tcm-pjpt",
       "tcm-pnpt",
-      "tcm-pwpp",
       "tcm-pwpa",
-      "tcm-pjpt"
+      "tcm-pwpp"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -56969,10 +56969,10 @@
       "crest-any",
       "htb-cpts",
       "oscp",
+      "tcm-pjpt",
       "tcm-pnpt",
-      "tcm-pwpp",
       "tcm-pwpa",
-      "tcm-pjpt"
+      "tcm-pwpp"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -57468,8 +57468,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "comptia-cysa-plus",
-      "ceh"
+      "ceh",
+      "comptia-cysa-plus"
     ],
     "reviewCerts": [
       "ceh"
@@ -57520,13 +57520,13 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
-      "giac-geir",
       "giac-gcfa",
-      "giac-gcia",
-      "giac-gmon",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcia",
+      "giac-gcih",
+      "giac-geir",
+      "giac-gmon",
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -57751,8 +57751,8 @@
     "harness": 4,
     "certs": [
       "giac-any",
-      "comptia-security-plus",
-      "btl1"
+      "btl1",
+      "comptia-security-plus"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -57801,8 +57801,8 @@
     "harness": 4,
     "certs": [
       "giac-gcfa",
-      "giac-gcfr",
-      "giac-gcfe"
+      "giac-gcfe",
+      "giac-gcfr"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -58380,11 +58380,11 @@
     "harness": 4,
     "certs": [
       "ms-az-104",
-      "giac-gcia",
       "giac-gcda",
+      "giac-gcia",
       "isc2-ccsp",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200"
     ],
     "reviewCerts": [],
@@ -58620,8 +58620,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "comptia-security-plus",
       "ceh",
+      "comptia-security-plus",
       "giac-gwapt",
       "portswigger-bscp"
     ],
@@ -58673,10 +58673,10 @@
     "certs": [
       "isc2-cissp",
       "comptia-cysa-plus",
-      "giac-grem",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
+      "giac-grem",
       "ms-az-500",
       "ms-sc-200",
       "oscp"
@@ -59211,9 +59211,9 @@
     "certs": [
       "isaca-cism",
       "comptia-security-plus",
-      "ms-sc-500",
       "ms-sc-200",
-      "ms-sc-300"
+      "ms-sc-300",
+      "ms-sc-500"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -60167,10 +60167,10 @@
     "certs": [
       "isc2-cissp",
       "aws-security-specialty",
-      "giac-grem",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
+      "giac-grem",
       "ms-az-500",
       "oscp"
     ],
@@ -60255,8 +60255,8 @@
     "harness": 4,
     "certs": [
       "giac-any",
-      "oswe",
       "oscp",
+      "oswe",
       "tcm-pjpt"
     ],
     "reviewCerts": [],
@@ -60473,8 +60473,8 @@
     "certs": [
       "isc2-cissp",
       "ceh",
-      "oswe",
-      "oscp"
+      "oscp",
+      "oswe"
     ],
     "reviewCerts": [
       "ceh"
@@ -60516,9 +60516,9 @@
     "harness": 4,
     "certs": [
       "giac-any",
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -60826,11 +60826,11 @@
     "harness": 4,
     "certs": [
       "ms-az-104",
-      "giac-gcia",
       "giac-gcda",
+      "giac-gcia",
       "isc2-ccsp",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200"
     ],
     "reviewCerts": [],
@@ -62099,8 +62099,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [
@@ -62621,8 +62621,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [
@@ -63028,10 +63028,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -63814,8 +63814,8 @@
       "isaca-cism",
       "sabsa",
       "togaf",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -64249,9 +64249,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "btl1",
       "comptia-cysa-plus",
-      "comptia-security-plus",
-      "btl1"
+      "comptia-security-plus"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -67459,10 +67459,10 @@
     "certs": [
       "ms-md-102",
       "itil4-foundation",
-      "ms-sc-500",
       "ms-sc-100",
       "ms-sc-200",
-      "ms-sc-300"
+      "ms-sc-300",
+      "ms-sc-500"
     ],
     "reviewCerts": [],
     "unknownCerts": [
@@ -68265,13 +68265,13 @@
     "certs": [
       "isc2-cissp",
       "crest-any",
-      "giac-gxpn",
       "giac-gpen",
       "giac-gwapt",
+      "giac-gxpn",
       "isc2-ccsp",
       "osce3",
-      "oswe",
-      "oscp"
+      "oscp",
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -68308,8 +68308,8 @@
       "as-crtp",
       "crest-crt",
       "htb-cpts",
-      "oswe",
       "oscp",
+      "oswe",
       "zps-crto"
     ],
     "reviewCerts": [
@@ -68351,10 +68351,10 @@
     "certs": [
       "crest-any",
       "crest-crt",
-      "osep",
-      "oswe",
       "oscp",
+      "osep",
       "oswa",
+      "oswe",
       "zps-crto"
     ],
     "reviewCerts": [
@@ -68478,9 +68478,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "oscp",
       "osep",
-      "oswe",
-      "oscp"
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -68519,9 +68519,9 @@
     "harness": 4,
     "certs": [
       "isc2-cissp",
+      "oscp",
       "osep",
       "oswe",
-      "oscp",
       "zps-crto"
     ],
     "reviewCerts": [],
@@ -68556,8 +68556,8 @@
       "as-crtp",
       "crest-crt",
       "htb-cpts",
-      "oswe",
       "oscp",
+      "oswe",
       "zps-crto"
     ],
     "reviewCerts": [
@@ -68643,8 +68643,8 @@
     "certs": [
       "offsec-osce",
       "ceh",
-      "giac-gxpn",
       "giac-gpen",
+      "giac-gxpn",
       "ine-ewpt",
       "oscp"
     ],
@@ -68803,10 +68803,10 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-gxpn",
       "giac-gpen",
-      "osep",
+      "giac-gxpn",
       "oscp",
+      "osep",
       "zps-crto"
     ],
     "reviewCerts": [],
@@ -68840,13 +68840,13 @@
     "certs": [
       "isc2-cissp",
       "crest-any",
-      "giac-gxpn",
       "giac-gpen",
       "giac-gwapt",
+      "giac-gxpn",
       "isc2-ccsp",
       "osce3",
-      "oswe",
-      "oscp"
+      "oscp",
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -69016,8 +69016,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200",
       "ms-sc-300"
     ],
@@ -69335,12 +69335,12 @@
     "harness": 4,
     "certs": [
       "isc2-cissp",
+      "btl1",
+      "btl2",
       "comptia-cysa-plus",
       "giac-gcia",
       "giac-gcih",
-      "ms-sc-200",
-      "btl2",
-      "btl1"
+      "ms-sc-200"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -69466,8 +69466,8 @@
       "isaca-cism",
       "sabsa",
       "togaf",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -69682,8 +69682,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [
@@ -73516,8 +73516,8 @@
     "certs": [
       "crest-any",
       "giac-gcfa",
-      "giac-gnfa",
-      "giac-gcih"
+      "giac-gcih",
+      "giac-gnfa"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -76807,8 +76807,8 @@
       "giac-any",
       "isc2-ccsp",
       "isc2-csslp",
-      "oswe",
-      "oscp"
+      "oscp",
+      "oswe"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -77204,11 +77204,11 @@
     "harness": 4,
     "certs": [
       "ms-az-104",
-      "giac-gcia",
       "giac-gcda",
+      "giac-gcia",
       "isc2-ccsp",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-200"
     ],
     "reviewCerts": [],
@@ -77452,10 +77452,10 @@
       "crest-any",
       "htb-cpts",
       "oscp",
+      "tcm-pjpt",
       "tcm-pnpt",
-      "tcm-pwpp",
       "tcm-pwpa",
-      "tcm-pjpt"
+      "tcm-pwpp"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -77499,10 +77499,10 @@
     "certs": [
       "isc2-cissp",
       "comptia-cysa-plus",
-      "giac-grem",
       "giac-gcfa",
       "giac-gcia",
       "giac-gcih",
+      "giac-grem",
       "ms-az-500",
       "ms-sc-200",
       "oscp"
@@ -77644,9 +77644,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcih",
+      "giac-grem",
       "oscp"
     ],
     "reviewCerts": [],
@@ -77689,10 +77689,10 @@
       "crest-any",
       "htb-cpts",
       "oscp",
+      "tcm-pjpt",
       "tcm-pnpt",
-      "tcm-pwpp",
       "tcm-pwpa",
-      "tcm-pjpt"
+      "tcm-pwpp"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -77993,8 +77993,8 @@
     "harness": 4,
     "certs": [
       "isc2-ccsp",
-      "ms-sc-100",
       "ms-az-500",
+      "ms-sc-100",
       "ms-sc-300"
     ],
     "reviewCerts": [],
@@ -80306,8 +80306,8 @@
     "harness": 4,
     "certs": [
       "giac-any",
-      "comptia-security-plus",
-      "btl1"
+      "btl1",
+      "comptia-security-plus"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -80643,8 +80643,8 @@
     "harness": 4,
     "certs": [
       "giac-any",
-      "comptia-security-plus",
-      "btl1"
+      "btl1",
+      "comptia-security-plus"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -81208,9 +81208,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -83597,8 +83597,8 @@
     "certs": [
       "crest-any",
       "giac-gcfa",
-      "giac-gcfr",
       "giac-gcfe",
+      "giac-gcfr",
       "giac-gcih"
     ],
     "reviewCerts": [],
@@ -84192,13 +84192,13 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
-      "giac-geir",
       "giac-gcfa",
-      "giac-gcia",
-      "giac-gmon",
       "giac-gcfe",
-      "giac-gcih"
+      "giac-gcia",
+      "giac-gcih",
+      "giac-geir",
+      "giac-gmon",
+      "giac-grem"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -84268,12 +84268,12 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
+      "btl1",
+      "btl2",
       "comptia-cysa-plus",
       "giac-gcia",
       "giac-gcih",
-      "ms-sc-200",
-      "btl2",
-      "btl1"
+      "ms-sc-200"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -85027,9 +85027,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -85138,9 +85138,9 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
+      "giac-gcip",
       "giac-gicsp",
-      "giac-grid",
-      "giac-gcip"
+      "giac-grid"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -85699,9 +85699,9 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "giac-grem",
       "giac-gcfa",
       "giac-gcih",
+      "giac-grem",
       "oscp"
     ],
     "reviewCerts": [],
@@ -86960,8 +86960,8 @@
       "togaf",
       "irap",
       "aws-security-specialty",
-      "isc2-issap",
-      "isc2-ccsp"
+      "isc2-ccsp",
+      "isc2-issap"
     ],
     "reviewCerts": [],
     "unknownCerts": [],
@@ -87218,12 +87218,12 @@
     "harness": 4,
     "certs": [
       "isc2-cissp",
-      "csa-ccsk",
       "cncf-cks",
+      "csa-ccsk",
       "giac-gpen",
       "isc2-ccsp",
-      "oswe",
-      "oscp"
+      "oscp",
+      "oswe"
     ],
     "reviewCerts": [
       "cncf-cks"
@@ -88432,8 +88432,8 @@
       "giac-any",
       "cncf-cks",
       "isc2-csslp",
-      "oswe",
       "oscp",
+      "oswe",
       "zps-crto"
     ],
     "reviewCerts": [
