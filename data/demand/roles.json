@@ -173,6 +173,7 @@
       "id": "au",
       "label": "Australia",
       "demonym": "Australian",
+      "zones": ["Australia/"],
       "status": "live",
       "board": {
         "label": "SEEK “cyber security”",
@@ -229,6 +230,7 @@
       "id": "th",
       "label": "Thailand",
       "demonym": "Thai",
+      "zones": ["Asia/Bangkok"],
       "status": "live",
       "board": {
         "label": "JobsDB “cyber security”",

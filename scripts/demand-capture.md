@@ -311,6 +311,19 @@ read the titles first and open only what is worth opening — page 9 of
   same DFIR role in four cities; Airservices and Optus advertise on both
   platforms at once.
 
+## A new country
+
+A country is an entry in `countries` in `data/demand/roles.json` plus a
+`data/demand/<id>/postings.json`. It appears on the site by itself once it has
+counted ads. Beside `label` and `demonym`, two optional fields shape how the
+site treats it:
+
+- `zones`: time zones that place a visitor there (`["Asia/Bangkok"]`, or a
+  prefix such as `"Australia/"`). A first-time visitor in one of them opens on
+  that country.
+- `inName`: the name as it reads inside a sentence, when that differs from the
+  label: `"the United States"`, for "ads in the United States ask for".
+
 ## The denominator, and why it is not the job board's number
 
 The sample paragraph on both demand pages is built from `DemandSample.astro`

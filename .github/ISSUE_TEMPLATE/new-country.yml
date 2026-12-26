@@ -1,0 +1,32 @@
+name: Ask for a country
+description: Ask for a country's security job ads to be collected next.
+title: 'Country: <name>'
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cert Demand counts what security job ads ask for, one country at a time, by reading each ad.
+        Say which country you would like to see next. Naming the job boards people there really use
+        helps most: collection starts from them.
+
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: New Zealand
+    validations: { required: true }
+
+  - type: textarea
+    id: boards
+    attributes:
+      label: Job boards worth reading
+      description: The sites where security jobs in this country are advertised, one per line, with links if you have them.
+      placeholder: |
+        seek.co.nz
+        trademe.co.nz/jobs
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Local certifications or clearances, the languages ads are written in, or anything a reader from elsewhere would miss.

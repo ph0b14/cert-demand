@@ -1,8 +1,9 @@
 /*
  * Liquid Glass: the same material as pyaeheinnkyaw.com (child theme, assets/glass).
- * Glass (blur + lit rim) is for things that float: header, intro, toolbar, zoom,
- * detail panel. The chart itself stays flat, and its colour tokens are untouched,
- * because the image export reads them.
+ * This file holds the material's tokens, the colour field behind the page, and
+ * the blog-wide header. Everything else is built from the kit in ui.css.
+ * The chart itself stays flat, and its colour tokens are untouched, because the
+ * image export reads them.
  */
 :root {
   --lg-fill: rgba(255, 255, 255, 0.46);
@@ -52,10 +53,7 @@ body::after {
 }
 
 /* ---------- The material ---------- */
-.phk-header__row,
-.lg-hero,
-.lg-toolbar,
-.lg-zoom {
+.phk-header__row {
   background: linear-gradient(160deg, var(--lg-fill), color-mix(in srgb, var(--lg-fill) 55%, transparent));
   -webkit-backdrop-filter: blur(14px) saturate(180%);
   backdrop-filter: blur(14px) saturate(180%);
@@ -120,111 +118,6 @@ body::after {
   color: var(--color-ink);
 }
 
-/* ---------- Roadmap page ---------- */
-.lg-hero {
-  border-radius: 36px;
-  padding: 34px 40px;
-}
-.lg-hero h1 {
-  letter-spacing: -0.028em;
-}
-.lg-toolbar {
-  top: 10px;
-  margin-inline: 16px;
-  padding: 10px 12px;
-  border-radius: 28px;
-  background: var(--lg-bar);
-}
-.lg-toolbar :is(input:not([type='checkbox']), select, button) {
-  border-radius: 999px;
-}
-.lg-toolbar :is(input:not([type='checkbox']), select) {
-  background-color: var(--lg-sheet);
-  border-color: var(--lg-hair);
-}
-.lg-toolbar :is(input:not([type='checkbox']), select):focus {
-  border-color: var(--pri-color);
-}
-.lg-toolbar .lg-panel {
-  border-radius: 20px;
-  border-color: var(--lg-hair);
-  background: var(--lg-sheet);
-}
-/* Nested blur cannot see the page through the toolbar's own blur, so menus are near-solid. */
-.lg-toolbar .lg-pop {
-  margin-top: 10px;
-  padding: 8px;
-  border: 0;
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--box-color) 96%, transparent);
-  box-shadow: var(--lg-rim), var(--lg-shadow);
-}
-.lg-toolbar .lg-pop label {
-  border-radius: 10px;
-}
-.lg-zoom {
-  background: var(--lg-bar);
-}
-.lg-zoom button:hover {
-  background: var(--lg-lo);
-}
-.lg-bandhead {
-  border-radius: 12px 12px 0 0;
-}
-.lg-colhead {
-  background: none;
-}
-.lg-cell {
-  border-radius: 7px;
-}
-
-/* ---------- Detail panel ---------- */
-.lg-scrim {
-  padding: 12px;
-  background: rgba(0, 0, 0, 0.38);
-}
-.lg-drawer {
-  border: 0;
-  border-radius: 32px;
-  padding: 26px;
-  background: color-mix(in srgb, var(--box-color) 78%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  box-shadow: var(--lg-rim), var(--lg-shadow);
-}
-.lg-btn {
-  border: 0;
-  border-radius: 999px;
-  padding-inline: 18px;
-  color: var(--color-ink);
-  background: var(--lg-fill);
-  box-shadow: var(--lg-rim);
-  text-decoration: none;
-  transition: transform 0.35s var(--lg-ease), background 0.2s;
-}
-.lg-btn:hover {
-  transform: scale(1.03);
-  background: color-mix(in srgb, var(--pri-color) 24%, var(--lg-fill));
-}
-.lg-note {
-  border: 0;
-  border-radius: 18px;
-  padding: 14px 18px;
-  background: color-mix(in srgb, var(--pri-color) 9%, var(--lg-sheet));
-  box-shadow: inset 0 0 0 0.75px var(--lg-hair);
-}
-
-/* ---------- Certification pages ---------- */
-.lg-sheet {
-  padding: 8px 24px;
-  border-radius: 24px;
-  background: var(--lg-sheet);
-  box-shadow: inset 0 0 0 0.75px var(--lg-hair);
-}
-.lg-sheet tr:last-child {
-  border-bottom: 0;
-}
-
 :is(a, button, input, select):focus-visible {
   outline: 2px solid var(--pri-color);
   outline-offset: 2px;
@@ -239,22 +132,11 @@ body::after {
     white-space: nowrap;
   }
 }
-@media (max-width: 689px) {
+@media (max-width: 759px) {
   .phk-header__row,
   .phk-search,
   .phk-nav--mobile {
     width: calc(100% - 24px);
-  }
-  .lg-hero {
-    border-radius: 30px;
-    padding: 24px 20px;
-  }
-  .lg-toolbar {
-    margin-inline: 12px;
-    border-radius: 24px;
-  }
-  .lg-sheet {
-    padding: 6px 16px;
   }
 }
 
@@ -265,21 +147,10 @@ body::after {
   }
   .phk-header__row,
   .phk-search,
-  .phk-nav--mobile,
-  .lg-hero,
-  .lg-toolbar,
-  .lg-toolbar .lg-pop,
-  .lg-zoom,
-  .lg-sheet,
-  .lg-drawer {
+  .phk-nav--mobile {
     background: var(--box-color);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lg-btn:hover {
-    transform: none;
   }
 }
 @media print {
@@ -288,22 +159,8 @@ body::after {
   }
 }
 
-/* Small grey labels need a little more contrast over tinted glass. Scoped here so the image export keeps its own greys. */
-.lg-hero,
-.lg-toolbar,
-.lg-sheet,
-.lg-drawer {
-  --color-ink-faint: #5f6672;
-}
-html[data-theme='dark'] :is(.lg-hero, .lg-toolbar, .lg-sheet, .lg-drawer) {
-  --color-ink-faint: #a0a6b1;
-}
-:is(input, select):focus-visible {
-  outline-offset: -1px;
-}
-
 /* Dark mode on phones: the glows sat right behind the text, so calm them and brighten the text. */
-@media (max-width: 689px) {
+@media (max-width: 759px) {
   html[data-theme='dark'] {
     --text-color: #dcdee2;
     --color-ink-dim: #d3d6db;
@@ -316,129 +173,4 @@ html[data-theme='dark'] :is(.lg-hero, .lg-toolbar, .lg-sheet, .lg-drawer) {
   html[data-theme='dark'] body::before {
     opacity: 0.1;
   }
-}
-
-/* ---------- Demand tracker ---------- */
-/*
- * The bar hue is the blog's own accent (--phk-acc, #7fb0ff), not a colour of
- * this site's own choosing: a reader moving from the blog to here should not
- * feel they have left. The published accent is too light to use raw for a
- * large filled mark, so each mode uses the nearest step that sits inside the
- * validated lightness band for its surface.
- *
- * Both checked with the palette validator against the surfaces they actually
- * sit on (#f5f6f8 light, #0c0d10 dark): lightness band, chroma floor and
- * contrast all pass. Re-run it before changing either value.
- */
-.viz {
-  --viz-bar: #2563ad;
-  --viz-bar-soft: color-mix(in srgb, #2563ad 22%, transparent);
-}
-html[data-theme='dark'] .viz {
-  --viz-bar: #5b92e8;
-  --viz-bar-soft: color-mix(in srgb, #5b92e8 20%, transparent);
-}
-.viz-mono {
-  font-family: var(--monoFont);
-  font-variant-numeric: tabular-nums;
-}
-.viz-bar {
-  background: var(--viz-bar);
-  border-radius: 0 4px 4px 0;
-  height: 10px;
-}
-.viz-track {
-  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
-  border-radius: 0 4px 4px 0;
-  height: 10px;
-}
-
-/*
- * Reading a long ranked list, the eye loses the row between the name on the
- * left and the count on the right. A full-width tint on hover re-binds them,
- * and on a touch screen, where there is no hover, the generous row height and
- * the alternating tint do the same job.
- */
-.viz-row {
-  border-radius: 6px;
-  transition: background-color 0.12s ease;
-}
-.viz-row:nth-child(even) {
-  background: color-mix(in srgb, var(--color-ink) 2.5%, transparent);
-}
-.viz-row:hover,
-.viz-row:focus-within {
-  background: color-mix(in srgb, var(--viz-bar) 12%, transparent);
-}
-@media (hover: none) {
-  .viz-row:hover {
-    background: none;
-  }
-  .viz-row:nth-child(even) {
-    background: color-mix(in srgb, var(--color-ink) 4%, transparent);
-  }
-}
-
-/* The axis maximum, drawn as a faint rule at the end of the track so a
-   shortened scale is visible rather than implied. */
-.viz-axis-cap {
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  width: 1px;
-  background: color-mix(in srgb, var(--color-ink) 18%, transparent);
-}
-
-
-/*
- * "I have this one."
- *
- * The point of a demand list is to work out what to study next, and that
- * needs the reader's own position on it. Marks are kept in localStorage, so
- * nothing is sent anywhere and no account is needed; the cost is that they
- * live in one browser only, which the panel says plainly.
- */
-.held-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
-  background: transparent;
-  color: transparent;
-  font-size: 11px;
-  line-height: 1;
-  cursor: pointer;
-  flex: none;
-  transition:
-    background-color 0.12s ease,
-    border-color 0.12s ease,
-    color 0.12s ease;
-}
-.held-btn:hover {
-  border-color: color-mix(in srgb, var(--viz-bar) 55%, transparent);
-  color: color-mix(in srgb, var(--color-ink) 35%, transparent);
-}
-.held-btn:focus-visible {
-  outline: 2px solid var(--viz-bar);
-  outline-offset: 2px;
-}
-.viz-row.is-held .held-btn,
-li.is-held .held-btn {
-  background: var(--viz-bar);
-  border-color: var(--viz-bar);
-  color: #fff;
-}
-/* The held row itself: a rail down the left edge, so a reader scanning the
-   list sees their own position without the marks shouting over the data. */
-.viz-row.is-held,
-li.is-held {
-  background: color-mix(in srgb, var(--viz-bar) 9%, transparent);
-  box-shadow: inset 2px 0 0 0 var(--viz-bar);
-}
-.viz-row.is-held:hover,
-li.is-held:hover {
-  background: color-mix(in srgb, var(--viz-bar) 15%, transparent);
 }

@@ -13,7 +13,25 @@ Per role, per country: the certifications named, their issuing bodies, the
 frameworks mentioned, clearance and residency requirements, and where the work
 is. Every percentage is printed beside the sample size that produced it.
 
-Australia is the only country collected so far.
+Australia and Thailand are collected so far. A country appears on the site once it
+has counted ads; the picker's "Ask for it" link opens a short form to request another.
+
+## The site
+
+One page. Its headline is a sentence the reader edits ("SOC Analyst ads in
+Australia ask for") and the list underneath finishes it. The same page shows
+every certification named in a country, and how the certifications a visitor
+holds measure up; those marks stay in the visitor's browser.
+
+- `src/pages/index.astro` is the page and its script.
+- `src/lib/page-data.ts` turns the counted ads into what the page draws. What
+  every country shares sits in the page; each country's counts are a file of
+  their own (`/data/<id>.json`), fetched when it is opened, so the page does not
+  grow as countries are added.
+- `src/lib/view.ts` builds the lists and panels.
+- `src/styles/ui.css` and `src/lib/ui.ts` are the interface kit shared with the
+  roadmap, kept identical in both repositories. `src/styles/demand.css` holds
+  this site's own pieces.
 
 ## How the data is collected
 
