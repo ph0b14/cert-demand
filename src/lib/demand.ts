@@ -41,10 +41,10 @@ export interface Posting {
   /** Set when this is the same ad as another row: same employer, same title. */
   duplicateOf?: string
   /**
-   * Quoted phrase when the ad asks for a certification without naming one, null
-   * when it was checked and asks for none, absent when it predates the check.
+   * True when the ad asks for a certification without naming one, false when it
+   * was checked and asks for none, absent when it predates the check.
    */
-  genericCert?: string | null
+  genericCert?: boolean
 }
 
 /** country code -> its postings */
@@ -56,7 +56,10 @@ for (const [path, mod] of Object.entries(files)) {
 
 export const ROLES = rolesData.roles
 export const BANDS = rolesData.bands
+/** Countries with at least one counted ad, A to Z. The rest stay off the site. */
 export const COUNTRIES = rolesData.countries
+  .filter((c) => postings(c.id).length > 0)
+  .sort((a, b) => a.label.localeCompare(b.label))
 export const ROLE_BY_ID = new Map(ROLES.map((r) => [r.id, r]))
 
 /** Lookup tables built from the same dictionary the collector matched with. */
@@ -97,8 +100,15 @@ export function roadmapLevel(certId: string): number | null {
 export function certName(id: string): string {
   return CERT_META.get(id)?.name ?? id
 }
-export function certVendor(id: string): string {
-  return CERT_META.get(id)?.vendor ?? 'Unknown'
+/**
+ * Who issues it, in the country the ad was placed in. "CPA" is CPA Australia in
+ * an Australian ad and the Thai accounting federation's licence in a Thai one.
+ */
+export function certVendor(id: string, country: string): string {
+  const meta = CERT_META.get(id) as
+    | { vendor: string; vendorByCountry?: Record<string, string> }
+    | undefined
+  return meta?.vendorByCountry?.[country] ?? meta?.vendor ?? 'Unknown'
 }
 export function certRoadmapId(id: string): string | null {
   return CERT_META.get(id)?.roadmap ?? null
@@ -151,7 +161,7 @@ export function roleStats(country: string, roleId: string): RoleStats {
       share: share(t.n),
       level: roadmapLevel(t.key),
     }))
-    .sort(byDemand(certVendor, roadmapLevel, certName))
+    .sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName))
 
   const byVendor = new Map<string, { vendor: string; n: number; certs: Map<string, number> }>()
   for (const p of rows) {
@@ -159,7 +169,7 @@ export function roleStats(country: string, roleId: string): RoleStats {
     // otherwise OffSec's four-acronym ads would triple-count a single employer.
     const seen = new Set<string>()
     for (const c of p.certs) {
-      const v = certVendor(c)
+      const v = certVendor(c, country)
       const row = byVendor.get(v) ?? { vendor: v, n: 0, certs: new Map() }
       if (!seen.has(v)) {
         row.n += 1
@@ -187,7 +197,7 @@ export function roleStats(country: string, roleId: string): RoleStats {
         share: share(v.n),
         certs: [...v.certs.entries()]
           .map(([id, c]) => ({ id, n: c }))
-          .sort(byDemand(certVendor, roadmapLevel, certName)),
+          .sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName)),
       }))
       .sort((a, b) => b.n - a.n),
     states: tally(rows, (p) => (p.state ? [p.state] : [])).map((t) => ({
@@ -347,7 +357,7 @@ export function certStats(country: string): CertStat[] {
         ({
           id: cid,
           name: certName(cid),
-          vendor: certVendor(cid),
+          vendor: certVendor(cid, country),
           roadmapId: certRoadmapId(cid),
           level: roadmapLevel(cid),
           n: 0,
@@ -385,7 +395,7 @@ export function certStats(country: string): CertStat[] {
     c.roles.sort((a, b) => b.n - a.n)
     c.states.sort((a, b) => b.n - a.n)
   }
-  return [...m.values()].sort(byDemand(certVendor, roadmapLevel, certName))
+  return [...m.values()].sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName))
 }
 
 /** Issuing bodies ranked by how many postings name at least one of their certs. */
@@ -396,7 +406,7 @@ export function vendorStats(country: string) {
   for (const p of rows) {
     const seen = new Set<string>()
     for (const cid of p.certs) {
-      const v = certVendor(cid)
+      const v = certVendor(cid, country)
       const row = m.get(v) ?? { vendor: v, n: 0, certs: [] }
       if (!seen.has(v)) {
         row.n += 1
@@ -407,7 +417,7 @@ export function vendorStats(country: string) {
   }
   for (const c of byCert.values()) m.get(c.vendor)?.certs.push(c)
   return [...m.values()]
-    .map((v) => ({ ...v, certs: v.certs.sort(byDemand(certVendor, roadmapLevel, certName)) }))
+    .map((v) => ({ ...v, certs: v.certs.sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName)) }))
     .sort((a, b) => b.n - a.n)
 }
 

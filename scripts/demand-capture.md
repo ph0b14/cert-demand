@@ -151,6 +151,16 @@ session needs to resume without rediscovering it.
    npm run build
    ```
 
+## What counts as a certification
+
+Every one an advert names, technical or not. The roadmap covers technical
+certifications only; this site reports what employers write. After each hunt,
+read what is still unnamed on lines that name a certification, and add it to
+`patterns.manual.json`, including names written out in full ("Microsoft Security
+Operations Analyst" is SC-200). A standard mentioned as a framework is not a
+certification. Leave out only what cannot be identified, and never guess an
+issuing body.
+
 ## Where the postings actually are
 
 **LinkedIn personalises page one to the signed-in profile.** Searching by role
@@ -168,8 +178,66 @@ dilute badly: by page 7 the results are Linux sysadmins, help desk, a cyber
 adverts contains the phrase "cyber security" somewhere.
 
 **Indeed** serves a Cloudflare "Additional Verification Required" interstitial.
-Do not work around it. Indeed has contributed nothing and that is the correct
-outcome.
+Do not work around it: ask the owner to clear it in the browser, then carry on
+at reading speed.
+
+### Thailand
+
+| board | how to search | notes |
+|---|---|---|
+| JobsDB | `th.jobsdb.com/<role>-jobs?page=N` | SEEK's platform, same selectors |
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=105146118&start=N` | ids are in `componentkey="job-card-component-ref-<id>"`; security titles last to about `start=125` |
+| JobTopGun | `jobtopgun.com/en/jobs?keywords=<role>`, then `?page=N` | Thai security firms that post nowhere else |
+| JobBKK | `jobbkk.com/jobs/lists/N/หางาน,<role>,ทุกจังหวัด,ทั้งหมด.html` | most of the SOC analyst adverts; stop before the contact section |
+| JobThai | `jobthai.com/en/jobs?keyword=<role>&page=N` | |
+| Indeed | `th.indeed.com` | needs the owner to clear the human check first |
+| Blognone Jobs | `jobs.blognone.com/search?q=security` | a handful |
+| Company career pages | see below | ids are `careers-<company>-<slug>`, `source: "careers"` |
+
+Not used: **WorkVenture**, whose site notice does not permit extracting or
+compiling its listings, and **Jooble**, whose terms forbid any automated process
+from accessing or copying the site. A cleared human check does not change that.
+
+**Company career pages.** The large employers post the same adverts to JobsDB
+and LinkedIn. The local security firms do not: Secure-D, Siam Thanat Hack,
+ALPHASEC and DataX are worth reading on every hunt. Three rules:
+
+- Check the date in the page source first. Cybertron's pages say "join us" and
+  were last edited in July 2022, and i-secure's list is about as old. Neither
+  is counted.
+- An advert with no description is skipped (G-Able's Workday listings).
+- Workday sites get one page at a time in the browser. Querying many at once was
+  answered with 429, and every zero it returned was a refusal, not a result.
+
+When the career page and the board copy are the same job, pair them under
+`sameJob` in `reviewed.json` and keep whichever says more.
+
+Search by role, in English and Thai. Never search by certification or framework
+name: it finds adverts *because* they name the thing being counted.
+
+Load pages at reading speed. Rapid in-page fetches to JobsDB were answered with
+429, and a fetch that does not check the status records the refusal as "no
+advert" — which is how a rate limit was once mistaken for the end of the results.
+
+LinkedIn's Thailand search includes jobs elsewhere. One advert was for an air
+force base in Louisiana, so check any advert with no Thai location.
+
+The same job is often on four boards under an English name, a Thai name and a
+trading name (Makro PRO / CP Axtra / Lotus's). `classify-roles.mjs` matches on
+shared text; pairs it cannot see go in `sameJob` in `reviewed.json`.
+
+## After every hunt
+
+1. **Read every counted title**, by role. The title gate keeps out most of what
+   is not security work, but guarding, campus and roadside "incident response"
+   adverts use the same words. Record the call in `reviewed.json` with a reason;
+   dropping one copy of an advert drops them all.
+2. **Read every certification match with no credential wording near it.** Known
+   traps: "AWS security" is usually a skill, GSOC a Global Security Operations
+   Centre, GRID the electricity grid, "CISA KEV" the US agency, "SANS Top 25" a
+   list, and SABSA or TOGAF a framework.
+3. Fix the rule, not the row: edit `patterns.manual.json`, run `npm run dict`,
+   then `--rescan` both countries and read what each one lost and gained.
 
 ## Never write a row you have not just read back
 
@@ -272,10 +340,11 @@ flattered CISSP and CISM and hid every practical certification.
 It now runs in four steps, and the advert's own words survive the first one.
 
 1. **Capture** — `scripts/harness.js`, installed once per origin as
-   `phk_cap4`. It knows no certification names at all. It keeps the sentences
-   that mention credentials, clearances or citizenship: at most 40, trimmed to
-   300 characters each. Bounded because job advertisements are the
-   advertiser's copyright.
+   `phk_cap4`. It keeps the sentences that mention credentials, clearances or
+   citizenship, plus the few names that are not all capitals (Security+, eJPT):
+   until harness 6 a bullet reading only "CompTIA Security+" was dropped. At
+   most 60 sentences, in pieces of up to 300 characters each. Bounded because job
+   advertisements are the advertiser's copyright.
 
 2. **Move** — the batch leaves the browser through the clipboard
    (`document.execCommand('copy')`, then `pbpaste > batch.json`). Click the
@@ -313,3 +382,43 @@ Acronyms of three characters or fewer, and acronyms two vendors share, never
 match bare -- they need the vendor's name beside them, and they carry
 `review: true`. Every pattern is probed against ordinary advertisement prose
 before shipping; the probe must come back clean.
+
+## Employer and recruiter sites
+
+Checked on 2026-12-26, after the job boards. About three in four adverts found
+this way were already held from a job board.
+
+- **Readable without a browser:** Greenhouse, Lever, Ashby and SmartRecruiters
+  feeds, Accenture (CyberCX), Amazon, Deloitte Southeast Asia, DHL, JobTopGun.
+  Microsoft's list answers a few requests and then returns 429; stop there.
+- **Browser needed:** LinkedIn, SEEK, Queensland and NSW government. Load
+  one page every 7 or 8 seconds. Parallel requests to SEEK or JobsDB get 429.
+- **Human check, so ask the owner:** Indeed (both countries), Krungsri,
+  InfoTrust. All three were cleared and read on 2026-12-26: Krungsri had no
+  security roles, InfoTrust had one. Loading Indeed pages in a frame brings the
+  check back after two or three, so open them one at a time in the tab.
+- **No adverts published:** CyberSec People.
+- **Closed for the holidays:** APSJobs, 17 December 2026 to 4 January 2027.
+- **Did not load or refused:** Talent, Kinexus, NAB, Ionize, SA government.
+
+When one job is held from several places, the copy read first is the one
+counted. `classify-roles.mjs` carries across any certification that only a
+fuller copy names, and records where it came from in `certsFrom`.
+
+## Long paragraphs
+
+Until 2026-12-26 the reader skipped any line of 400 characters or more and cut
+the rest at 300. Jora strips the line breaks out of its bullet lists, so a whole
+requirements section arrives as one line and its certifications were lost.
+Always split long lines with `pieces()` in `harness.js`; never drop them.
+
+Indeed's newer page keeps the description in `.react-native-html-content`; the
+older one uses `#jobDescriptionText`.
+
+## What is published
+
+The repository is public and the adverts are not ours, so their text never goes
+into git. The scripts work on `data/private/<country>/postings.json`, which is
+ignored, and every save rewrites `data/demand/<country>/postings.json` without
+the text. `npm run validate` fails if any gets in. The private copy exists only
+on this machine: back it up, because a rescan needs it.

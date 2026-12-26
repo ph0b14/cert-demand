@@ -14,7 +14,10 @@
     "rescan": "node scripts/demand-extract.mjs --rescan au",
     "classify": "node scripts/classify-roles.mjs",
     "unknown": "node scripts/demand-unknown.mjs au",
-    "review": "node scripts/demand-review.mjs au"
+    "review": "node scripts/demand-review.mjs au",
+    "rescan:th": "node scripts/demand-extract.mjs --rescan th",
+    "classify:th": "node scripts/classify-roles.mjs th",
+    "unknown:th": "node scripts/demand-unknown.mjs th"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",

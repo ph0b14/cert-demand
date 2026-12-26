@@ -20,7 +20,8 @@
  *   node scripts/demand-extract.mjs <captured>.json   merge into the country file
  *   node scripts/demand-extract.mjs --rescan au       re-derive every row in place
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { load, save } from './postings.mjs'
 import { classify } from './classify-roles.mjs'
 import { join } from 'node:path'
 
@@ -98,8 +99,16 @@ const quote = (s, re) => {
   return s.slice(i, m.index + m[0].length + 55).trim()
 }
 
+/**
+ * Some boards drop the line break between two bullets, which leaves
+ * "ExperienceOSCP" or "CAPMExposure" and hides the acronym from every \b
+ * pattern. Only for matching: the stored sentence stays as it was read.
+ */
+const unglue = (s) =>
+  s.replace(/\b([A-Z]{4,})(?=[A-Z][a-z]{2,})/g, '$1 ').replace(/([a-z]{4,})(?=[A-Z]{4,}\b)/g, '$1 ')
+
 export function extract(row) {
-  const S = row.sentences ?? []
+  const S = (row.sentences ?? []).map(unglue)
   const certs = []
   const claimed = []
 
@@ -166,6 +175,8 @@ export function extract(row) {
     ...row,
     // Some aggregators carry a listing without naming the advertiser.
     employer: row.employer || 'Not stated',
+    // JobsDB runs the province together; every other board spaces it.
+    state: row.state === 'Chonburi' ? 'Chon Buri' : row.state,
     // Ids only. The quote a count rests on is re-derivable from `sentences`
     // at any time, so storing it twice would only let the two drift apart.
     certs: certsOut.map((c) => c.id),
@@ -183,8 +194,7 @@ export function extract(row) {
 // --- CLI -------------------------------------------------------------------
 const [, , arg, country] = process.argv
 if (arg === '--rescan') {
-  const p = join(ROOT, `data/demand/${country}/postings.json`)
-  const rows = read(p)
+  const rows = load(country)
   let rescanned = 0,
     skipped = 0
   const out = rows.map((r) => {
@@ -193,9 +203,9 @@ if (arg === '--rescan') {
       return r
     }
     rescanned++
-    return { ...r, ...extract(r) }
+    return { ...r, ...extract(r), certsFrom: undefined }
   })
-  writeFileSync(p, JSON.stringify(out, null, 2) + '\n')
+  save(country, out)
   console.log(
     `rescanned ${rescanned} rows against dictionary v${DICT.version}; ` +
       `${skipped} have no stored sentences and were left alone (captured before harness 4)`,
@@ -205,8 +215,7 @@ if (arg === '--rescan') {
   // their hand-made judgements (role, exclusions, duplicate links) and take
   // the fresh extraction for everything the dictionary decides.
   const [, , , file, cc] = process.argv
-  const p = join(ROOT, `data/demand/${cc}/postings.json`)
-  const existing = read(p)
+  const existing = load(cc)
   const byId = new Map(existing.map((r) => [r.id, r]))
   let added = 0,
     refreshed = 0,
@@ -228,7 +237,13 @@ if (arg === '--rescan') {
     if (prev) {
       // An advert taken down returns a page with no title and no sentences.
       // Keep what we already had and mark it, rather than blanking the row.
-      if (!row.title || (row.sentences ?? []).length === 0) {
+      // A page that did load but holds no line worth keeping is still live.
+      const empty = (row.sentences ?? []).length === 0
+      if (row.title && empty && (row.bodyChars ?? 0) >= 500) {
+        refreshed++
+        continue
+      }
+      if (!row.title || empty) {
         gone++
         byId.set(e.id, { ...prev, gone: new Date().toISOString().slice(0, 10) })
         continue
@@ -247,7 +262,7 @@ if (arg === '--rescan') {
       byId.set(e.id, { ...e, role: classify(e.title) })
     }
   }
-  writeFileSync(p, JSON.stringify([...byId.values()], null, 2) + '\n')
+  save(cc, [...byId.values()])
   console.log(`+${added} new, ${refreshed} refreshed, ${gone} gone | ${byId.size} captured`)
 } else if (arg && !arg.startsWith('--')) {
   console.log(JSON.stringify(read(arg).map(extract), null, 2))

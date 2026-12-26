@@ -1,4 +1,5 @@
 ---
+import { ROADMAP_SITE } from '../site'
 import Base from '../layouts/Base.astro'
 import SubNav from '../components/SubNav.astro'
 import HeldCerts from '../components/HeldCerts.astro'
@@ -44,8 +45,8 @@ const panels = COUNTRIES.map((c) => ({
 const home = panels.find((p) => p.country.id === DEFAULT_COUNTRY)!
 const defaultRole = home.summary.roles[0]?.role.id ?? ROLES[0].id
 
-const title = 'Certification demand by role — Australia'
-const description = 'Which security certifications Australian employers ask for, by role.'
+const title = 'Certification demand by role'
+const description = 'Which security certifications employers ask for, by role and country.'
 ---
 
 <Base title={title} description={description}>
@@ -243,7 +244,7 @@ const description = 'Which security certifications Australian employers ask for,
                                           </span>
                                         ) : (
                                           <a
-                                            href={`/cert/${certRoadmapId(c.id)}/`}
+                                            href={`${ROADMAP_SITE}/cert/${certRoadmapId(c.id)}/`}
                                             class="shrink-0 rounded px-1 py-px text-center text-[9.5px] font-semibold no-underline"
                                             style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
                                             title={`${tierFor(c.level).label} tier — ${tierFor(c.level).blurb} Difficulty ${c.level}/100 on the roadmap.`}
@@ -321,10 +322,10 @@ const description = 'Which security certifications Australian employers ask for,
                               <div class="lg-sheet py-4">
                                 <h3 class="px-1 text-sm font-semibold">Where the work is</h3>
                                 <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
-                                  Which states these {s.n} postings are in. “More than usual” and
-                                  “less than usual” compare the state against its share of all
+                                  Which {country.areas ?? 'states'} these {s.n} postings are in. “More than usual” and
+                                  “less than usual” compare each one against its share of all
                                   {' '}{summary.n} postings collected, so you can see where a role
-                                  concentrates rather than just where Australia hires.
+                                  concentrates rather than just where {country.label} hires.
                                 </p>
                                 <ul class="grid grid-cols-[minmax(0,max-content)_1fr_max-content] items-center gap-x-2">
                                   {s.states.map((st) => {
@@ -372,8 +373,7 @@ const description = 'Which security certifications Australian employers ask for,
                               <div class="lg-sheet py-4">
                                 <h3 class="px-1 text-sm font-semibold">Frameworks named in the ad</h3>
                                 <p class="px-1 pb-3 text-[11px] text-[var(--color-ink-faint)]">
-                                  Essential Eight, the ISM, the PSPF and the SOCI Act are Australian
-                                  instruments with no overseas equivalent.
+                                  {country.frameworkNote}
                                 </p>
                                 {s.frameworks.length === 0 ? (
                                   <p class="px-1 text-xs text-[var(--color-ink-faint)]">
@@ -460,6 +460,8 @@ const description = 'Which security certifications Australian employers ask for,
       let role = defaultRole
       const render = () => {
         for (const p of cPanels) p.hidden = p.dataset.countryPanel !== country
+        for (const a of document.querySelectorAll('[data-view-link]'))
+          a.hash = `${country}/${role}`
         const scope = cPanels.find((p) => p.dataset.countryPanel === country)
         if (!scope) return
         for (const p of scope.querySelectorAll('[data-role-panel]'))

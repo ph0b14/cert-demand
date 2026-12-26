@@ -9,3 +9,5 @@ dist/
 .env.*
 !.env.example
 reports/
+# Full copy of the collected adverts, with their text. See scripts/postings.mjs.
+data/private/

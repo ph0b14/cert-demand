@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge a pipe-delimited capture batch into data/demand/<country>/postings.json.
+"""Merge a pipe-delimited capture batch into data/private/<country>/postings.json.
 
 Usage:  python3 scripts/demand-merge.py <batch>.psv
 
@@ -72,7 +72,7 @@ EXCLUDE = re.compile(r'lecturer|course coordinator|teacher|trainer|tutor|student
                      re.I)
 excluded = []
 
-rows = {r['id']: r for r in json.load(open('data/demand/au/postings.json'))}
+rows = {r['id']: r for r in json.load(open('data/private/au/postings.json'))}
 added = 0
 for line in open(sys.argv[1]):
     line = line.rstrip('\n')
@@ -116,8 +116,8 @@ for r in out:
     if k in seen: r['duplicateOf'] = seen[k]
     else: seen[k] = r['id']
 
-json.dump(out, open('data/demand/au/postings.json', 'w'), indent=2, ensure_ascii=False)
-open('data/demand/au/postings.json', 'a').write('\n')
+json.dump(out, open('data/private/au/postings.json', 'w'), indent=2, ensure_ascii=False)
+open('data/private/au/postings.json', 'a').write('\n')
 uniq = [r for r in out if not r.get('duplicateOf')]
 print(f'+{added} new | {len(out)} captured | {len(uniq)} unique | '
       f'{len(set(r["role"] for r in uniq))} roles | dupes {len(out)-len(uniq)}')

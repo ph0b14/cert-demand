@@ -2,7 +2,7 @@
  * Local collection receiver.
  *
  * Run while collecting. The browser-side capture posts one record per posting
- * here and this appends it to data/demand/<country>/postings.json, so captured
+ * here and this appends it to data/private/<country>/postings.json, so captured
  * data never has to be copied by hand and the Astro dev server hot-reloads the
  * page on every write — the dataset visibly fills as you browse.
  *
@@ -16,7 +16,8 @@
  * on it, and it should not be running outside a collection session.
  */
 import { createServer } from 'node:http'
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { load, save } from './postings.mjs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomBytes } from 'node:crypto'
@@ -25,31 +26,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PORT = 4399
 const TOKEN = process.env.DEMAND_TOKEN || randomBytes(8).toString('hex')
 
-const fileFor = (country) => join(root, 'data', 'demand', country, 'postings.json')
-
-function load(country) {
-  const f = fileFor(country)
-  if (!existsSync(f)) return []
-  try {
-    return JSON.parse(readFileSync(f, 'utf8'))
-  } catch {
-    return []
-  }
-}
-
-function save(country, rows) {
-  const f = fileFor(country)
-  mkdirSync(dirname(f), { recursive: true })
-  // Stable order: newest capture last, so a diff reads as an append.
-  writeFileSync(f, JSON.stringify(rows, null, 2) + '\n')
-}
-
 const json = (res, code, body) => {
   res.writeHead(code, {
     'content-type': 'application/json',
     'access-control-allow-origin': '*',
     'access-control-allow-headers': 'content-type, x-demand-token',
-    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
     // Chrome's Private Network Access blocks a public HTTPS page from reaching
     // a loopback address unless the preflight says this explicitly. Without it
     // every capture silently hangs rather than erroring.
@@ -61,6 +43,28 @@ const json = (res, code, body) => {
 
 createServer((req, res) => {
   if (req.method === 'OPTIONS') return json(res, 204, {})
+
+  /*
+   * Serve the harness to the job board page, so the browser half is always
+   * the file in this repo rather than a copy pasted into localStorage months
+   * ago. A pasted copy is invisible once it drifts, which is how the old
+   * collector ended up matching against a stale dictionary.
+   *
+   *   eval(await (await fetch('http://127.0.0.1:4399/harness.js')).text())
+   *
+   * Public read of one source file on loopback; the token still guards every
+   * write, which is the side that can change the dataset.
+   */
+  if (req.method === 'GET' && req.url.startsWith('/harness.js')) {
+    res.writeHead(200, {
+      'content-type': 'application/javascript; charset=utf-8',
+      'access-control-allow-origin': '*',
+      'access-control-allow-private-network': 'true',
+      'cache-control': 'no-store',
+    })
+    return res.end(readFileSync(join(root, 'scripts', 'harness.js'), 'utf8'))
+  }
+
   if (req.method !== 'POST') return json(res, 405, { error: 'POST only' })
   if (req.headers['x-demand-token'] !== TOKEN) return json(res, 403, { error: 'bad token' })
 

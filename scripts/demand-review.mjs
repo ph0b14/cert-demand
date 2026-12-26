@@ -24,14 +24,14 @@
  *                  "note": "CISA is the agency here" }]
  * `certs` replaces the list outright; `drop` subtracts from the machine's.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { load, save } from './postings.mjs'
 import { join } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const country = process.argv[2] ?? 'au'
-const FILE = join(ROOT, `data/demand/${country}/postings.json`)
-const rows = read(FILE)
+const rows = load(country)
 const names = new Map(
   read(join(ROOT, 'data/demand/patterns.json')).certifications.map((c) => [c.id, c.name]),
 )
@@ -65,7 +65,7 @@ if (flag('--apply')) {
     }
     n++
   }
-  writeFileSync(FILE, JSON.stringify(rows, null, 2) + '\n')
+  save(country, rows)
   console.log(`\n${n} advert(s) reviewed`)
 } else {
   const one = flag('--id')

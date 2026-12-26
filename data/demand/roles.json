@@ -45,7 +45,7 @@
       "id": "consultant",
       "label": "Security Consultant",
       "band": "offensive",
-      "blurb": "Generalist advisory and assessment delivery. A very large AU category."
+      "blurb": "Generalist advisory and assessment delivery."
     },
     {
       "id": "soc-role",
@@ -63,7 +63,7 @@
       "id": "incident-response",
       "label": "Incident Response",
       "band": "defensive",
-      "blurb": "Containment, eradication and recovery. The larger half of what AU ads call DFIR."
+      "blurb": "Containment, eradication and recovery. The larger half of what ads call DFIR."
     },
     {
       "id": "forensics",
@@ -87,13 +87,13 @@
       "id": "malware-role",
       "label": "Malware Analyst",
       "band": "defensive",
-      "blurb": "Reverse engineering. A genuinely thin AU market."
+      "blurb": "Reverse engineering. A genuinely thin market."
     },
     {
       "id": "sec-eng",
       "label": "Security Engineer",
       "band": "platform",
-      "blurb": "The largest single AU title. Very broad."
+      "blurb": "The most common title. Very broad."
     },
     {
       "id": "cloud-eng",
@@ -159,7 +159,7 @@
       "id": "vuln-mgmt",
       "label": "Vulnerability Management",
       "band": "platform",
-      "blurb": "Scanning, triage, patching and remediation tracking. A distinct AU job title, not a SOC duty."
+      "blurb": "Scanning, triage, patching and remediation tracking. A distinct job title, not a SOC duty."
     },
     {
       "id": "leadership",
@@ -197,7 +197,9 @@
           }
         ],
         "scanNote": "Every title on these result pages was read and judged before any advert was opened. The spread is what sets the plausible size of the real pool."
-      }
+      },
+      "areas": "states",
+      "frameworkNote": "Essential Eight, the ISM, the PSPF and the SOCI Act are Australian instruments with no overseas equivalent."
     },
     {
       "id": "nz",
@@ -222,6 +224,23 @@
       "label": "United States",
       "demonym": "American",
       "status": "planned"
+    },
+    {
+      "id": "th",
+      "label": "Thailand",
+      "demonym": "Thai",
+      "status": "live",
+      "board": {
+        "label": "JobsDB “cyber security”",
+        "listed": 531,
+        "on": "2026-12-26",
+        "note": "Keyword search total on th.jobsdb.com. The same search returned 414 on JobTopGun and 170 on JobThai, and “security” returned 403 on JobBKK. Most results are not security practice, so every title is judged before an advert is counted.",
+        "scans": [],
+        "scanNote": ""
+      },
+      "note": "About one Thai advert in five is written mostly in Thai; the rest are in English, and certification names stay in Latin script in both. None of the counted adverts asks for a security clearance, and five require Thai nationality.",
+      "areas": "provinces",
+      "frameworkNote": "PDPA is Thailand’s Personal Data Protection Act."
     }
   ]
 }

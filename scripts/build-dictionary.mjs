@@ -95,7 +95,8 @@ function derive(c) {
   // GX-IH ⇄ GXIH, CCT APP ⇄ CCTAPP: let a two-letter family prefix detach
   // from the rest, so the dash the vendor uses is optional both ways.
   if (pieces.length === 1 && /^[A-Za-z]{2}[A-Za-z0-9]{2,}$/.test(pieces[0])) {
-    pieces = [pieces[0].slice(0, 2), pieces[0].slice(2)]
+    // Never by a space here: "such as CP Axtra" is not ASCP.
+    pieces = [`${pieces[0].slice(0, 2)}[\\-|._]?${pieces[0].slice(2)}`]
   }
   const acr = pieces.join(SEP).replace(/^([A-Za-z])/, '$1\\|?') + trailing
 
@@ -157,7 +158,7 @@ const ambiguous = [...collisions].map(([acr, list]) => ({
   name: `${acr} (unspecified)`,
   vendor: 'Several',
   roadmap: null,
-  pattern: `\\b${esc(acr)}\\b`,
+  pattern: overrides[`ambiguous-${acr.toLowerCase()}`]?.pattern ?? `\\b${esc(acr)}\\b`,
   review: true,
   note:
     `${list.map((c) => `${c.vendor} ${c.name}`).join(', ')} all use this acronym. ` +

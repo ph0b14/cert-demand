@@ -13,14 +13,21 @@
  *
  *   node scripts/classify-roles.mjs
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { load, save } from './postings.mjs'
 
 const re = (...parts) => new RegExp(parts.join('|'), 'i')
 
 /** Not security-practitioner work, however often the ad says "security". */
 export const EXCLUDE = re(
+  // Guarding, sites and vehicles. Roads authorities run "incident response
+  // crews" with tow trucks; schools and campuses have alarm advisers.
+  'school security advis', 'unit security officer', 'campus security', 'aviation security',
+  '^(\\d )?physical security', 'security equipment', 'security shift manager', 'events security',
+  'security vetting', 'security & surveillance', 'medical & security assist',
+  'incident response.{0,16}crew', 'account executive', 'bids & proposals', 'marketplace lead',
   'lecturer', 'course coordinator', 'teacher', 'trainer', 'tutor', 'student',
-  'sales', 'account manager', 'business development', 'recruitment consultant',
+  'sales', 'pre[- ]?sale', 'account manager', 'business development', 'recruitment consultant',
   'talent acquisition', '^service delivery|service delivery (manager|lead|analyst)', 'help ?desk', 'service desk',
   'electronic security', 'security technician', 'security guard', 'patrol',
   'locksmith', 'cctv', 'linux sys ?admin', 'hardware system administrator',
@@ -47,7 +54,7 @@ export const EXCLUDE = re(
   // security post: CISO, Information Security Officer, and Information
   // SYSTEM Security Officer, which the old lookbehinds missed because of
   // the word between.
-  '(?<!chief )(?<!information )(?<!system )(?<!systems )(?<!cyber )(?<!it )(?<!ict )(?<!protective )security officer',
+  '(?<!chief )(?<!information )(?<!system )(?<!systems )(?<!cyber )(?<!cyber)(?<!it )(?<!ict )(?<!protective )security officer',
   'mobile patrol', 'close protection',
   // Multi-role adverts and open expressions of interest name no single job,
   // so they cannot honestly be counted as one posting.
@@ -57,6 +64,17 @@ export const EXCLUDE = re(
   // Administration Officers" who triage the public line, run key access and
   // co-ordinate VIP visits. The word "security" is literal, not technical.
   'security administration officer',
+  // Physical/corporate protective security, by title. Thai adverts carry a
+  // lot of this: loss prevention, facilities security and site supervision
+  // sit under the same "security" keyword as the technical roles.
+  'loss prevention', 'facilities security', 'security supervisor',
+  // "Assurance" alone is not security: quality, credit and supplier
+  // assurance all use the word and none of them is this field.
+  'quality assurance', 'credit & assurance', 'credit and assurance',
+  'supplier assurance', 'clinical assurance',
+  // Financial-crime compliance is a different profession from information
+  // security, however often the two sit in the same risk division.
+  'aml/cft', 'anti-money laundering', 'money laundering',
   // "Biosecurity Officer" (quarantine inspection at the border) matched a
   // title filter looking for the word "security". Likewise the physical
   // protective-intelligence trade, which is people-threat work, not cyber.
@@ -99,6 +117,10 @@ const PHYSICAL = re(
   // writes its own name the same way.
   'ASIS\\s+(?:International|Certified|CPP|PSP|PCI)\\b',
   'Certified Protection Professional', 'Physical Security Professional',
+  // Thai adverts list the ASIS credentials without naming ASIS: "PSP, CPP,
+  // or OEM system certifications". Require the pair, so a stray three-letter
+  // acronym on its own cannot trip this.
+  '\\bPSP\\b[^.]{0,40}\\bCPP\\b|\\bCPP\\b[^.]{0,40}\\bPSP\\b',
 )
 const TECHNICAL = re(
   'cyber', 'information security', 'infosec', 'network security', 'firewall',
@@ -133,7 +155,7 @@ export const physicalOnly = (r) => {
 
 export const RULES = [
   // --- Offensive, ahead of anything saying "analyst" or "engineer"
-  [re('penetration test', 'pen test', 'pentest', 'offensive secur', 'ethical hack',
+  [re('penetration test', 'penetration (and|&|/) ?vulnerab', 'penetration & vulnerab', 'pen test', 'pentest', 'offensive secur', 'offensive engineer', 'ethical hack',
       'security analyst\\s*[-–|]\\s*offensive'), 'pentest-role'],
   [re('red team', 'adversary simulation', 'purple team'), 'redteam'],
   [re('application security', 'appsec', 'product security', 'secure code', 'bug bounty'), 'appsec-role'],
@@ -145,7 +167,9 @@ export const RULES = [
   [re('threat hunt'), 'hunter'],
   [re('digital forensic', '\\bdfir\\b', 'forensic (analyst|investigator|officer)',
       'lead investigator', 'cyber.*investigator'), 'forensics'],
-  [re('incident respon', 'incident manager', 'incident responder', 'cyber incident'), 'incident-response'],
+  [re('incident respon', 'incident manager', 'incident commander', 'incident responder', 'cyber incident'), 'incident-response'],
+  [re('threat detection engineer'), 'detection'],
+  [re('vulnerability assess'), 'vuln-mgmt'],
   // "Intelligence Analyst" and "Investigations Analyst - Threats" are threat
   // intelligence jobs; without these they fell through to the generic analyst
   // rule and landed in the SOC bucket.
@@ -153,10 +177,10 @@ export const RULES = [
       'threat investigat', 'investigations analyst'), 'cti'],
   [re('threat hunt', 'threat responder', 'hunt and'), 'hunter'],
   [re('malware', 'reverse engineer'), 'malware-role'],
-  [re('detection engineer', 'threat detection', 'detection (analyst|lead)', 'detection & response'), 'detection'],
+  [re('detection engineer', 'threat detection', 'detection (analyst|lead)', 'detection (and|&) response'), 'detection'],
 
   // --- Vulnerability management is its own AU job title, not a SOC duty
-  [re('vulnerability (management|analyst|remediation|engineer)', 'cyber exposure', 'patching'), 'vuln-mgmt'],
+  [re('vulnerability (management|analyst|remediation|engineer)', '(cyber )?exposure (management|specialist)', 'cyber exposure', 'patching'), 'vuln-mgmt'],
 
   // --- Leadership, before "manager" or "lead" gets swallowed elsewhere
   // "Associate Director" is a Big 4 consulting grade, not a security leadership
@@ -164,7 +188,7 @@ export const RULES = [
   // practitioner job -- so it is excluded from the director pattern.
   [(t) =>
     !/associate director/i.test(t) &&
-    /chief information security|\bciso\b|head of (cyber|information) security|information security manager|security manager\b|director.*security|manager digital technology/i.test(t),
+    /chief information security|\bciso\b|chief security officer|head of ((cyber|information|it) ?)?security|information security manager|security manager\b|\bdirector\b.*security|manager digital technology/i.test(t),
    'leadership'],
 
   // AI security, ahead of architect: "Applied AI Architect, Cybersecurity" is
@@ -188,16 +212,24 @@ export const RULES = [
 
   // --- Platform
   [re('architect'), 'architect'],
-  [re('identity', '\\biam\\b', 'access management', 'privileged access'), 'iam'],
+  [re('identity', '\\biam\\b', 'entra id', 'access management', 'privileged access'), 'iam'],
   [re('devsecops', 'platform security', 'pipeline security'), 'devsecops'],
   [re('cloud', '\\baws\\b', 'azure', '\\bgcp\\b', 'kubernetes',
       'infrastructure (&|and) security', 'security.*infrastructure'), 'cloud-eng'],
 
   // --- Governance
-  [re('\\birap\\b', 'assurance', 'assessor', 'compliance officer'), 'irap'],
-  [re('privacy', 'freedom of information'), 'privacy'],
-  [re('\\bgrc\\b', 'governance', 'compliance', 'audit'), 'grc-analyst'],
-  [re('\\brisk\\b'), 'risk'],
+  /*
+   * IRAP is a named Australian scheme, so the rule must name it. The earlier
+   * pattern also took "assurance", "assessor" and "compliance officer", which
+   * correlate with IRAP work in Australia and mean nothing of the sort
+   * elsewhere: it filed 12 Thai AML/CFT compliance officers as IRAP
+   * assessors, and only 7 of 34 Australian rows in the bucket actually named
+   * the scheme. Generic assurance work falls through to GRC below.
+   */
+  [re('\\birap\\b', 'information security registered assessor'), 'irap'],
+  [re('privacy', 'freedom of information', 'data protection'), 'privacy'],
+  [re('\\b(it)?grc\\b', 'governance', 'compliance', 'audit'), 'grc-analyst'],
+  [re('\\brisk(\\b|_)'), 'risk'],
 
   // AI security ahead of architect and detection: in "Applied AI Architect,
   // Cybersecurity" and "AI Intrusion Detection Engineer" the AI is the
@@ -206,7 +238,8 @@ export const RULES = [
 
   // --- Generic last
   [re('\\bsoc\\b', 'security operation', 'monitoring', 'defence analyst', 'defense analyst',
-      'security analyst', 'cyber ?security analyst', 'cybersecurity analyst', 'analyst'), 'soc-role'],
+      'security analyst', 'cyber ?security analyst', 'cybersecurity analyst', 'analyst', 'security analysis',
+      'นักวิเคราะห์.{0,4}ความ(มั่นคง)?ปลอดภัย'), 'soc-role'],
   [re('consultant', 'advisor', 'advisory'), 'consultant'],
   [re('engineer', 'specialist', 'administrator', 'researcher', 'lead', 'manager', 'security'), 'sec-eng'],
 ]
@@ -226,6 +259,60 @@ const OVERRIDES = {
   // Not a system administrator: the advert is security policy, controls,
   // audit remediation and compliance.
   'seek-96645408': ['grc-analyst', 'security policy, controls, audit and compliance remediation'],
+  // SIEM and SOAR automation; threat intelligence is one of its feeds.
+  'jora-65586cc077b301591b25a95817aa1aad': ['sec-eng', 'SIEM and SOAR automation engineering'],
+  // PCI DSS assessment work; the title never says security.
+  'careers-alphasec-associate-qsa': ['grc-analyst', 'QSA = PCI DSS assessor'],
+  // "AWS Security" is the team; the job is governance, risk and compliance.
+  'careers-amazon-10602560': ['grc-analyst', 'GRC specialist in AWS Security'],
+  // Thai titles: "IT and third-party risk officer", and a PDPA officer.
+  'jobtopgun-j352-176': ['risk', 'IT and third-party risk officer'],
+  'jobtopgun-j3482-309': ['privacy', 'PDPA policy, consent and impact assessments'],
+  // Bank of Thailand: supervises and audits banks' IT and cyber risk.
+  'indeed-786a2e0b70231d25': ['risk', 'IT and cyber risk supervision'],
+  'indeed-057b573bec6d8553': ['risk', 'IT and cyber risk supervision'],
+  // Runs the MDR analyst shifts.
+  'careers-sophos-4b3d24e7-9eac-46b3-8c45-47e4aa3648a7': ['soc-role', 'MDR operations manager'],
+}
+
+/*
+ * A title has to name the field before it counts. Every rule above answers
+ * "which security role is this?", and the generic ones ("analyst", "audit",
+ * "risk", "cloud", "engineer") answer it for any job at all. With no gate the
+ * unmatched fell through to sec-eng, and a wide Thai sweep filed graphic
+ * designers and credit card underwriters as security engineers.
+ */
+const FIELD = re(
+  'cyber', 'secur', 'secops', 'infosec', '\\bc?soc\\b', 'siem', 'threat', 'vulnerab',
+  'pen(etration)?[ -]?test', 'red team', 'blue team', 'purple team', 'offensive', 'ethical hack',
+  'forensic', '\\bdfir\\b', 'malware', 'reverse engineer', 'incident respon', 'detection engineer',
+  'detection (and|&) response', '\\bmdr\\b', 'falcon complete', '\\bapp ?sec', '\\bitgrc\\b', 'zero trust', 'entra id',
+  '\\biam\\b', 'identity', 'privileged access', '\\bgrc\\b', '\\birap\\b',
+  'privacy', 'pdpa', 'data protection', '\\bdpo\\b', 'technology risk',
+  '\\b(it|is|ict|information (systems?|technology)|technology)\\b.{0,12}(audit|risk|governance|compliance)',
+  '(audit|risk|governance|compliance).{0,20}\\b(it|ict|technology|information)\\b',
+  'ไซเบอร์', 'ความมั่นคงปลอดภัย', 'ความปลอดภัย(ของ)?(ข้อมูล|สารสนเทศ|ระบบ)',
+)
+const REVIEWED = JSON.parse(
+  readFileSync(new URL('../data/demand/reviewed.json', import.meta.url), 'utf8'),
+).decisions
+
+/*
+ * "Cyber Security Project Manager" passed while "Project Manager - Cyber
+ * Security Program" did not: the same job with the words the other way round.
+ * Either order counts when the title names cyber or information security.
+ */
+const CYBER_DELIVERY = /^(?=.*\b(?:project|program(?:me)?) manager)(?=.*(?:cyber|information security|aws (?:infrastructure )?security))/i
+
+/** Why a row does not count, or null when it does. A read advert beats every pattern. */
+export function rejectReason(r) {
+  const read = REVIEWED[r.id]
+  if (read) return read.keep ? null : `read: ${read.why}`
+  if (EXCLUDE.test(r.title) && !CYBER_DELIVERY.test(r.title)) return 'title is not security practice'
+  if (physicalOnly(r)) return 'physical security'
+  if (nonCyberIntel(r)) return 'non-cyber intelligence'
+  if (!OVERRIDES[r.id] && !FIELD.test(r.title)) return 'title names no security field'
+  return null
 }
 
 export function classify(title) {
@@ -256,14 +343,73 @@ const LEGAL = /\b(pty|ltd|limited|inc|incorporated|llc|plc|group|holdings|austra
 function normEmployer(name) {
   return (name || '')
     .toLowerCase()
-    .replace(/[^a-z0-9 ]+/g, ' ')
+    // Any script, not just Latin: stripping Thai left every Thai-named company
+    // as the same empty string, so unrelated employers were merged.
+    .replace(/[^\p{L}\p{M}\p{N} ]+/gu, ' ')
+    .replace(/บริษัท|จำกัด|มหาชน/g, ' ')
     .replace(LEGAL, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 }
 
 const normTitle = (t) =>
-  (t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
+  (t || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim()
+
+/*
+ * The same advert under two company names ("Com7" / "คอมเซเว่น") defeats the
+ * employer key, so also compare the text: same title once bracketed notes are
+ * dropped, and at least half the stored sentences shared. The title must still
+ * agree, because "Security Engineer" and "Senior Security Engineer" at one
+ * company can share nearly all their wording and are two jobs.
+ */
+const bareTitle = (t) => normTitle((t || '').replace(/\([^)]*\)/g, ' '))
+const lines = (r) => new Set((r.sentences ?? []).map((s) => normTitle(s).slice(0, 80)).filter((s) => s.length > 20))
+// Pairs read side by side and judged one job, where neither check above can
+// tell: "Thai Oil"/"Thaioil", or a posting reworded for a second board.
+const SAME = JSON.parse(
+  readFileSync(new URL('../data/demand/reviewed.json', import.meta.url), 'utf8'),
+).sameJob ?? {}
+function sameText(a, b) {
+  const [x, y] = [lines(a), lines(b)]
+  const small = Math.min(x.size, y.size)
+  return small >= 3 && [...x].filter((s) => y.has(s)).length / small >= 0.5
+}
+
+/*
+ * One job is counted once, from whichever copy was read first. That copy is
+ * sometimes the poorer one: a board that cuts the text short, or an early read
+ * that dropped a bullet. When another copy of the same advert names a
+ * certification the counted copy lacks, it is carried across and `certsFrom`
+ * says which copy it was read in. Copies whose text differs are left alone:
+ * an agency can run two different jobs under one title.
+ */
+function sameAdvert(kept, copy) {
+  if (sameText(kept, copy)) return true
+  const [a, b] = [kept.bodyChars || 0, copy.bodyChars || 0]
+  return a < 800 || Math.abs(a - b) / Math.max(a, b) <= 0.08
+}
+
+function carryCerts(rows) {
+  const byId = new Map(rows.map((r) => [r.id, r]))
+  for (const r of rows) {
+    if (!r.certsFrom) continue
+    r.certs = r.certs.filter((c) => !(c in r.certsFrom))
+    delete r.certsFrom
+  }
+  let n = 0
+  for (const copy of rows) {
+    const kept = !copy.excluded && byId.get(copy.duplicateOf)
+    if (!kept || kept.excluded || !sameAdvert(kept, copy)) continue
+    // Only what the copy itself says, never what was carried into it.
+    for (const c of copy.certs) {
+      if (kept.certs.includes(c)) continue
+      kept.certs = [...kept.certs, c]
+      kept.certsFrom = { ...kept.certsFrom, [c]: copy.id }
+      n++
+    }
+  }
+  return n
+}
 
 function dedupe(rows) {
   // Longest normalised employer names first, so "australian broadcasting
@@ -279,37 +425,53 @@ function dedupe(rows) {
   }
 
   const seen = new Map()
+  const byTitle = new Map()
   let n = 0
   for (const r of rows) {
     delete r.duplicateOf
     if (r.excluded) continue
     const key = (canonical.get(normEmployer(r.employer)) || '') + '||' + normTitle(r.title)
-    if (seen.has(key)) {
-      r.duplicateOf = seen.get(key)
+    const bare = bareTitle(r.title)
+    const twin = SAME[r.id] ?? seen.get(key) ?? (byTitle.get(bare) ?? []).find((o) => sameText(o, r))?.id
+    if (twin) {
+      r.duplicateOf = twin
       n++
     } else {
       seen.set(key, r.id)
+      byTitle.set(bare, [...(byTitle.get(bare) ?? []), r])
     }
   }
   return n
 }
 
 if ((process.argv[1] ?? '').endsWith('classify-roles.mjs')) {
-  const f = 'data/demand/au/postings.json'
-  const rows = JSON.parse(readFileSync(f, 'utf8'))
+  // Which country file to classify. The rules themselves are not
+  // country-specific — a SOC analyst is a SOC analyst — so the same pass runs
+  // over each dataset rather than being forked per market.
+  const country = process.argv[2] ?? 'au'
+  const rows = load(country)
   const moved = []
   const dropped = []
   const kept = []
+  // Dropping one copy of an advert must drop them all, or the copy that was a
+  // duplicate a moment ago becomes the one that counts.
+  const readOut = rows.filter((r) => REVIEWED[r.id]?.keep === false)
+  const twinOut = (r) =>
+    !REVIEWED[r.id] && readOut.find((o) => bareTitle(o.title) === bareTitle(r.title) && sameText(o, r))
   for (const r of rows) {
-    if (EXCLUDE.test(r.title) || physicalOnly(r) || nonCyberIntel(r)) {
+    const copy = twinOut(r)
+    const why = rejectReason(r) ?? (copy ? `copy of ${copy.id}, read: ${REVIEWED[copy.id].why}` : null)
+    if (why) {
       // Flag, never delete: a too-greedy pattern used to destroy rows that
       // could only be recovered by re-visiting the advert.
       if (!r.excluded) dropped.push(r.title)
       r.excluded = true
+      r.excludedWhy = why
       kept.push(r)
       continue
     }
     delete r.excluded
+    delete r.excludedWhy
     const override = OVERRIDES[r.id]
     const next = override ? override[0] : classify(r.title)
     if (next !== r.role) {
@@ -320,11 +482,13 @@ if ((process.argv[1] ?? '').endsWith('classify-roles.mjs')) {
     kept.push(r)
   }
   const dupes = dedupe(kept)
-  writeFileSync(f, JSON.stringify(kept, null, 2) + '\n')
+  const carried = carryCerts(kept)
+  save(country, kept)
   const counted = kept.filter((r) => !r.excluded && !r.duplicateOf).length
   console.log(
     `${moved.length} reclassified, ${dropped.length} newly excluded, ` +
-      `${dupes} duplicates, ${counted} counted of ${kept.length}\n`,
+      `${dupes} duplicates, ${counted} counted of ${kept.length}, ` +
+      `${carried} certifications carried from a fuller copy\n`,
   )
   for (const m of moved) console.log('  ' + m)
   if (dropped.length) console.log('\ndropped: ' + dropped.join('; '))

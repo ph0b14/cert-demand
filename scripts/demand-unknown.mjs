@@ -11,12 +11,10 @@
  *
  * Usage: npm run demand:unknown
  */
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { load } from './postings.mjs'
 
-const ROOT = new URL('..', import.meta.url).pathname
 const country = process.argv[2] ?? 'au'
-const rows = JSON.parse(readFileSync(join(ROOT, `data/demand/${country}/postings.json`), 'utf8'))
+const rows = load(country)
 
 const tally = new Map()
 for (const r of rows) {

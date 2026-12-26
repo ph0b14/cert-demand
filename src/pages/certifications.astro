@@ -1,4 +1,5 @@
 ---
+import { ROADMAP_SITE } from '../site'
 import Base from '../layouts/Base.astro'
 import SubNav from '../components/SubNav.astro'
 import HeldCerts from '../components/HeldCerts.astro'
@@ -23,9 +24,9 @@ const panels = COUNTRIES.map((c) => ({
   vendors: vendorStats(c.id),
 }))
 
-const title = 'Certifications Australian employers ask for'
+const title = 'Certifications employers ask for'
 const description =
-  'Every security certification named in collected Australian job postings, ranked by how many ask for it.'
+  'Every security certification named in collected job postings, ranked by how many ask for it.'
 ---
 
 <Base title={title} description={description}>
@@ -141,7 +142,7 @@ const description =
                           </span>
                         ) : (
                           <a
-                            href={`/cert/${c.roadmapId}/`}
+                            href={`${ROADMAP_SITE}/cert/${c.roadmapId}/`}
                             class="shrink-0 rounded px-1 py-px text-center text-[9.5px] font-semibold no-underline"
                             style="background: var(--viz-bar-soft); color: var(--color-ink-dim)"
                             title={`${tierFor(c.level).label} tier — ${tierFor(c.level).blurb} Difficulty ${c.level}/100 on the roadmap.`}
@@ -235,16 +236,28 @@ const description =
     ;(() => {
       const panels = [...document.querySelectorAll('[data-country-panel]')]
       const picker = document.getElementById('country-picker')
-      const render = (id) => {
-        for (const p of panels) p.hidden = p.dataset.countryPanel !== id
-        if (picker) picker.value = id
+      let country = DEFAULT_COUNTRY
+      // Not used on this page. Kept so "By role" returns to the role you left.
+      let role = ''
+      const hash = () => (role ? `${country}/${role}` : country)
+      const render = () => {
+        for (const p of panels) p.hidden = p.dataset.countryPanel !== country
+        if (picker) picker.value = country
+        for (const a of document.querySelectorAll('[data-view-link]')) a.hash = hash()
       }
       picker?.addEventListener('change', () => {
-        render(picker.value)
-        history.replaceState(null, '', `#${picker.value}`)
+        country = picker.value
+        render()
+        history.replaceState(null, '', `#${hash()}`)
       })
-      const h = location.hash.slice(1)
-      render(panels.some((p) => p.dataset.countryPanel === h) ? h : DEFAULT_COUNTRY)
+      const applyHash = () => {
+        const [c, r] = location.hash.slice(1).split('/')
+        if (c && panels.some((p) => p.dataset.countryPanel === c)) country = c
+        if (r) role = r
+        render()
+      }
+      window.addEventListener('hashchange', applyHash)
+      applyHash()
     })()
   </script>
 </Base>

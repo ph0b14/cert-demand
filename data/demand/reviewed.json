@@ -1,0 +1,459 @@
+{
+  "$comment": "Decisions made by reading the advert, for titles that mislead in either direction. keep:false drops a row whose title sounds like security; keep:true rescues one whose title does not. scripts/classify-roles.mjs applies these last, so they survive every re-run.",
+  "decisions": {
+    "jobsdb-96653252": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96199661": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96304347": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96226557": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96589520": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96147241": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96511939": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96162962": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96430877": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96536914": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96653235": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96462766": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96503239": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96153204": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96279658": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96315605": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96431475": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobthai-1984879": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4468914333": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96615100": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96352289": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96356568": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96150743": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96258654": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96560198": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96464893": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobsdb-96609896": {
+      "keep": false,
+      "why": "humanitarian or armed-forces programme, not information security"
+    },
+    "jobsdb-96426974": {
+      "keep": false,
+      "why": "humanitarian or armed-forces programme, not information security"
+    },
+    "jobsdb-96653209": {
+      "keep": false,
+      "why": "\"Securities\" here is finance"
+    },
+    "jobsdb-96639331": {
+      "keep": false,
+      "why": "due-diligence or fraud investigation, not information security"
+    },
+    "li-4451531388": {
+      "keep": false,
+      "why": "due-diligence or fraud investigation, not information security"
+    },
+    "li-4505249519": {
+      "keep": false,
+      "why": "due-diligence or fraud investigation, not information security"
+    },
+    "jobsdb-96584774": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobsdb-96254672": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobsdb-96645392": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobsdb-96420245": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobthai-1963332": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobsdb-96229736": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobsdb-96572208": {
+      "keep": false,
+      "why": "cloud engineering; security is one word in the title and absent from the advert"
+    },
+    "jobsdb-96362901": {
+      "keep": false,
+      "why": "office documentation and training-centre guide"
+    },
+    "jobsdb-95919238": {
+      "keep": true,
+      "why": "installs, supports and demonstrates cyber security products"
+    },
+    "jobsdb-96137145": {
+      "keep": true,
+      "why": "leads IT, cybersecurity and ISO 27001 audits; asks for CISA and CISSP"
+    },
+    "li-4489809118": {
+      "keep": false,
+      "why": "job is at a US air force base in Louisiana, not in Thailand"
+    },
+    "jobthai-1989345": {
+      "keep": false,
+      "why": "product manager for a distributor; sells security products, does not practise security"
+    },
+    "jobthai-1934321": {
+      "keep": false,
+      "why": "project coordinator; security is background knowledge only"
+    },
+    "jobthai-1999306": {
+      "keep": false,
+      "why": "software and IoT developer supporting IT; access control and backup only"
+    },
+    "jobbkk-45691-1229856": {
+      "keep": false,
+      "why": "CCTV and access control room at a guarding company; physical security"
+    },
+    "jobsdb-96348087": {
+      "keep": false,
+      "why": "supply chain and cargo security, not cyber security practice"
+    },
+    "li-4463599382": {
+      "keep": false,
+      "why": "PMO and production technology planning"
+    },
+    "jobthai-1942336": {
+      "keep": false,
+      "why": "IT support including CCTV; security is not the job"
+    },
+    "jora-e0ec10e02b9e1095acfd0f8494722677": {
+      "keep": true,
+      "why": "sits in the Cyber and GRC team; ISMS and technology risk"
+    },
+    "jora-3d3265c481b5faf9390e61aa0281c890": {
+      "keep": true,
+      "why": "runs IRAP, ISO 27001 and red-team assessments"
+    },
+    "seek-96603091": {
+      "keep": true,
+      "why": "ISO 27001, ISM and PSPF compliance"
+    },
+    "indeed-28f058e69c8a5fb5": {
+      "keep": true,
+      "why": "PCI DSS, ISO 27001 and SOC 2 compliance"
+    },
+    "jora-6c72cccfd628e908b4040304c3344dab": {
+      "keep": true,
+      "why": "graduate program at a cyber security firm, testing with a senior penetration tester"
+    },
+    "li-4491197761": {
+      "keep": true,
+      "why": "the advert is for a DevSecOps specialist securing AI pipelines"
+    },
+    "jora-74fc14ee63a15b2cc398101723acadd4": {
+      "keep": true,
+      "why": "cyber exposure management; asks for CISSP, GIAC, CREST or OSCP"
+    },
+    "li-4494850640": {
+      "keep": true,
+      "why": "CrowdStrike cyber threat intelligence"
+    },
+    "jora-438e94c059a438a420e89b0de29a947d": {
+      "keep": true,
+      "why": "CrowdStrike cyber threat intelligence"
+    },
+    "li-4501653328": {
+      "keep": true,
+      "why": "technology risk oversight"
+    },
+    "li-4499784725": {
+      "keep": true,
+      "why": "secures OT networks; asks for ISA/IEC 62443, GICSP and GRID"
+    },
+    "nsw-615072": {
+      "keep": true,
+      "why": "audits IT controls and cyber"
+    },
+    "indeed-3011da7b33c5ed20": {
+      "keep": false,
+      "why": "defence protective and personnel security"
+    },
+    "jora-abe2812075020e13f4644c8ccac336dd": {
+      "keep": false,
+      "why": "program protective security; asks for ASIS certifications"
+    },
+    "jora-3cd42386af420095abf1e29cc2a78db4": {
+      "keep": false,
+      "why": "geopolitical and OSINT analysis, not cyber"
+    },
+    "li-4501114341": {
+      "keep": false,
+      "why": "protective security under the PSPF"
+    },
+    "li-4502620420": {
+      "keep": false,
+      "why": "physical security of data centres and guards"
+    },
+    "jora-7997aff25776c74e3453a182478d5ba9": {
+      "keep": false,
+      "why": "personnel security and investigations"
+    },
+    "indeed-c55b270f43be603a": {
+      "keep": false,
+      "why": "defence personnel security and vetting"
+    },
+    "jora-f255504657346ea494b70010e5ada466": {
+      "keep": false,
+      "why": "defence personnel security and vetting"
+    },
+    "indeed-56f523fa0a7fbfbe": {
+      "keep": false,
+      "why": "data centre physical security"
+    },
+    "jora-1419ec814bfd87b44dbfc3389cdfe720": {
+      "keep": false,
+      "why": "corporate protective security"
+    },
+    "indeed-0cd6afbf08f167c4": {
+      "keep": false,
+      "why": "airport access control and CCTV"
+    },
+    "indeed-0c743e8cc197b2dc": {
+      "keep": false,
+      "why": "satellite network service incidents"
+    },
+    "jora-55abe3d84b70326b201465220bf0b0d7": {
+      "keep": false,
+      "why": "traveller safety"
+    },
+    "jora-26fd84b8fba78de06b00e46f61122538": {
+      "keep": false,
+      "why": "workplace emergencies and first aid"
+    },
+    "jora-5fd180341db924927385965b5fecbacd": {
+      "keep": false,
+      "why": "disability support rostering"
+    },
+    "jora-4a55ba524b287355e609394ab91d5559": {
+      "keep": false,
+      "why": "roadside response crews"
+    },
+    "seek-96597750": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "jora-9facec9c1c9fd0d0df1945a5744eeb95": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "jora-40b62dc90c52ccff1864156b8ebe06a8": {
+      "keep": false,
+      "why": "CCTV and site security"
+    },
+    "jora-c6a2d2f813769ec6e664678f635c5521": {
+      "keep": false,
+      "why": "CCTV and concierge"
+    },
+    "jora-3394d2c0dddd54dcfaa462155c0ba032": {
+      "keep": false,
+      "why": "building security design"
+    },
+    "jora-448b27319c590517e78e848c0fee99cc": {
+      "keep": false,
+      "why": "locks, perimeter and access control"
+    },
+    "jora-f691504936c3e61d5b034b384ff78607": {
+      "keep": false,
+      "why": "physical security zones"
+    },
+    "jora-c300a094e2c62594fd77fb042d244339": {
+      "keep": false,
+      "why": "perimeter design"
+    },
+    "jora-1612a0e4cf47dbfe616bbc27d796c2f0": {
+      "keep": false,
+      "why": "physical security design"
+    },
+    "jora-d9edf99da7557b5f35ee9e5246caaaed": {
+      "keep": false,
+      "why": "building security design"
+    },
+    "jora-c6abcf97561597985e84e0d61f306075": {
+      "keep": false,
+      "why": "cabling and building security design"
+    },
+    "jora-4d27000453934dba2311024fd2799ad5": {
+      "keep": false,
+      "why": "CCTV and access control"
+    },
+    "acn-R00369416_en": {
+      "keep": false,
+      "why": "service reporting, not security practice"
+    },
+    "jora-e7857104033dcee73614be27f64a5166": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "careers-secured-senior-compliance-and-audit": {
+      "keep": true,
+      "why": "ISO 27001 and Thai IT security regulation audits"
+    },
+    "li-4385045472": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4398477866": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "careers-deloitte-sea-1371009666": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4502825915": {
+      "keep": false,
+      "why": "research partnerships and foreign-interference screening, not information security"
+    },
+    "careers-decipher-4490266": {
+      "keep": true,
+      "why": "vulnerability and exposure management"
+    },
+    "li-4505185459": {
+      "keep": true,
+      "why": "runs the ISMS, ISO 27001 and Essential Eight"
+    },
+    "li-4494846774": {
+      "keep": true,
+      "why": "cyber threat intelligence"
+    },
+    "li-4494850641": {
+      "keep": true,
+      "why": "cyber threat intelligence"
+    },
+    "li-4489907374": {
+      "keep": false,
+      "why": "academic cryptography research post"
+    },
+    "li-4486113409": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4503631827": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "jobtopgun-j352-176": {
+      "keep": true,
+      "why": "first-line IT and cyber risk officer"
+    },
+    "jora-495ca948d6909f06343caa18dd81e388": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "jora-1330d9073b33944e1778efbc13e85ccd": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "jora-8819ff6c511cf24dba24bc43cbff6347": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "indeed-786a2e0b70231d25": {
+      "keep": true,
+      "why": "IT and cyber risk supervision of banks at the central bank"
+    },
+    "indeed-057b573bec6d8553": {
+      "keep": true,
+      "why": "IT and cyber risk supervision of banks at the central bank"
+    }
+  },
+  "sameJob": {
+    "li-4414951031": "jobsdb-96277134",
+    "indeed-ec11d23d391eacf2": "li-4492895644",
+    "indeed-92d4e8b64f42d061": "jobsdb-96277134",
+    "indeed-6b032d6aa1990565": "li-4490278124",
+    "jobtopgun-j352-178": "jobsdb-96648076",
+    "jobtopgun-j352-177": "jobsdb-96647450",
+    "jobthai-1980975": "jobsdb-96363092",
+    "li-4472909174": "jobsdb-96527056",
+    "careers-alphasec-incident-response-specialist": "jobsdb-96198203",
+    "jobsdb-96197985": "careers-alphasec-senior-penetration-tester",
+    "jobsdb-96197923": "careers-alphasec-data-protection-specialist",
+    "jobsdb-96419915": "careers-sth-penetration-tester"
+  }
+}

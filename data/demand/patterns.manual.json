@@ -6,29 +6,30 @@
       "name": "CISSP",
       "vendor": "ISC²",
       "roadmap": null,
-      "pattern": "\\bCISSP\\b"
+      "pattern": "\\bCISSP\\b|\\bCCISSP\\b|Certified Information Systems? Security Professional"
     },
     {
       "id": "isaca-cism",
       "name": "CISM",
       "vendor": "ISACA",
       "roadmap": null,
-      "pattern": "\\bCISM\\b"
+      "pattern": "\\bCISS?M\\b|Certified Information (?:Security|Systems) Manager",
+      "note": "CISSM is a misspelling of CISM: every advert that writes it lists CISA and CISSP separately beside it."
     },
     {
       "id": "isaca-cisa",
       "name": "CISA",
       "vendor": "ISACA",
       "roadmap": null,
-      "pattern": "\\bCISA\\b",
-      "note": "Ambiguous: CISA is also the US Cybersecurity and Infrastructure Security Agency. Review every hit before counting."
+      "pattern": "\\bCISA\\b(?!['’]?s?\\s*(?:KEV|Known Exploited|advisor|alerts?\\b|\\(?Cybersecurity and Infra))|Certified Information Systems? Auditor",
+      "note": "CISA is also the US agency behind the KEV list."
     },
     {
       "id": "isaca-crisc",
       "name": "CRISC",
       "vendor": "ISACA",
       "roadmap": null,
-      "pattern": "\\bCRISC\\b"
+      "pattern": "\\bCRISC\\b|Certified in Risk and Information"
     },
     {
       "id": "isaca-cgeit",
@@ -49,36 +50,39 @@
       "name": "GIAC (unspecified)",
       "vendor": "GIAC",
       "roadmap": null,
-      "pattern": "\\bGIAC\\b|\\bSANS\\b",
-      "note": "Catch-all. Only counts when no specific G-code matched in the same posting."
+      "pattern": "\\bGIAC\\b|\\bSANS\\b(?!\\s*(?:CWE|Top|IP\\b))",
+      "note": "Catch-all. Only counts when no specific G-code matched in the same posting.",
+      "requires": "certif|GIAC|course|\\bCREST\\b|credential|qualificat|accredit|ใบรับรอง|ประกาศนียบัตร|\\bCISSP\\b|\\bCISM\\b|\\bCISA\\b|\\bCRISC\\b|\\bCCSP\\b|\\bCCSK\\b|\\bCEH\\b|\\bOSCP\\b|\\bGCIH\\b|Security\\+|\\bAZ-?500\\b|\\bSC-?[1-5]00\\b"
     },
     {
       "id": "iso27001-la",
       "name": "ISO 27001 LA",
       "vendor": "PECB, BSI and others",
       "roadmap": null,
-      "pattern": "ISO\\s?\\/?\\s?IEC\\s?27001[^.]{0,40}(Lead Auditor|Lead Implementer)|27001 Lead (Auditor|Implementer)"
+      "pattern": "ISO\\s?\\/?\\s?IEC\\s?27001[^.]{0,40}Lead Auditor|27001 Lead Auditor|27001 Lead Implementer ?(?:/|or|and|&) ?(?:Lead )?Auditor|27001[\\s-]*(?:ISMS )?(?:\\((?:e\\.g\\.,? |เช่น ))?Lead Auditor|IRCA ISO(?:/IEC)? ?27001"
     },
     {
       "id": "sabsa",
       "name": "SABSA",
       "vendor": "The SABSA Institute",
       "roadmap": null,
-      "pattern": "\\bSABSA\\b"
+      "pattern": "\\bSABSA\\b",
+      "requires": "certif|credential|qualificat|accredit|ใบรับรอง|ประกาศนียบัตร|\\bCISSP\\b|\\bCISM\\b|\\bCISA\\b|\\bCRISC\\b|\\bCCSP\\b|\\bCCSK\\b|\\bCEH\\b|\\bOSCP\\b|\\bGCIH\\b|Security\\+|\\bAZ-?500\\b|\\bSC-?[1-5]00\\b"
     },
     {
       "id": "togaf",
       "name": "TOGAF",
       "vendor": "The Open Group",
       "roadmap": null,
-      "pattern": "\\bTOGAF\\b"
+      "pattern": "\\bTOGAF\\b",
+      "requires": "certif|credential|qualificat|accredit|ใบรับรอง|ประกาศนียบัตร|\\bCISSP\\b|\\bCISM\\b|\\bCISA\\b|\\bCRISC\\b|\\bCCSP\\b|\\bCCSK\\b|\\bCEH\\b|\\bOSCP\\b|\\bGCIH\\b|Security\\+|\\bAZ-?500\\b|\\bSC-?[1-5]00\\b"
     },
     {
       "id": "splunk-any",
       "name": "Splunk (certified)",
       "vendor": "Splunk",
       "roadmap": null,
-      "pattern": "Splunk (Core )?Certified"
+      "pattern": "Splunk (Core )?Certified|Splunk (?:ES/SOAR )?Certifi"
     },
     {
       "id": "iapp-cipm",
@@ -131,7 +135,7 @@
       "name": "MD-102",
       "vendor": "Microsoft",
       "roadmap": null,
-      "pattern": "MD[\\s\\-]?102",
+      "pattern": "MD[\\s\\-]?102|Certified in Endpoint Administrator|Microsoft Endpoint Administrator",
       "note": "Endpoint Administrator. Not a security certification, but named in security advertisements, so it is counted as asked for."
     },
     {
@@ -147,7 +151,7 @@
       "name": "ISO 27001 LI",
       "vendor": "PECB, BSI and others",
       "roadmap": null,
-      "pattern": "ISO\\s?\\/?\\s?(?:IEC\\s?)?27001[^.]{0,40}Lead Implementer|Lead Implementer[^.]{0,30}27001",
+      "pattern": "ISO\\s?\\/?\\s?(?:IEC\\s?)?27001[^.]{0,40}Lead Implementer|Lead Implementer[^.]{0,30}27001|27001[\\s-]*(?:ISMS )?(?:\\((?:e\\.g\\.,? |เช่น ))?Lead (?:Auditor ?(?:/|or|and|&) ?(?:Lead )?)?Implement",
       "note": "Lead Implementer, distinct from Lead Auditor. Advertisements frequently list both."
     },
     {
@@ -187,21 +191,21 @@
       "name": "AZ-104",
       "vendor": "Microsoft",
       "roadmap": null,
-      "pattern": "AZ[\\s-]?104"
+      "pattern": "AZ[\\s-]?104|Azure Administrator"
     },
     {
       "id": "ms-az-305",
       "name": "AZ-305",
       "vendor": "Microsoft",
       "roadmap": null,
-      "pattern": "AZ[\\s-]?305"
+      "pattern": "AZ[\\s-]?305|Azure Solutions? Architect"
     },
     {
       "id": "ms-az-700",
       "name": "AZ-700",
       "vendor": "Microsoft",
       "roadmap": null,
-      "pattern": "AZ[\\s-]?700"
+      "pattern": "AZ[\\s-]?700|Azure Network Engineer"
     },
     {
       "id": "ms-az-900",
@@ -245,7 +249,7 @@
       "name": "EnCE",
       "vendor": "OpenText",
       "roadmap": null,
-      "pattern": "\\bEnCE\\b|EnCase Certified Examiner",
+      "pattern": "\\bEnCE\\b|EnCase Certified Examiner|Encase, FTK or similar certif",
       "note": "Forensics examiner credential, named beside GCFA and GCFE."
     },
     {
@@ -253,16 +257,16 @@
       "name": "ACE",
       "vendor": "AccessData",
       "roadmap": null,
-      "pattern": "\\bACE\\b",
+      "pattern": "\\bACE\\b|Encase, FTK or similar certif",
       "note": "AccessData Certified Examiner. Three letters and a common word, so it needs a forensics credential beside it.",
-      "requires": "EnCE|GCFA|GCFE|forensic|certif"
+      "requires": "EnCE|GCFA|GCFE|forensic|AccessData"
     },
     {
       "id": "isa-62443",
       "name": "ISA/IEC 62443",
       "vendor": "ISA",
       "roadmap": null,
-      "pattern": "ISA\\s?\\/?\\s?IEC\\s?62443[^.]{0,30}certif|certif[^.]{0,30}ISA\\s?\\/?\\s?IEC\\s?62443",
+      "pattern": "62443(?: Cyber ?security)?(?:-related)? (?:Expert|Cyber ?Security Expert|certif|credential|or equivalent)|(?:certifications?|qualifications?)[^.]{0,25} such as [^.]{0,55}62443|\\bGICSP\\b[^.]{0,12}62443|ISA\\s?/?\\s?IEC\\s?62443[^.]{0,30}certif",
       "note": "ISA's 62443 certificate programme, distinct from the standard itself — which is why the sentence must be about certification."
     },
     {
@@ -345,7 +349,7 @@
       "name": "QSA",
       "vendor": "PCI SSC",
       "roadmap": null,
-      "pattern": "\\bQSA\\b|Qualified Security Assessor",
+      "pattern": "(?<!experienced )\\bQSA\\b(?!\\s*(?:assessment|audit|supervision))|Qualified Security Assessor",
       "note": "PCI Qualified Security Assessor."
     },
     {
@@ -378,6 +382,9 @@
       "id": "cpa-australia",
       "name": "CPA",
       "vendor": "CPA Australia",
+      "vendorByCountry": {
+        "th": "TFAC"
+      },
       "roadmap": null,
       "pattern": "\\bCPA\\b",
       "requires": "certif|qualifi|accredit|\\bCIA\\b|\\bCA\\b|chartered|designation|CPA Australia"
@@ -387,8 +394,8 @@
       "name": "CIA",
       "vendor": "IIA",
       "roadmap": null,
-      "pattern": "\\bCIA\\b",
-      "requires": "certif|qualifi|accredit|\\bCPA\\b|\\bCA\\b|chartered|designation"
+      "pattern": "\\bCIA\\b|Cirtified Internal Auditor|Certified Internal Auditor",
+      "requires": "certif|qualifi|accredit|\\bCPA\\b|\\bCA\\b|chartered|designation|\\bCISA\\b[^.]{0,25}\\bCIA\\b"
     },
     {
       "id": "ca-anz",
@@ -397,6 +404,683 @@
       "roadmap": null,
       "pattern": "Chartered Accountant|\\bCA\\b",
       "requires": "\\bCPA\\b|\\bCIA\\b|chartered|professional qualificat|designation"
+    },
+    {
+      "id": "iapp-cipt",
+      "name": "CIPT",
+      "vendor": "IAPP",
+      "roadmap": null,
+      "pattern": "\\bCIPT\\b|Certified Information Privacy Technologist"
+    },
+    {
+      "id": "isaca-cdpse",
+      "name": "CDPSE",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "\\bCDPSE\\b|Certified Data Privacy Solutions Engineer"
+    },
+    {
+      "id": "isaca-cobit",
+      "name": "COBIT certification",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "certifications? such as COBIT|COBIT[\\w ]{0,12} (?:certif|Foundation)"
+    },
+    {
+      "id": "cdpo",
+      "name": "CDPO",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "\\bC-?DPO\\b|Certified Data Protection Officer",
+      "note": "PECB, SECO Institute and others all issue a CDPO; the advert does not say which."
+    },
+    {
+      "id": "isc2-hcispp",
+      "name": "HCISPP",
+      "vendor": "ISC²",
+      "roadmap": null,
+      "pattern": "\\bHCIS[PS]P\\b",
+      "note": "Also seen misspelled HCISSP."
+    },
+    {
+      "id": "iia-crma",
+      "name": "CRMA",
+      "vendor": "IIA",
+      "roadmap": null,
+      "pattern": "\\bCRMA\\b|Certification in Risk Management Assurance"
+    },
+    {
+      "id": "iiat-cpiat",
+      "name": "CPIAT",
+      "vendor": "IIA Thailand",
+      "roadmap": null,
+      "pattern": "\\bCPIAT\\b",
+      "note": "Certified Professional Internal Auditor of Thailand."
+    },
+    {
+      "id": "garp-frm",
+      "name": "FRM",
+      "vendor": "GARP",
+      "roadmap": null,
+      "pattern": "\\bFRM\\b|Financial Risk Manager",
+      "requires": "certif|credential|qualif|CISSP|CISA|CISM|CIPP|CIPM|CRISC|CEH|OSCP|CCNA|Security\\+|ใบรับรอง|PRM"
+    },
+    {
+      "id": "prmia-prm",
+      "name": "PRM",
+      "vendor": "PRMIA",
+      "roadmap": null,
+      "pattern": "\\bPRM\\b|Professional Risk Manager\\b",
+      "requires": "certif|credential|qualif|CISSP|CISA|CISM|CIPP|CIPM|CRISC|CEH|OSCP|CCNA|Security\\+|ใบรับรอง|FRM"
+    },
+    {
+      "id": "soa-cera",
+      "name": "CERA",
+      "vendor": "CERA Global Association",
+      "roadmap": null,
+      "pattern": "\\bCERA\\b",
+      "requires": "certif|credential|qualif|CISSP|CISA|CISM|CIPP|CIPM|CRISC|CEH|OSCP|CCNA|Security\\+|ใบรับรอง|FRM"
+    },
+    {
+      "id": "bci-cbci",
+      "name": "CBCI",
+      "vendor": "BCI",
+      "roadmap": null,
+      "pattern": "\\bCBCI\\b"
+    },
+    {
+      "id": "bci-mbci",
+      "name": "MBCI",
+      "vendor": "BCI",
+      "roadmap": null,
+      "pattern": "\\bMBCI\\b"
+    },
+    {
+      "id": "dri-abcp",
+      "name": "ABCP",
+      "vendor": "DRI International",
+      "roadmap": null,
+      "pattern": "\\bABCP\\b"
+    },
+    {
+      "id": "dri-cbcp",
+      "name": "CBCP",
+      "vendor": "DRI International",
+      "roadmap": null,
+      "pattern": "\\bCBCP\\b"
+    },
+    {
+      "id": "exin-aicp",
+      "name": "AICP",
+      "vendor": "EXIN",
+      "roadmap": null,
+      "pattern": "\\bAICP\\b|AI Compliance Professional"
+    },
+    {
+      "id": "cnitsec-cisp",
+      "name": "CISP",
+      "vendor": "CNITSEC",
+      "roadmap": null,
+      "pattern": "\\bCISP\\b",
+      "note": "Certified Information Security Professional, China."
+    },
+    {
+      "id": "sabsa-chartered",
+      "name": "SABSA Chartered Architect",
+      "vendor": "The SABSA Institute",
+      "roadmap": null,
+      "pattern": "SABSA Chartered"
+    },
+    {
+      "id": "iso27001-foundation",
+      "name": "ISO 27001 Foundation",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "ISO(?:/IEC)?[\\s-]?27001[\\s-]*Foundation"
+    },
+    {
+      "id": "iso27001-ia",
+      "name": "ISO 27001 Internal Auditor",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "27001[^.]{0,45}Internal Auditor"
+    },
+    {
+      "id": "iso27701-li",
+      "name": "ISO 27701 Lead Implementer",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "27701 Lead Implement"
+    },
+    {
+      "id": "iso22301-li",
+      "name": "ISO 22301 Lead Implementer",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "22301 Lead Implement"
+    },
+    {
+      "id": "iso22301-la",
+      "name": "ISO 22301 Lead Auditor",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "22301 Lead Auditor"
+    },
+    {
+      "id": "iso42001-la",
+      "name": "ISO 42001 Lead Auditor",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "42001 Lead Auditor"
+    },
+    {
+      "id": "iso-la-any",
+      "name": "ISO Lead Auditor (unspecified)",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "ISO Lead Auditor|IRCA Lead Auditor|\\bISO LA\\b",
+      "note": "The advert does not name the standard."
+    },
+    {
+      "id": "iso-li-any",
+      "name": "ISO Lead Implementer (unspecified)",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "ISO Lead Auditor or Lead Implement|ISO Lead Implement|\\bISO LA/LI\\b|\\bISO LI\\b",
+      "note": "The advert does not name the standard."
+    },
+    {
+      "id": "giac-gsom",
+      "name": "GSOM",
+      "vendor": "GIAC",
+      "roadmap": null,
+      "pattern": "\\bGSOM\\b"
+    },
+    {
+      "id": "giac-gsna",
+      "name": "GSNA",
+      "vendor": "GIAC",
+      "roadmap": null,
+      "pattern": "\\bGSNA\\b"
+    },
+    {
+      "id": "ec-case",
+      "name": "CASE (unspecified)",
+      "vendor": "EC-Council",
+      "roadmap": null,
+      "pattern": "\\bCASE (?:certification|Java|\\.NET)",
+      "note": "The advert does not say Java or .NET."
+    },
+    {
+      "id": "cap-any",
+      "name": "CAP (unspecified)",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "(?:CWEE|OSWE|GWAPT)[^.]{0,30}\\bCAP\\b",
+      "note": "Issued under the same letters by ISC² and The SecOps Group."
+    },
+    {
+      "id": "cncf-cka",
+      "name": "CKA",
+      "vendor": "CNCF",
+      "roadmap": null,
+      "pattern": "\\bCKA\\b|Certified Kubernetes Administrator"
+    },
+    {
+      "id": "hashicorp-terraform",
+      "name": "Terraform Associate",
+      "vendor": "HashiCorp",
+      "roadmap": null,
+      "pattern": "Terraform Associate"
+    },
+    {
+      "id": "hashicorp-any",
+      "name": "HashiCorp (unspecified)",
+      "vendor": "HashiCorp",
+      "roadmap": null,
+      "pattern": "HashiCorp Certified"
+    },
+    {
+      "id": "huawei-hccdp",
+      "name": "HCCDP",
+      "vendor": "Huawei Cloud",
+      "roadmap": null,
+      "pattern": "\\bHCCDP\\b"
+    },
+    {
+      "id": "aws-clf",
+      "name": "AWS Cloud Practitioner",
+      "vendor": "AWS",
+      "roadmap": null,
+      "pattern": "AWS (?:Certified )?Cloud Practitioner"
+    },
+    {
+      "id": "aws-aif",
+      "name": "AWS AI Practitioner",
+      "vendor": "AWS",
+      "roadmap": null,
+      "pattern": "AWS (?:Certified )?AI Practitioner"
+    },
+    {
+      "id": "aws-saa",
+      "name": "AWS Solutions Architect Associate",
+      "vendor": "AWS",
+      "roadmap": null,
+      "pattern": "AWS (?:Certified )?Solutions? Architect\\s*[–-]?\\s*Associate"
+    },
+    {
+      "id": "aws-sap",
+      "name": "AWS Solutions Architect Professional",
+      "vendor": "AWS",
+      "roadmap": null,
+      "pattern": "(?<!AWS Certified )Solutions Architect Professional|Solutions Architect\\s*[–-]\\s*(?:Associate or )?Professional"
+    },
+    {
+      "id": "aws-sa-any",
+      "name": "AWS Solutions Architect (unspecified)",
+      "vendor": "AWS",
+      "roadmap": null,
+      "pattern": "AWS (?:Certified )?Solutions? Architect(?!\\s*[–-]?\\s*(?:Associate|Professional))",
+      "requires": "certif|credential|qualif|CISSP|CISA|CISM|CIPP|CIPM|CRISC|CEH|OSCP|CCNA|Security\\+|ใบรับรอง|SABSA|AZ-"
+    },
+    {
+      "id": "gcp-pca",
+      "name": "Google Professional Cloud Architect",
+      "vendor": "Google Cloud",
+      "roadmap": null,
+      "pattern": "(?:GCP|Google) (?:Professional )?Cloud Architect"
+    },
+    {
+      "id": "google-gws-admin",
+      "name": "Google Workspace Administrator",
+      "vendor": "Google Cloud",
+      "roadmap": null,
+      "pattern": "Google Workspace Administrator",
+      "requires": "certif|credential|qualif|CISSP|CISA|CISM|CIPP|CIPM|CRISC|CEH|OSCP|CCNA|Security\\+|ใบรับรอง"
+    },
+    {
+      "id": "ms-az-other-ai-102",
+      "name": "AI-102",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bAI-?102\\b|Azure AI Engineer"
+    },
+    {
+      "id": "ms-ms-102",
+      "name": "MS-102",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bMS-?102\\b|Security Administrator/Enterprise Administrator"
+    },
+    {
+      "id": "ms-ms-500",
+      "name": "MS-500",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bMS-?500\\b|Microsoft 365 Security Admin|Certified in Endpoint Administrator/Security Administrator|^Security Administrator Associate"
+    },
+    {
+      "id": "ms-ms-700",
+      "name": "MS-700",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bMS-?700\\b"
+    },
+    {
+      "id": "ms-ms-720",
+      "name": "MS-720",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bMS-?720\\b"
+    },
+    {
+      "id": "ms-pl-300",
+      "name": "PL-300",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bPL-?300\\b"
+    },
+    {
+      "id": "ms-dp-600",
+      "name": "DP-600",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bDP-?600\\b"
+    },
+    {
+      "id": "ms-mcsa",
+      "name": "MCSA",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bMCSA\\b"
+    },
+    {
+      "id": "ms-mcse",
+      "name": "MCSE",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bMCSE\\b"
+    },
+    {
+      "id": "databricks-genai",
+      "name": "Databricks Generative AI Engineer",
+      "vendor": "Databricks",
+      "roadmap": null,
+      "pattern": "Databricks (?:Certified )?Generative AI Engineer"
+    },
+    {
+      "id": "nvidia-nca",
+      "name": "NVIDIA-Certified Associate",
+      "vendor": "NVIDIA",
+      "roadmap": null,
+      "pattern": "NVIDIA-Certified Associate|\\bNCA-AIIO\\b"
+    },
+    {
+      "id": "okta-professional",
+      "name": "Okta Certified Professional",
+      "vendor": "Okta",
+      "roadmap": null,
+      "pattern": "Okta Certified Professional"
+    },
+    {
+      "id": "okta-administrator",
+      "name": "Okta Certified Administrator",
+      "vendor": "Okta",
+      "roadmap": null,
+      "pattern": "Okta Certified (?:Professional(?:/|, ))?Administrator"
+    },
+    {
+      "id": "okta-consultant",
+      "name": "Okta Certified Consultant",
+      "vendor": "Okta",
+      "roadmap": null,
+      "pattern": "Okta Certified [^.]{0,30}Consultant"
+    },
+    {
+      "id": "cyberark-defender",
+      "name": "CyberArk Defender",
+      "vendor": "CyberArk",
+      "roadmap": null,
+      "pattern": "CyberArk (?:Certified )?Defender"
+    },
+    {
+      "id": "cyberark-sentry",
+      "name": "CyberArk Sentry",
+      "vendor": "CyberArk",
+      "roadmap": null,
+      "pattern": "CyberArk (?:Certified )?(?:Defender/)?Sentry"
+    },
+    {
+      "id": "sailpoint-engineer",
+      "name": "SailPoint Certified Engineer",
+      "vendor": "SailPoint",
+      "roadmap": null,
+      "pattern": "SailPoint Certified (?:IdentityIQ )?Engineer|SailPoint Identity Security Cloud Engineer"
+    },
+    {
+      "id": "saviynt-professional",
+      "name": "Saviynt Certified Professional",
+      "vendor": "Saviynt",
+      "roadmap": null,
+      "pattern": "Saviynt Certified Professional"
+    },
+    {
+      "id": "delinea-any",
+      "name": "Delinea certification",
+      "vendor": "Delinea",
+      "roadmap": null,
+      "pattern": "Delinea (?:Associate|Consultant)"
+    },
+    {
+      "id": "elastic-engineer",
+      "name": "Elastic Certified Engineer",
+      "vendor": "Elastic",
+      "roadmap": null,
+      "pattern": "Elastic Certified Engineer"
+    },
+    {
+      "id": "splunk-power-user",
+      "name": "Splunk Power User",
+      "vendor": "Splunk",
+      "roadmap": null,
+      "pattern": "Splunk (?:Core )?(?:Certified )?Power User"
+    },
+    {
+      "id": "sophos-engineer",
+      "name": "Sophos Certified Engineer",
+      "vendor": "Sophos",
+      "roadmap": null,
+      "pattern": "Sophos Certified Engineer"
+    },
+    {
+      "id": "sangfor-any",
+      "name": "Sangfor certification",
+      "vendor": "Sangfor",
+      "roadmap": null,
+      "pattern": "Sangfor Certified"
+    },
+    {
+      "id": "sekoia-admin",
+      "name": "Sekoia Platform Administrator",
+      "vendor": "Sekoia.io",
+      "roadmap": null,
+      "pattern": "Sekoia Platform Administrator"
+    },
+    {
+      "id": "archer-admin",
+      "name": "Archer Certified Administrator",
+      "vendor": "Archer",
+      "roadmap": null,
+      "pattern": "Archer Certified Administrator"
+    },
+    {
+      "id": "servicenow-cis",
+      "name": "ServiceNow CIS",
+      "vendor": "ServiceNow",
+      "roadmap": null,
+      "pattern": "ServiceNow CIS\\b|ServiceNow Certified Implementation Specialist"
+    },
+    {
+      "id": "wiz-delivery",
+      "name": "Wiz Cloud Delivery Professional",
+      "vendor": "Wiz",
+      "roadmap": null,
+      "pattern": "Wiz Cloud Delivery Professional"
+    },
+    {
+      "id": "paloalto-pse",
+      "name": "PSE",
+      "vendor": "Palo Alto Networks",
+      "roadmap": null,
+      "pattern": "\\bPSE[\\s-]+(?:SASE|Strata|Cortex|Software)"
+    },
+    {
+      "id": "paloalto-pcnsa",
+      "name": "PCNSA",
+      "vendor": "Palo Alto Networks",
+      "roadmap": null,
+      "pattern": "\\bPCNSA\\b"
+    },
+    {
+      "id": "redhat-rhcsa",
+      "name": "RHCSA",
+      "vendor": "Red Hat",
+      "roadmap": null,
+      "pattern": "\\bRHCSA\\b"
+    },
+    {
+      "id": "redhat-rhce",
+      "name": "RHCE",
+      "vendor": "Red Hat",
+      "roadmap": null,
+      "pattern": "\\bRHCE\\b"
+    },
+    {
+      "id": "juniper-jncip",
+      "name": "JNCIP",
+      "vendor": "Juniper",
+      "roadmap": null,
+      "pattern": "\\bJNCIP\\b"
+    },
+    {
+      "id": "aruba-acmp",
+      "name": "ACMP",
+      "vendor": "HPE Aruba",
+      "roadmap": null,
+      "pattern": "\\bACMP\\b"
+    },
+    {
+      "id": "aruba-acna",
+      "name": "ACNA",
+      "vendor": "HPE Aruba",
+      "roadmap": null,
+      "pattern": "\\bACNA\\b"
+    },
+    {
+      "id": "aruba-acp",
+      "name": "Aruba Certified Professional",
+      "vendor": "HPE Aruba",
+      "roadmap": null,
+      "pattern": "Aruba Certified Professional"
+    },
+    {
+      "id": "aruba-aca",
+      "name": "Aruba Certified Associate",
+      "vendor": "HPE Aruba",
+      "roadmap": null,
+      "pattern": "Aruba Certified [\\w/ ]{0,30}Associate"
+    },
+    {
+      "id": "itil4-mp",
+      "name": "ITIL 4 Managing Professional",
+      "vendor": "PeopleCert",
+      "roadmap": null,
+      "pattern": "ITIL\\s?4? Managing Professional"
+    },
+    {
+      "id": "prosci",
+      "name": "Prosci Change Management",
+      "vendor": "Prosci",
+      "roadmap": null,
+      "pattern": "\\bProsci\\b"
+    },
+    {
+      "id": "msp",
+      "name": "MSP Practitioner",
+      "vendor": "PeopleCert",
+      "roadmap": null,
+      "pattern": "\\bMSP Practitioner"
+    },
+    {
+      "id": "safe-practitioner",
+      "name": "SAFe",
+      "vendor": "Scaled Agile",
+      "roadmap": null,
+      "pattern": "SAFe®? Practitioner|(?:SABSA|TOGAF), SAFe\\b|Certified SAFe"
+    },
+    {
+      "id": "scrum-master",
+      "name": "Scrum Master",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "Scrum Master[^.]{0,40}(?:qualif|certif)|Certified Scrum Master"
+    },
+    {
+      "id": "six-sigma",
+      "name": "Six Sigma",
+      "vendor": "Several",
+      "roadmap": null,
+      "pattern": "Six Sigma[^.]{0,40}(?:certif|training)|Six Sigma (?:Green|Black|Yellow)"
+    },
+    {
+      "id": "acs-cp",
+      "name": "ACS Certified Professional",
+      "vendor": "Australian Computer Society",
+      "roadmap": null,
+      "pattern": "Australian Computer Society Certified Professional|\\bACS Certified Professional"
+    },
+    {
+      "id": "zscaler-zdta",
+      "name": "ZDTA",
+      "vendor": "Zscaler",
+      "roadmap": null,
+      "pattern": "\\bZDTA\\b"
+    },
+    {
+      "id": "zscaler-zcca",
+      "name": "ZCCA",
+      "vendor": "Zscaler",
+      "roadmap": null,
+      "pattern": "\\bZCCA\\b"
+    },
+    {
+      "id": "pci-isa",
+      "name": "PCI ISA",
+      "vendor": "PCI SSC",
+      "roadmap": null,
+      "pattern": "\\bPCI[- ]ISA\\b|Internal Security Assessor"
+    },
+    {
+      "id": "itil-any",
+      "name": "ITIL (unspecified)",
+      "vendor": "PeopleCert",
+      "roadmap": null,
+      "pattern": "Quality Management \\(ITIL|Certificate เช่น NIST/ ?ITIL|certifications include[^.]{0,20}\\bITIL\\b",
+      "note": "The advert does not say which level."
+    },
+    {
+      "id": "rsa-securid",
+      "name": "RSA SecurID certification",
+      "vendor": "RSA",
+      "roadmap": null,
+      "pattern": "RSA SecurID certif"
+    },
+    {
+      "id": "ara-riw",
+      "name": "RIW",
+      "vendor": "Australasian Railway Association",
+      "roadmap": null,
+      "pattern": "\\bRIW\\b[^.]{0,40}qualification",
+      "note": "Rail Industry Worker card."
+    },
+    {
+      "id": "isaca-csx",
+      "name": "CSX",
+      "vendor": "ISACA",
+      "roadmap": null,
+      "pattern": "\\bCSX(?:-P|-F)?\\b|Cybersecurity Nexus",
+      "note": "ISACA's Cybersecurity Nexus line; adverts write only CSX."
+    },
+    {
+      "id": "acca",
+      "name": "ACCA",
+      "vendor": "ACCA",
+      "roadmap": null,
+      "pattern": "\\bACCA\\b|Association of Chartered Certified Accountants"
+    },
+    {
+      "id": "checkpoint-ccsa",
+      "name": "CCSA",
+      "vendor": "Check Point",
+      "roadmap": null,
+      "pattern": "\\bCCSA\\b(?!, NIST)|Check ?Point Certified Security Administrator",
+      "note": "Every advert that writes CCSA lists it with firewall certifications, so the bare acronym is Check Point's. CrowdStrike's needs its vendor name."
+    },
+    {
+      "id": "checkpoint-ccse",
+      "name": "CCSE",
+      "vendor": "Check Point",
+      "roadmap": null,
+      "pattern": "\\bCCSA(?:, | ?/ ?| or | and )CCSE\\b|Check ?Point Certified Security Expert|Check ?Point CCSE\\b",
+      "note": "Counted as Check Point's only beside CCSA or the vendor name; a lone CCSE stays unspecified."
+    },
+    {
+      "id": "archer-any",
+      "name": "Archer (unspecified)",
+      "vendor": "Archer",
+      "roadmap": null,
+      "pattern": "Archer certification",
+      "note": "The advert asks for an RSA Archer certification without naming the level."
     }
   ],
   "$comment_overrides": "Keyed by roadmap certification id. `pattern` replaces the generated one; `name` replaces the display name; `note` is carried through. A generated pattern is just the acronym, so anything with a spelled-out form, a plus sign, a slash or a collision needs one.",
@@ -411,7 +1095,7 @@
     },
     "isc2-cc": {
       "name": "ISC2 CC",
-      "pattern": "\\bISC2 CC\\b|Certified in Cybersecurity"
+      "pattern": "\\bISC2 CC\\b|Certified in Cybersecurity|Certified in Cyber ?security"
     },
     "isaca-aaism": {
       "name": "AAISM",
@@ -423,7 +1107,7 @@
     },
     "comptia-cysa-plus": {
       "name": "CySA+",
-      "pattern": "CySA\\s?\\+|\\bCySA\\b"
+      "pattern": "CySA\\s?\\+|\\bCySA\\b|CompTIA (?:Cybersecurity )?Analyst\\+"
     },
     "comptia-pentest-plus": {
       "name": "PenTest+",
@@ -495,27 +1179,30 @@
     },
     "ms-az-500": {
       "name": "AZ-500",
-      "pattern": "AZ[\\s-]?500"
+      "pattern": "AZ[\\s-]?500|Azure ?Security (?:Engineer\\b(?! role)|Associate|Special(?:ist|ty))"
     },
     "ms-sc-200": {
       "name": "SC-200",
-      "pattern": "SC[\\s-]?200"
+      "pattern": "SC[\\s-]?200|Microsoft (?:Certified:? )?Security Operations Analyst|credentials such as Security Operations Analyst"
     },
     "ms-sc-100": {
       "name": "SC-100",
-      "pattern": "SC[\\s-]?100"
+      "pattern": "SC[\\s-]?100|Cybersecurity Architect (?:Expert|certif)|Microsoft Cybersecurity Architect"
     },
     "ms-sc-300": {
       "name": "SC-300",
-      "pattern": "SC[\\s-]?300"
+      "pattern": "SC[\\s-]?300|Identity and Access Administrator"
     },
     "ms-sc-900": {
       "name": "SC-900",
-      "pattern": "SC[\\s-]?900"
+      "pattern": "SC[\\s-]?900|Microsoft Security Fundamentals|Security, Compliance,? and Identity Fundamentals"
     },
     "aws-security-specialty": {
       "name": "AWS Security",
-      "pattern": "AWS Certified Security|AWS Security Specialty"
+      "replace": true,
+      "pattern": "AWS[\\s\\-|]*(?:Certified[\\s:\\-–—]*)?Security[\\s\\-–—,:(]*Speciali?ty|AWS Certified Security|\\bAWS[\\s\\-]?Security\\b(?!\\s*(?:knowledge|operations?|services?|tool|architect|engineer|expert|experience|hub|incident|solution|monitoring|controls?|best|team|organi[sz]ation|is\\b|IAM|vulnerab|posture|design|environment|group|reference|practices|skills|\\())|AWS(?:/| or )Azure Security Special|\\bSecurity Specialty|AWAWS Security",
+      "requires": "certif|credential|qualificat|accredit|ใบรับรอง|ประกาศนียบัตร|\\bCISSP\\b|\\bCISM\\b|\\bCISA\\b|\\bCRISC\\b|\\bCCSP\\b|\\bCCSK\\b|\\bCEH\\b|\\bOSCP\\b|\\bGCIH\\b|Security\\+|\\bAZ-?500\\b|\\bSC-?[1-5]00\\b|speciali?ty",
+      "note": "“AWS security” is usually a skill or an Amazon team name. The bare words count only beside other credentials."
     },
     "cncf-cks": {
       "name": "CKS",
@@ -535,7 +1222,7 @@
     },
     "portswigger-bscp": {
       "name": "BSCP",
-      "pattern": "\\bBSCP\\b|Burp Suite Certified"
+      "pattern": "\\bBSCP\\b|Burp Suite Certified|Burp Practitioner"
     },
     "ine-ejpt": {
       "name": "eJPT",
@@ -576,6 +1263,67 @@
     "tcm-pwpa": {
       "name": "PWPA",
       "pattern": "\\bPWPA\\b|\\bPJWT\\b|Practical Web Pentest Associate|Practical Junior Web Tester"
+    },
+    "giac-grid": {
+      "replace": true,
+      "pattern": "\\bGRID\\b|GIAC Response and Industrial Defense",
+      "requires": "GICSP|GCIP|GIAC|62443|\\bSANS\\b|Response and Industrial|\\bCISSP\\b",
+      "note": "Collides with the electricity grid, so other credentials must be beside it."
+    },
+    "giac-gsoc": {
+      "replace": true,
+      "pattern": "\\bGSOC\\b|GIAC Security Operations Certified",
+      "requires": "GIAC|\\bSANS\\b|GCIH|GCIA|GMON|Security Operations Certified",
+      "note": "Usually “Global Security Operations Centre”."
+    },
+    "apisec-ascp": {
+      "replace": true,
+      "pattern": "\\bASCP\\b|APIsec University API Security Certified Professional"
+    },
+    "pdso-casp": {
+      "replace": true,
+      "pattern": "\\bCASP\\b(?!\\s?\\+)|Practical DevSecOps Certified API Security Professional",
+      "requires": "\\bAPI\\b|DevSecOps",
+      "note": "CASP+ is CompTIA’s, since renamed SecurityX."
+    },
+    "comptia-securityx": {
+      "pattern": "\\bCASP\\s?\\+|CompTIA (?:Advanced Security Practitioner|CASP)"
+    },
+    "tcm-pipa": {
+      "name": "PIPA",
+      "pattern": "\\bTCM\\b[^.]{0,40}\\bPIPA\\b|TCM Security Practical IoT Pentest Associate",
+      "note": "PIPA is also a privacy law in Korea, Bermuda and Canada, so the acronym alone does not count.",
+      "replace": true
+    },
+    "ine-ecthp": {
+      "name": "eCTHP",
+      "pattern": "\\be\\|?C?[\\-|._]?THP\\b|INE Certified Threat Hunting Professional",
+      "note": "Adverts drop the C and write eTHP."
+    },
+    "ine-ecmap": {
+      "name": "eCMAP",
+      "pattern": "\\beMAP\\b(?=,? (?:or |and )?e?C?(?:THP|TPX)\\b)",
+      "note": "Adverts drop the C and write eMAP. Only counted next to another INE certification, because EMAP is also a company name."
+    },
+    "gcp-security-engineer": {
+      "pattern": "Professional Cloud Security Engineer|Google Security Engineer"
+    },
+    "gcp-security-operations-engineer": {
+      "pattern": "Professional Security Operations Engineer"
+    },
+    "osee": {
+      "pattern": "Offensive Security Exploitation Expert"
+    },
+    "pdso-cde": {
+      "pattern": "CDE \\(Certified DevSecOps"
+    },
+    "cs-ccsa": {
+      "name": "CCSA",
+      "pattern": "CrowdStrike Certified SIEM Analyst|CrowdStrike[\\s-]+CCSA\\b",
+      "replace": true
+    },
+    "ambiguous-ccse": {
+      "pattern": "(?<!CCSA(?:, | ?/ ?| or | and ))\\bCCSE\\b"
     }
   },
   "clearance": [
@@ -691,6 +1439,16 @@
       "id": "cis",
       "label": "CIS Benchmarks",
       "pattern": "CIS\\s?(?:Controls|Benchmark)"
+    },
+    {
+      "id": "pdpa",
+      "label": "PDPA (Thailand)",
+      "pattern": "\\bPDPA\\b|Personal Data Protection Act|พ\\.?ร\\.?บ\\.?\\s?คุ้มครองข้อมูลส่วนบุคคล"
+    },
+    {
+      "id": "bot-th",
+      "label": "Bank of Thailand",
+      "pattern": "Bank of Thailand|ธนาคารแห่งประเทศไทย"
     }
   ],
   "$comment_frameworks": "Named in the ad, not held by the candidate. Separate from certifications on purpose: 'experience with ISO 27001' is not 'holds ISO 27001 Lead Auditor'.",
@@ -712,6 +1470,18 @@
       "label": "Work rights only",
       "rank": 1,
       "pattern": "(?:full|unrestricted|valid)\\s+(?:working\\s+rights|work\\s+rights|rights\\s+to\\s+work)|rights?\\s+to\\s+work\\s+in\\s+Australia"
+    },
+    {
+      "id": "th-national",
+      "label": "Thai nationality",
+      "rank": 3,
+      "pattern": "Thai\\s+(?:national(?:ity)?|citizen(?:ship)?)|สัญชาติไทย"
+    },
+    {
+      "id": "workpermit",
+      "label": "Work permit required",
+      "rank": 1,
+      "pattern": "work\\s+permit|ใบอนุญาตทำงาน"
     }
   ],
   "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless.",

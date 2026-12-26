@@ -65,6 +65,10 @@ for (const entry of readdirSync(demandDir, { withFileTypes: true })) {
     } else if (!/^https?:\/\//.test(r.url ?? '')) {
       errors.push(`${where(r.id)}: url is not a link`)
     }
+    // This file is public. Advert text belongs in data/private/ only.
+    for (const k of ['sentences', 'unknownCerts', '_old'])
+      if (k in r) errors.push(`${where(r.id)}: "${k}" holds advert text and must not be published`)
+    if (typeof r.genericCert === 'string') errors.push(`${where(r.id)}: genericCert quotes the advert`)
     if (!r.title?.trim()) errors.push(`${where(r.id)}: empty title`)
     if (!r.employer?.trim()) errors.push(`${where(r.id)}: empty employer`)
     // A field shift puts the body length where the employer belongs.
