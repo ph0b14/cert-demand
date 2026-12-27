@@ -692,6 +692,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A country's flag, drawn by the system's emoji font. */
+.dm-flag {
+  flex: none;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1.1em;
+  font-style: normal;
+  line-height: 1;
+}
+.ui-item .dm-flag {
+  margin-right: 9px;
+}
+/* In a headline the flag follows the country's name, a little smaller than the letters. */
+.dm-q .dm-flag {
+  font-size: 0.82em;
+}
 .dm-cbtn svg {
   flex: none;
   width: 15px;

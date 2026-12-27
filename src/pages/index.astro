@@ -170,7 +170,7 @@ const description = 'Which security certifications employers ask for, by role an
   <script>
     import {
       D, esc, num, pct, countryOf, roleById, axisMax, isThin, held, toggleHeld, coverage, vendorMap, topRole,
-      arrowKeys, dateRange, ICON, certRows, certAbout, miniBars, roleSections, mineParts, roleOptions, bodyTags, insightsParts,
+      arrowKeys, dateRange, ICON, flagTag, place, certRows, certAbout, miniBars, roleSections, mineParts, roleOptions, bodyTags, insightsParts,
     } from '../lib/view'
     import { phone, makeSheet, placeLens, toast } from '../lib/ui'
 
@@ -275,7 +275,7 @@ const description = 'Which security certifications employers ask for, by role an
       let line: string
       if (st.view === 'role') {
         const r = c.roles[st.role]
-        $('#dm-q').innerHTML = `${role} ads in ${esc(c.inName)} ask for`
+        $('#dm-q').innerHTML = `${role} ads in ${place(c)} ask for`
         stats = [
           ['Ads read', num(r.n), isThin(r.n) ? 'a small sample' : `${pct(r.n, c.n)} of all ads`],
           ['Name a certification', pct(r.withCert, r.n), `${r.withCert} of ${r.n}`],
@@ -286,7 +286,7 @@ const description = 'Which security certifications employers ask for, by role an
         ]
         line = `<b>${num(r.n)}</b> ads. <b>${pct(r.withCert, r.n)}</b> name a certification.`
       } else if (st.view === 'all') {
-        $('#dm-q').innerHTML = `Security job ads in ${esc(c.inName)} ask for`
+        $('#dm-q').innerHTML = `Security job ads in ${place(c)} ask for`
         stats = [
           ['Ads read', num(c.n), `${num(c.employers)} employers`],
           ['Name a certification', pct(c.withCert, c.n), `${num(c.withCert)} of ${num(c.n)}`],
@@ -297,7 +297,7 @@ const description = 'Which security certifications employers ask for, by role an
       } else if (st.view === 'insights') {
         // The same counts as the other views, read for what they add up to.
         const p = insightsParts(c)
-        $('#dm-q').innerHTML = `What security job ads in ${esc(c.inName)} tell you`
+        $('#dm-q').innerHTML = `What security job ads in ${place(c)} tell you`
         stats = [
           ['Ads read', num(c.n), `${num(c.employers)} employers`],
           ['Most ads', p.topRole ? roleById(p.topRole.id).short : 'None', p.topRole ? `${pct(p.topRole.n, c.n)} of ads` : ''],
@@ -310,7 +310,7 @@ const description = 'Which security certifications employers ask for, by role an
       } else {
         const cov = coverage(c, held.idx())
         const n = held.idx().size
-        $('#dm-q').innerHTML = `Your certifications against job ads in ${esc(c.inName)}`
+        $('#dm-q').innerHTML = `Your certifications against job ads in ${place(c)}`
         stats = [
           ['You hold', String(n), n === 1 ? 'certification' : 'certifications'],
           ['Ads you match', pct(cov.matched, cov.total), `${num(cov.matched)} of ${num(cov.total)} that name one`],
@@ -329,7 +329,7 @@ const description = 'Which security certifications employers ask for, by role an
     function country() {
       const c = C()
       const el = $('#dm-country')
-      el.innerHTML = `${ICON.globe}<span>${esc(c.label)}</span>${ICON.updown}`
+      el.innerHTML = `${flagTag(c.id) || ICON.globe}<span>${esc(c.label)}</span>${ICON.updown}`
       el.setAttribute('aria-label', `Country: ${c.label}. Change country`)
     }
     const countryList = (): { id: string; label: string; n: number }[] =>
@@ -344,7 +344,7 @@ const description = 'Which security certifications employers ask for, by role an
       $('#dm-cpick').classList.toggle('ui-modal--tall', long)
       const q = long ? $<HTMLInputElement>('#dm-cpick-q').value.trim().toLowerCase() : ''
       const row = (c: (typeof all)[number]) =>
-        `<button type="button" class="ui-item" role="option" aria-selected="${c.id === st.country}" data-country-opt="${esc(c.id)}">${ICON.tick}<span>${esc(c.label)}</span><small>${num(c.n)} ads</small></button>`
+        `<button type="button" class="ui-item" role="option" aria-selected="${c.id === st.country}" data-country-opt="${esc(c.id)}">${ICON.tick}<span>${flagTag(c.id)}${esc(c.label)}</span><small>${num(c.n)} ads</small></button>`
       const lately = long && !q ? recent().filter((id) => id !== st.country).map((id) => all.find((c) => c.id === id)!).filter(Boolean).slice(0, 3) : []
       const list = all.filter((c) => !q || c.label.toLowerCase().includes(q) || c.id === q)
       $('#dm-cpick-body').innerHTML =
@@ -577,6 +577,8 @@ const description = 'Which security certifications employers ask for, by role an
     function render(keepFocus?: string) {
       if (!loaded(st.country)) return
       const c = C()
+      // Safari moves the page, often to the top, when the content under the reader is swapped. Note where it was.
+      const y = window.scrollY
       hero()
       country()
       rail()
@@ -593,6 +595,7 @@ const description = 'Which security certifications employers ask for, by role an
         el?.focus()
         el?.setSelectionRange(el.value.length, el.value.length)
       }
+      if (window.scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' })
     }
 
     /* ---------- the full, searchable list of roles ---------- */
@@ -600,13 +603,19 @@ const description = 'Which security certifications employers ask for, by role an
     const info = makeSheet($<HTMLDialogElement>('#ui-info'))
     const pickBody = () => ($('#dm-pick-body').innerHTML = roleOptions(C(), $<HTMLInputElement>('#dm-pick-q').value, st.view === 'role' ? st.role : null))
     $('#dm-pick-q').addEventListener('input', pickBody)
-    const cpick = makeSheet($<HTMLDialogElement>('#dm-cpick'), { onClose: () => $('#dm-country').setAttribute('aria-expanded', 'false') })
+    // A handful of countries is a menu hanging from the button, on a phone too. A list long enough to need searching is a sheet there.
+    const cpick = makeSheet($<HTMLDialogElement>('#dm-cpick'), {
+      sheet: () => countryList().length > 8,
+      onClose: () => $('#dm-country').setAttribute('aria-expanded', 'false'),
+    })
     $('#dm-cpick-q').addEventListener('input', cpickBody)
     function openCountries() {
       const btn = $('#dm-country')
       $<HTMLInputElement>('#dm-cpick-q').value = ''
       cpickBody()
       btn.setAttribute('aria-expanded', 'true')
+      // The menu is a little narrower on a phone, so it reads as a menu and not as a panel.
+      cpick.el.dataset.width = phone() ? '280' : '340'
       cpick.open(btn)
       // Start where the current country is, and on a keyboard start typing straight away.
       const body = $('#dm-cpick-body')

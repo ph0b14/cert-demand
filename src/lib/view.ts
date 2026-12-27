@@ -51,6 +51,12 @@ export const isThin = (n: number) => n < 25
 export const vendorMap = (c: any) => new Map<number, string>(c.certs.map((x: any) => [x.i, x.v]))
 export const topRole = (c: any) =>
   (Object.entries(c.roles) as [string, any][]).sort((a, b) => b[1].n - a[1].n)[0]?.[0] ?? D.roles[0].id
+/** A country's flag from its two-letter code: au gives the Australian flag. Any other id gives nothing. */
+export const flag = (id: string) =>
+  /^[a-z]{2}$/i.test(id) ? String.fromCodePoint(...[...id.toUpperCase()].map((ch) => 0x1f1a5 + ch.charCodeAt(0))) : ''
+export const flagTag = (id: string) => (flag(id) ? `<i class="dm-flag" aria-hidden="true">${flag(id)}</i>` : '')
+/** A country as it reads in a sentence, with its flag kept on the same line as the last word: "Singapore" then the flag. */
+export const place = (c: { id: string; inName: string }) => esc(c.inName) + (flag(c.id) ? `&nbsp;${flagTag(c.id)}` : '')
 export const ICON = {
   chev: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>',
   tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
