@@ -2714,7 +2714,8 @@
     "certs": [
       "cisco-ccnp",
       "paloalto-pcnse",
-      "fortinet-nse"
+      "fortinet-nse",
+      "huawei-hcip"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -7928,7 +7929,8 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "iia-cia"
+      "iia-cia",
+      "acfe-cfe"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -8854,7 +8856,8 @@
     "certs": [
       "cisco-ccnp",
       "cisco-ccie",
-      "aruba-acmp"
+      "aruba-acmp",
+      "huawei-hcip"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -9364,7 +9367,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "ms-az-other-ai-102"
+      "ms-az-other-ai-102",
+      "ms-ai-900"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10195,7 +10199,8 @@
     "certs": [
       "isaca-cisa",
       "iia-cia",
-      "iiat-cpiat"
+      "iiat-cpiat",
+      "acfe-cfe"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10312,7 +10317,8 @@
     "harness": 5,
     "certs": [
       "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "acams-cams"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -11035,7 +11041,8 @@
     "certs": [
       "isaca-cgeit",
       "iapp-cipm",
-      "iapp-cipp"
+      "iapp-cipp",
+      "dama-cdmp"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -11083,7 +11090,9 @@
     "bodyChars": 4496,
     "capturedAt": "2026-12-25",
     "harness": 5,
-    "certs": [],
+    "certs": [
+      "dama-cdmp"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -11284,7 +11293,8 @@
       "isaca-cisa",
       "isaca-crisc",
       "iapp-cipm",
-      "iapp-cipp"
+      "iapp-cipp",
+      "dama-cdmp"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -12290,7 +12300,9 @@
     "bodyChars": 2501,
     "capturedAt": "2026-12-25",
     "harness": 5,
-    "certs": [],
+    "certs": [
+      "dama-cdmp"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -12419,7 +12431,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "togaf"
+      "togaf",
+      "dama-cdmp"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -17961,7 +17974,8 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "iia-cia"
+      "iia-cia",
+      "acfe-cfe"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -19266,7 +19280,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "iia-cia"
+      "iia-cia",
+      "acfe-cfe"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -19950,7 +19965,8 @@
     "harness": 5,
     "certs": [
       "ms-az-900",
-      "aws-clf"
+      "aws-clf",
+      "huawei-hcia"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -21312,7 +21328,10 @@
     "bodyChars": 2906,
     "capturedAt": "2026-12-25",
     "harness": 5,
-    "certs": [],
+    "certs": [
+      "huawei-hcia",
+      "huawei-hcip"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -23712,7 +23731,8 @@
     "harness": 5,
     "certs": [
       "pmi-pmp",
-      "prince2"
+      "prince2",
+      "scrum-cspo"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -33031,5 +33051,299 @@
     "dictionary": 3,
     "role": "pentest-role",
     "duplicateOf": "li-4332450236"
+  },
+  {
+    "id": "jobsdb-96659442",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96659442",
+    "title": "IT Assistant Manager (Real Estate)",
+    "employer": "Chaithanin Co.,Ltd.",
+    "state": "Chon Buri",
+    "bodyChars": 2849,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96649015",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96649015",
+    "title": "Presales Specialist",
+    "employer": "Metro Systems Corporation Public Company Limited",
+    "state": "Bangkok",
+    "bodyChars": 2878,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "jobsdb-96647996",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96647996",
+    "title": "IT Infrastructure & Support Officer",
+    "employer": "BAKNER MANUFACTURING (THAILAND) CO., LTD.",
+    "state": "Chon Buri",
+    "bodyChars": 2502,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96660612",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96660612",
+    "title": "IT-Data Engineer (SAP MDG)",
+    "employer": "Data & Analytics",
+    "state": "Bangkok",
+    "bodyChars": 2229,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96660606",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96660606",
+    "title": "Senior QA Engineer",
+    "employer": "Quality Assurance",
+    "state": "Bangkok",
+    "bodyChars": 3061,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96660608",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96660608",
+    "title": "Oracle DBA (Intermediate Level)",
+    "employer": "Data & Analytics",
+    "state": "Bangkok",
+    "bodyChars": 2092,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96659974",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96659974",
+    "title": "IT Technician",
+    "employer": "NF Entertainment Co. Ltd.",
+    "state": "Bangkok",
+    "bodyChars": 1678,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96656836",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96656836",
+    "title": "Chief Accountant",
+    "employer": "Amari Hotels and Resorts Co., Ltd.",
+    "state": null,
+    "bodyChars": 235,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "jobsdb-96656301",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96656301",
+    "title": "Associate, Process Automation",
+    "employer": "Funding Societies | Modalku Group",
+    "state": "Bangkok",
+    "bodyChars": 5958,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96655148",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96655148",
+    "title": "Project Engineer (Analyzer Systems)",
+    "employer": "Yokogawa (Thailand) Ltd.",
+    "state": "Rayong",
+    "bodyChars": 2499,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96654936",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96654936",
+    "title": "Software Engineer (สำนักงานใหญ่ อ.หาดใหญ่ จ.สงขลา)",
+    "employer": "SOUTHLAND RESOURCES CO., LTD.",
+    "state": "Hat Yai",
+    "bodyChars": 2534,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96654934",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96654934",
+    "title": "บริหารความเสี่ยง (Risk Management Officer)",
+    "employer": "SHINING GOLD JEWELRY CO., LTD.",
+    "state": "Bangkok",
+    "bodyChars": 2244,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "risk",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96654851",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96654851",
+    "title": "Risk Supervisor/Manager",
+    "employer": "JAYMART INSURANCE PUBLIC COMPANY LIMITED",
+    "state": "Bangkok",
+    "bodyChars": 609,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "risk",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96654768",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96654768",
+    "title": "Machine Learning Engineer (Project Algorithmic Trading)",
+    "employer": "LOOLOO TECHNOLOGY COMPANY LIMITED",
+    "state": "Bangkok",
+    "bodyChars": 1760,
+    "capturedAt": "2026-12-27",
+    "harness": 7,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "ai-role",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
   }
 ]

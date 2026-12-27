@@ -69,7 +69,16 @@ const NOT_A_CERT = new Set(
    SECURITY CYBER INFORMATION TECHNOLOGY ANALYST ENGINEER MANAGER LEAD WTC ISMS SIEMS EDRS ISO27001 NIST800 CSF ACSC E8
    PTY LTD INC LLC ABN ACN GST NFP NDIS APS EL1 EL2 APS6 ASD DFAT
    OSINT TTX BCP DRP RTO RPO SOE MOE ITSM CMDB ITIL4
-   USD AUD NZD GBP EUR`
+   USD AUD NZD GBP EUR
+   UOB HSM KQL APT CLI SSDLC DPO MAS TRM NAT JWT JWS KMS JIT ABAC RADIUS GCC
+   IDPS HAVE FOLLOWING QUALITIES DHL SWDA VAPT PRD DTC OTP SMS IMS UNIX AIX AIG
+   CCTV SAST DAST DTLS ESCI VBA CLM EKMS PKCS PAC PROFESSIONAL CAPABILITIES FTK
+   TSK SIFT ANJP IDA PQC HDB CSA MHA SPF GPA NITEC WSQ ISCA TAPA RBA DCAM OSSTMM
+   CTM DPTM SGD IM8 CCOP MTCS CII GOVTECH HTX DSTA MINDEF IMDA MOM CPF OCBC DBS
+   EASM IGA JML RAG SOA ITDR INCOSE EKS BRG SRE XSOAR MDR ISO27000 SOC2 NITES TIC
+   OTCCF MSS DDOS DPIA LTA MRT MSA NSA DHS CAE STEM ETS JOS CBEST APP DSPM FPSO
+   FLNG ICSS ABB KRI OSI NET NUMEN LABS CDI TISAX NIS2 OSPAR GIC PDSA HITRUST CIF
+   LPT GAIC IRM DAM FIM RBAC PIA DAMA CDE`
     .split(/\s+/)
     .filter(Boolean),
 )
@@ -107,7 +116,14 @@ const quote = (s, re) => {
 const unglue = (s) =>
   s.replace(/\b([A-Z]{4,})(?=[A-Z][a-z]{2,})/g, '$1 ').replace(/([a-z]{4,})(?=[A-Z]{4,}\b)/g, '$1 ')
 
-export function extract(row) {
+/**
+ * `cc` is the country the advert was collected for. A citizenship rule can be
+ * limited to the countries it makes sense in (`in` in the dictionary): "Singapore
+ * Citizenship is required" was once counted as Australian citizenship, because
+ * the rule for "citizenship is required" was written when Australia was the
+ * only country.
+ */
+export function extract(row, cc) {
   const S = (row.sentences ?? []).map(unglue)
   const certs = []
   const claimed = []
@@ -162,7 +178,7 @@ export function extract(row) {
   }
 
   const pick = (k) => {
-    const hits = lists[k].filter((x) => S.some((s) => x.re.test(s)))
+    const hits = lists[k].filter((x) => (!x.in || !cc || x.in.includes(cc)) && S.some((s) => x.re.test(s)))
     if (!hits.length) return null
     const best = hits.sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0))[0]
     const s = S.find((s) => best.re.test(s))
@@ -203,7 +219,7 @@ if (arg === '--rescan') {
       return r
     }
     rescanned++
-    return { ...r, ...extract(r), certsFrom: undefined }
+    return { ...r, ...extract(r, country), certsFrom: undefined }
   })
   save(country, out)
   console.log(
@@ -232,7 +248,7 @@ if (arg === '--rescan') {
       }
       continue
     }
-    const e = extract(row)
+    const e = extract(row, cc)
     const prev = byId.get(e.id)
     if (prev) {
       // An advert taken down returns a page with no title and no sentences.

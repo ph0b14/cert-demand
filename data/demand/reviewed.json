@@ -440,6 +440,482 @@
     "indeed-057b573bec6d8553": {
       "keep": true,
       "why": "IT and cyber risk supervision of banks at the central bank"
+    },
+    "jobnet-139349": {
+      "keep": false,
+      "why": "site security at the Thilawa zone: guard patrols, fire equipment, pest control"
+    },
+    "jobnet-139978": {
+      "keep": false,
+      "why": "monitors the security situation in Yangon and dispatches emergency response for a client; not information security"
+    },
+    "li-4503985568": {
+      "keep": false,
+      "why": "UN field security: staff safety and site security, not information security"
+    },
+    "jora-5193c6a50cf4076467a7acf7d449fe45": {
+      "keep": false,
+      "why": "sets up a licensed guarding business for a facilities company"
+    },
+    "jora-576c79d2fc0d0bc6ceffac0828c83db4": {
+      "keep": false,
+      "why": "defence industry protective security (DISP compliance and investigations)"
+    },
+    "li-4498104843": {
+      "keep": false,
+      "why": "defence industry protective security (DISP): physical, personnel and clearances"
+    },
+    "jora-8310860c9bc488b839a1cdbb216775aa": {
+      "keep": false,
+      "why": "data-centre site security, resilience and crisis management"
+    },
+    "seek-96658298": {
+      "keep": true,
+      "why": "customer identity and access management: PingFederate, OAuth, SAML, API security"
+    },
+    "careers-gov-18063529": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-17779887": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-16938281": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-17967386": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-17397002": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-16938285": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-16938342": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-17779895": {
+      "keep": false,
+      "why": "defence personnel, industrial and project security at the Military Security Department, not cyber security"
+    },
+    "careers-gov-18184303": {
+      "keep": false,
+      "why": "economic and trade security policy, not cyber security"
+    },
+    "careers-gov-18317886": {
+      "keep": false,
+      "why": "workforce crisis preparedness, not cyber security"
+    },
+    "careers-gov-17890318": {
+      "keep": false,
+      "why": "workforce crisis preparedness, not cyber security"
+    },
+    "careers-gov-18318454": {
+      "keep": false,
+      "why": "workforce crisis preparedness, not cyber security"
+    },
+    "careers-gov-17933409": {
+      "keep": false,
+      "why": "transport security policy and emergency planning, not cyber security"
+    },
+    "careers-gov-18284699": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "careers-gov-18094236": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-96610658": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-96610477": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-96613213": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "careers-gov-18288649": {
+      "keep": false,
+      "why": "policy internship; security is in the directorate name only"
+    },
+    "jobstreet-96478289": {
+      "keep": false,
+      "why": "business development at a guarding company"
+    },
+    "jobstreet-96559486": {
+      "keep": false,
+      "why": "CCTV, access control and screening design; physical security"
+    },
+    "jobstreet-96401337": {
+      "keep": false,
+      "why": "CCTV, access control and screening design; physical security"
+    },
+    "jobstreet-96408027": {
+      "keep": false,
+      "why": "CCTV and access control room; asks for a security officer licence"
+    },
+    "jobstreet-96583489": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "careers-datadog-8164588": {
+      "keep": false,
+      "why": "partner sales manager; security is the product line"
+    },
+    "careers-binance-5075910101": {
+      "keep": false,
+      "why": "product operations internship, not security practice"
+    },
+    "jobstreet-96488647": {
+      "keep": false,
+      "why": "forensic science laboratory, not digital forensics"
+    },
+    "careers-gov-18247744": {
+      "keep": false,
+      "why": "forensic science laboratory, not digital forensics"
+    },
+    "careers-gov-18230684": {
+      "keep": false,
+      "why": "forensic science laboratory, not digital forensics"
+    },
+    "careers-gov-18057285": {
+      "keep": false,
+      "why": "forensic science laboratory, not digital forensics"
+    },
+    "careers-gov-18276149": {
+      "keep": false,
+      "why": "forensic science laboratory, not digital forensics"
+    },
+    "jobstreet-96567354": {
+      "keep": false,
+      "why": "forensic accounting and restructuring"
+    },
+    "jobstreet-96562593": {
+      "keep": false,
+      "why": "forensic accounting and restructuring"
+    },
+    "jobstreet-96571604": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "jobstreet-96382625": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4486145855": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "jobstreet-96539055": {
+      "keep": false,
+      "why": "\"vulnerable customer\" is customer care, not vulnerabilities"
+    },
+    "li-4498168726": {
+      "keep": false,
+      "why": "account executive; sells security products"
+    },
+    "jobstreet-96561491": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "indeed-3fdc970aaacf29d9": {
+      "keep": false,
+      "why": "country management for a distributor; partners and resellers"
+    },
+    "li-4475435427": {
+      "keep": false,
+      "why": "country management for a distributor; partners and resellers"
+    },
+    "jobstreet-96524941": {
+      "keep": false,
+      "why": "partner alliances, not security practice"
+    },
+    "careers-amazon-10631654": {
+      "keep": false,
+      "why": "data centre physical security"
+    },
+    "jobstreet-96611683": {
+      "keep": false,
+      "why": "CCTV, access control and safety systems; physical security"
+    },
+    "jobstreet-96569584": {
+      "keep": false,
+      "why": "university teaching post"
+    },
+    "li-4422003450": {
+      "keep": false,
+      "why": "university teaching post"
+    },
+    "jobstreet-96610713": {
+      "keep": false,
+      "why": "instructor at a training provider"
+    },
+    "careers-gov-12760121": {
+      "keep": false,
+      "why": "personnel and premises security"
+    },
+    "careers-gov-17911552": {
+      "keep": false,
+      "why": "digitalising physical security at the Military Security Department"
+    },
+    "careers-gov-17911558": {
+      "keep": false,
+      "why": "digitalising physical security at the Military Security Department"
+    },
+    "jobstreet-96336120": {
+      "keep": false,
+      "why": "SOC here is system-on-chip"
+    },
+    "jobstreet-96653936": {
+      "keep": false,
+      "why": "CCTV and access control room; physical security"
+    },
+    "jobstreet-96421101": {
+      "keep": false,
+      "why": "CCTV and access control room; physical security"
+    },
+    "jobstreet-96538831": {
+      "keep": false,
+      "why": "protective intelligence on employees, not cyber"
+    },
+    "jobstreet-96590997": {
+      "keep": false,
+      "why": "data centre facilities monitoring"
+    },
+    "careers-airwallex-0248185e": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "careers-binance-5007086101": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "jobstreet-96640795": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "jobstreet-96640790": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "careers-airwallex-fa6ae531": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "careers-sitecore-5f795907": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "jobstreet-96488079": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "jobstreet-96362973": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4455139457": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455149527": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455140438": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455146401": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455149485": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455143576": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455141525": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455138619": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4455148552": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "li-4500703359": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4501818168": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4458379478": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4500517566": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4485881415": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4416798888": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4434399608": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4480459734": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4456366131": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4503067240": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4501875302": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4501860851": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4494777698": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4494794038": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4490696624": {
+      "keep": false,
+      "why": "protective intelligence and travel risk, not cyber"
+    },
+    "li-4482717557": {
+      "keep": false,
+      "why": "protective intelligence and travel risk, not cyber"
+    },
+    "li-4475047793": {
+      "keep": false,
+      "why": "corporate security operations; physical security"
+    },
+    "li-4500965959": {
+      "keep": false,
+      "why": "market research contractor"
+    },
+    "li-4504126346": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "li-4504111962": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "li-4456879833": {
+      "keep": false,
+      "why": "mobile, web or test engineering on an identity product; not security practice"
+    },
+    "li-4475826435": {
+      "keep": false,
+      "why": "customer accounts for an identity-verification vendor"
+    },
+    "li-4504905473": {
+      "keep": false,
+      "why": "search content strategy, not information security"
+    },
+    "jobstreet-95530787": {
+      "keep": false,
+      "why": "partner sales manager; security is the product line"
+    },
+    "jobstreet-95986444": {
+      "keep": false,
+      "why": "forensic science laboratory, not digital forensics"
+    },
+    "jobstreet-94680956": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-94707443": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-94808966": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-95977411": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobstreet-96064571": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "jobstreet-96261540": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "jobstreet-95987095": {
+      "keep": false,
+      "why": "forensic accounting and restructuring"
+    },
+    "jobstreet-94126180": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "jobstreet-91336498": {
+      "keep": false,
+      "why": "CCTV and access control room; physical security"
+    },
+    "jobstreet-96231877": {
+      "keep": false,
+      "why": "data centre physical security"
+    },
+    "jobstreet-92837998": {
+      "keep": false,
+      "why": "data centre facilities monitoring"
+    },
+    "jobstreet-95694436": {
+      "keep": false,
+      "why": "quality or test engineering on a security product; not security practice"
+    },
+    "jobstreet-95694324": {
+      "keep": false,
+      "why": "quality or test engineering on a security product; not security practice"
+    },
+    "jobstreet-96309824": {
+      "keep": false,
+      "why": "security products company; not clearly information security"
     }
   },
   "sameJob": {

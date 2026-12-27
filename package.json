@@ -17,7 +17,13 @@
     "review": "node scripts/demand-review.mjs au",
     "rescan:th": "node scripts/demand-extract.mjs --rescan th",
     "classify:th": "node scripts/classify-roles.mjs th",
-    "unknown:th": "node scripts/demand-unknown.mjs th"
+    "unknown:th": "node scripts/demand-unknown.mjs th",
+    "rescan:mm": "node scripts/demand-extract.mjs --rescan mm",
+    "classify:mm": "node scripts/classify-roles.mjs mm",
+    "unknown:mm": "node scripts/demand-unknown.mjs mm",
+    "rescan:sg": "node scripts/demand-extract.mjs --rescan sg",
+    "classify:sg": "node scripts/classify-roles.mjs sg",
+    "unknown:sg": "node scripts/demand-unknown.mjs sg"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",

@@ -218,7 +218,35 @@
       "id": "sg",
       "label": "Singapore",
       "demonym": "Singaporean",
-      "status": "planned"
+      "zones": ["Asia/Singapore"],
+      "status": "live",
+      "board": {
+        "label": "JobStreet “cyber security”",
+        "listed": 1495,
+        "on": "2026-12-27",
+        "note": "Keyword search total on sg.jobstreet.com. LinkedIn stops listing at 1,000 for the same words, and Careers@Gov returned 449 for “cyber”. Most results are not security practice, so every title is judged before an advert is read.",
+        "scans": [
+          {
+            "page": "JobStreet, every result of 27 role searches",
+            "titles": 2566,
+            "practitioner": 752
+          },
+          {
+            "page": "LinkedIn Singapore, 40 pages of “cyber security” and 10 further role searches",
+            "titles": 1915,
+            "practitioner": 1114
+          },
+          {
+            "page": "Careers@Gov, 8 keyword searches",
+            "titles": 684,
+            "practitioner": 116
+          }
+        ],
+        "scanNote": "Every title was judged before any advert was opened. JobStreet asked for a human check part-way through; once the site's owner had cleared it, the rest were read at one advert every 15 seconds."
+      },
+      "areas": "none",
+      "frameworkNote": "MAS TRM is the Monetary Authority of Singapore’s Technology Risk Management guidance; CCoP is the Cybersecurity Code of Practice for critical information infrastructure; IM8 is the government’s ICT instruction manual.",
+      "note": "Singapore is the largest market read so far. Counted here: LinkedIn, JobStreet, the government's Careers@Gov board, GovTech's own feed and employers' hiring feeds. MyCareersFuture and Indeed are not used. Government and defence adverts are the ones that say “Singaporeans only”."
     },
     {
       "id": "us",
@@ -243,6 +271,34 @@
       "note": "About one Thai advert in five is written mostly in Thai; the rest are in English, and certification names stay in Latin script in both. None of the counted adverts asks for a security clearance, and five require Thai nationality.",
       "areas": "provinces",
       "frameworkNote": "PDPA is Thailand’s Personal Data Protection Act."
+    },
+    {
+      "id": "mm",
+      "label": "Myanmar",
+      "demonym": "Myanmar",
+      "zones": ["Asia/Yangon", "Asia/Rangoon"],
+      "status": "live",
+      "board": {
+        "label": "JobNet “security”",
+        "listed": 150,
+        "on": "2026-12-27",
+        "note": "Keyword search total on jobnet.com.mm. “Cyber security” returned 5 there, and LinkedIn listed 15 for Myanmar. Most results are guards, auditors and general IT, so every title is judged before an advert is counted.",
+        "scans": [
+          {
+            "page": "JobNet, every result of 21 keyword searches",
+            "titles": 242,
+            "practitioner": 10
+          },
+          {
+            "page": "LinkedIn Myanmar, every result of 20 keyword searches",
+            "titles": 53,
+            "practitioner": 3
+          }
+        ],
+        "scanNote": "Every title was read and judged before any advert was opened."
+      },
+      "note": "Myanmar’s security job market is small and much of it is advertised as pictures on Facebook, which are not read. Counted here: JobNet, LinkedIn and employers’ own hiring pages. One JobNet advert that closed in July 2026 is included, with its dates.",
+      "areas": "regions"
     }
   ]
 }

@@ -115,6 +115,7 @@ const description = 'Which security certifications employers ask for, by role an
           <div class="ui-seg ui-float" id="dm-seg" role="tablist" aria-label="View">
             <button type="button" role="tab" data-view="role">By role</button>
             <button type="button" role="tab" data-view="all">All certifications</button>
+            <button type="button" role="tab" data-view="insights">Insights</button>
             <button type="button" role="tab" data-view="mine">My certifications<small class="dm-count"></small></button>
             <i class="ui-lens"></i>
           </div>
@@ -130,6 +131,7 @@ const description = 'Which security certifications employers ask for, by role an
     <div class="ui-tabbar ui-float" id="dm-tabs" role="tablist">
       <button type="button" role="tab" data-view="role"><span set:html={`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6a2 2 0 012 2v1h2.5A2.5 2.5 0 0122 8.5V11H2V8.5A2.5 2.5 0 014.5 6H7V5a2 2 0 012-2zm0 3h6V5H9v1zM2 13h8v1a1 1 0 001 1h2a1 1 0 001-1v-1h8v5.5a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 18.5V13z"/></svg>`} />Roles</button>
       <button type="button" role="tab" data-view="all"><span set:html={`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 014.9 12l1.6 6.4a.8.8 0 01-1.2.87L12 19.2l-5.3 2.07a.8.8 0 01-1.2-.87L7.1 14A7 7 0 0112 2zm0 3.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></svg>`} />Certs</button>
+      <button type="button" role="tab" data-view="insights"><span set:html={`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2zM9 19.5h6v.5a2 2 0 01-2 2h-2a2 2 0 01-2-2v-.5z"/></svg>`} />Insights</button>
       <button type="button" role="tab" data-view="mine"><span set:html={`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 110 10 5 5 0 010-10zm0 12c4.4 0 8 2.2 8 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1c0-2.8 3.6-5 8-5z"/></svg>`} />Mine</button>
     </div>
   </nav>
@@ -168,7 +170,7 @@ const description = 'Which security certifications employers ask for, by role an
   <script>
     import {
       D, esc, num, pct, countryOf, roleById, axisMax, isThin, held, toggleHeld, coverage, vendorMap, topRole,
-      arrowKeys, dateRange, ICON, certRows, certAbout, miniBars, roleSections, mineParts, roleOptions, bodyTags,
+      arrowKeys, dateRange, ICON, certRows, certAbout, miniBars, roleSections, mineParts, roleOptions, bodyTags, insightsParts,
     } from '../lib/view'
     import { phone, makeSheet, placeLens, toast } from '../lib/ui'
 
@@ -233,7 +235,7 @@ const description = 'Which security certifications employers ask for, by role an
 
     const st = {
       country: boot.first,
-      view: 'role' as 'role' | 'all' | 'mine',
+      view: 'role' as 'role' | 'all' | 'insights' | 'mine',
       role: '',
       showAll: false,
       q: '',
@@ -255,7 +257,7 @@ const description = 'Which security certifications employers ask for, by role an
     function readHash() {
       const [c, v] = hashParts()
       if (c && loaded(c)) st.country = c
-      if (v === 'all' || v === 'mine') st.view = v
+      if (v === 'all' || v === 'mine' || v === 'insights') st.view = v
       else if (v && roleById(v)) {
         st.view = 'role'
         st.role = v
@@ -292,6 +294,19 @@ const description = 'Which security certifications employers ask for, by role an
           ['Most asked for', D.certs[c.certs[0].i].name, `${pct(c.certs[0].n, c.n)} of ads`],
         ]
         line = `<b>${num(c.n)}</b> ads. <b>${c.certs.length}</b> certifications named.`
+      } else if (st.view === 'insights') {
+        // The same counts as the other views, read for what they add up to.
+        const p = insightsParts(c)
+        $('#dm-q').innerHTML = `What security job ads in ${esc(c.inName)} tell you`
+        stats = [
+          ['Ads read', num(c.n), `${num(c.employers)} employers`],
+          ['Most ads', p.topRole ? roleById(p.topRole.id).short : 'None', p.topRole ? `${pct(p.topRole.n, c.n)} of ads` : ''],
+          ['Named most', p.topCert ?? 'None', p.topCert ? `${pct(p.topCertN, c.n)} of ads` : ''],
+          ['No citizenship rule', pct(p.open, c.n), `${num(p.open)} of ${num(c.n)} ads`],
+        ]
+        line = p.topRole
+          ? `Most ads are for <b>${esc(p.topRole.label)}</b>.${p.topCert ? ` <b>${esc(p.topCert)}</b> is named most.` : ''}`
+          : `<b>${num(c.n)}</b> ads read.`
       } else {
         const cov = coverage(c, held.idx())
         const n = held.idx().size
@@ -348,6 +363,7 @@ const description = 'Which security certifications employers ask for, by role an
           `<button type="button" class="dm-rail__item" ${attr}><span>${icon}${esc(label)}</span><small>${n}</small></button>`
         el.innerHTML =
           `<i class="dm-rail__lens" aria-hidden="true"></i>` +
+          item('data-view="insights"', 'Insights', '', ICON.insights) +
           item('data-view="all"', 'All certifications', c.certs.length, ICON.certs) +
           item('data-view="mine"', 'My certifications', '<b class="dm-count" style="font-weight:400"></b>', ICON.mine) +
           '<div class="dm-rail__rule"></div>' +
@@ -376,7 +392,16 @@ const description = 'Which security certifications employers ask for, by role an
         if (cur.offsetTop < el.scrollTop + 8) el.scrollTop = cur.offsetTop - 8
         else if (cur.offsetTop + cur.offsetHeight > el.scrollTop + el.clientHeight - 8) el.scrollTop = cur.offsetTop + cur.offsetHeight - el.clientHeight + 8
       }
+      railEdges()
     }
+    // The list fades only at an edge it runs past. A list that fits, or one scrolled to its end, is shown whole.
+    function railEdges() {
+      const el = $('#dm-rail')
+      el.style.setProperty('--fade-top', el.scrollTop > 2 ? '10px' : '0px')
+      el.style.setProperty('--fade-bottom', el.scrollTop + el.clientHeight < el.scrollHeight - 2 ? '22px' : '0px')
+    }
+    $('#dm-rail').addEventListener('scroll', railEdges, { passive: true })
+    window.addEventListener('resize', railEdges)
 
     /* ---------- roles on a narrow screen: families, then the roles in the chosen family ---------- */
     let barFor = ''
@@ -531,6 +556,24 @@ const description = 'Which security certifications employers ask for, by role an
         </div>`
     }
 
+    /** What the counts add up to: findings on the left, the lists behind them on the right. */
+    function viewInsights() {
+      const c = C()
+      const p = insightsParts(c)
+      return `<div class="dm-col">
+          <section class="ui-card dm-card">
+            ${head('What the ads say', isThin(c.n))}
+            ${isThin(c.n) ? `<p class="ui-note dm-ins__thin">Only ${c.n} ads have been read here. Read what follows as a description of those ads, not of the whole market.</p>` : ''}
+            <ol class="dm-ins">${p.items.map((x, i) => `<li><span class="dm-ins__n" aria-hidden="true">${i + 1}</span><div><h3>${esc(x.title)}</h3>${x.body}</div></li>`).join('')}</ol>
+          </section>
+          <section class="ui-card dm-card">
+            <div class="ui-sechead"><h2>Applying from overseas</h2><span class="ui-quiet">International students and applicants abroad</span></div>
+            <div class="dm-ins__abroad">${p.abroad}</div>
+          </section>
+        </div>
+        <div class="dm-col">${p.sections.map(sec).join('')}</div>`
+    }
+
     function render(keepFocus?: string) {
       if (!loaded(st.country)) return
       const c = C()
@@ -542,7 +585,7 @@ const description = 'Which security certifications employers ask for, by role an
       const n = held.idx().size
       for (const el of $$('.dm-count')) el.textContent = n ? String(n) : ''
       placeLens($('#dm-seg'))
-      $('#dm-view').innerHTML = st.view === 'role' ? viewRole() : st.view === 'all' ? viewAll() : viewMine()
+      $('#dm-view').innerHTML = st.view === 'role' ? viewRole() : st.view === 'all' ? viewAll() : st.view === 'insights' ? viewInsights() : viewMine()
       $('#dm-foot').textContent = `Read ${dateRange(c.first, c.last)} on ${[...new Set(c.sources.map((s: any) => s[0]))].join(', ')}.`
       writeHash()
       if (keepFocus) {

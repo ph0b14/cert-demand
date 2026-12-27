@@ -21,11 +21,36 @@
   // with the same selectors. Only the id prefix, the URL and the location
   // vocabulary differ.
   const jobsdb = host.includes('jobsdb')
-  const seek = host.includes('seek') || jobsdb
+  // JobStreet is the same platform again, for Singapore and Malaysia.
+  const jobstreet = host.includes('jobstreet')
+  const seek = host.includes('seek') || jobsdb || jobstreet
+  // JobNet is Myanmar's main board. Its page carries the employer and the
+  // region in a JobPosting block that is not valid JSON, so both are read out
+  // of it with a pattern.
+  const jobnet = host.includes('jobnet.com.mm')
+  const ld = jobnet ? document.querySelector('script[type="application/ld+json"]')?.textContent || '' : ''
+  // Anywhere else (an employer's own careers page, a recruiter's site) the
+  // page says who it is: set window.__phk = { id, source, title, employer,
+  // state, url, body } before running, and whatever is given is used as is.
+  const given = window.__phk || {}
+  // Which country is being collected. It only chooses the place names to look
+  // for; set localStorage.phk_country to 'mm' or 'th' on sites both share.
+  const country = localStorage.getItem('phk_country') || (jobsdb ? 'th' : jobnet ? 'mm' : jobstreet ? 'sg' : 'au')
 
   const body =
+    (given.body && document.querySelector(given.body)) ||
+    // The left column is the advert. The whole section also holds "top
+    // employers hiring", which put other companies' names into every advert.
+    (jobnet && (document.querySelector('.job-details__wrapper-left') || document.querySelector('#job-details'))) ||
     document.querySelector('[data-automation="jobAdDetails"]') ||
     document.querySelector('.jobs-description__content') ||
+    // LinkedIn's newer page has no stable class names. The advert is the
+    // smallest block that opens with "About the job"; without this the whole
+    // page was read, "similar jobs" and all. Expand "… more" before running.
+    (!seek && !jobnet &&
+      [...document.querySelectorAll('div, section, article')]
+        .filter((e) => /^\s*About the job/i.test(e.innerText || '') && e.innerText.length > 400)
+        .sort((x, y) => x.innerText.length - y.innerText.length)[0]) ||
     document.querySelector('article') ||
     document.body
   const text = (body.innerText || '').replace(/\u00a0/g, ' ')
@@ -38,6 +63,9 @@
     employer = (
       document.querySelector('[data-automation="advertiser-name"]')?.innerText || ''
     ).trim()
+  } else if (jobnet) {
+    title = (document.querySelector('.job-details__card-title')?.innerText || '').trim()
+    employer = ((ld.match(/"hiringOrganization"[\s\S]*?"name"\s*:\s*"([^"]+)"/) || [])[1] || '').trim()
   } else {
     // "<title> | <employer> | LinkedIn" — rejoin from the right, because a
     // title may itself contain a pipe.
@@ -52,12 +80,33 @@
   const STATE_AU = /\b(NSW|VIC|QLD|WA|SA|TAS|NT|ACT)\b/
   const STATE_TH =
     /\b(Bangkok|Nonthaburi|Pathum Thani|Samut Prakan|Samut Sakhon|Chon ?Buri|Rayong|Chiang Mai|Chiang Rai|Phuket|Ayutthaya|Songkhla|Khon Kaen|Nakhon Ratchasima|Prachin ?Buri|Lamphun|Saraburi|Hat Yai|Pattaya)\b/i
-  const STATE = jobsdb ? STATE_TH : STATE_AU
+  // Myanmar's states and regions, by the city an advert names.
+  const STATE_MM =
+    /\b(Yangon|Mandalay|Nay ?Pyi ?Taw|Naypyidaw|Bago|Mawlamyine|Taunggyi|Pathein|Monywa|Myitkyina|Sittwe|Magway|Lashio|Thanlyin|Pyin Oo Lwin|Myawaddy|Dawei|Hpa-?An)\b/i
+  // Singapore is one city: there is no region to record, and no pattern that
+  // could mistake a word for one.
+  const STATE = country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : STATE_AU
   const loc = seek
     ? document.querySelector('[data-automation="job-detail-location"]')?.innerText || ''
-    : document.querySelector('.job-details-jobs-unified-top-card__primary-description-container')
-        ?.innerText || ''
-  const state = (loc.match(STATE) || text.slice(0, 400).match(STATE) || [null])[0]
+    : jobnet
+      ? (ld.match(/"addressRegion"\s*:\s*"([^"]*)"/) || [])[1] || ''
+      : document.querySelector('.job-details-jobs-unified-top-card__primary-description-container')
+          ?.innerText || ''
+  let state = (loc.match(STATE) ||
+    text.slice(0, 400).match(STATE) ||
+    // The place is in the page's heading, outside the advert's own text. Not
+    // for Australia: its state codes (SA, WA, NT, ACT) are ordinary words.
+    (country !== 'au' && (document.body.innerText || '').slice(0, 1500).match(STATE)) || [null])[0]
+  if (state && /^nay ?pyi ?taw$|^naypyidaw$/i.test(state)) state = 'Nay Pyi Taw'
+  // LinkedIn's heading writes the place as "Sydney, New South Wales, Australia"
+  // or "Sydney, NSW", outside the advert's text. Only a state that follows a
+  // comma is taken, so "SA" or "ACT" in a sentence is never mistaken for one.
+  if (!state && country === 'au' && !seek) {
+    const head = (document.body.innerText || '').slice(0, 1500)
+    const FULL = { 'New South Wales': 'NSW', Victoria: 'VIC', Queensland: 'QLD', 'Western Australia': 'WA', 'South Australia': 'SA', Tasmania: 'TAS', 'Northern Territory': 'NT', 'Australian Capital Territory': 'ACT' }
+    const m = head.match(/,\s*(NSW|VIC|QLD|WA|SA|TAS|NT|ACT)\b/) || head.match(new RegExp(',\\s*(' + Object.keys(FULL).join('|') + ')\\b'))
+    if (m) state = FULL[m[1]] || m[1]
+  }
 
   // --- the sentences worth keeping ----------------------------------------
   // Anything naming a credential, plus anything carrying an acronym shaped
@@ -67,7 +116,7 @@
   // mid-advert, and a Thai line naming CISSP must not be dropped before the
   // extractor ever sees it.
   const CRED =
-    /certif|credential|qualificat|accredit|endorse|licen[cs]e|clearance|citizen|permanent resident|right to work|ใบรับรอง|ประกาศนียบัตร|คุณสมบัติ|ประสบการณ์|ปริญญา|สัญชาติไทย|ใบอนุญาตทำงาน|ความรู้/i
+    /certif|credential|qualificat|accredit|endorse|licen[cs]e|clearance|citizen|Singaporean|work pass|employment pass|permanent resident|right to work|ใบรับรอง|ประกาศนียบัตร|คุณสมบัติ|ประสบการณ์|ปริญญา|สัญชาติไทย|ใบอนุญาตทำงาน|ความรู้|လက်မှတ်|အရည်အချင်း|ဘွဲ့|အတွေ့အကြုံ|နိုင်ငံသား/i
   const ACRONYM = /\b(?:[A-Z]{2,}[A-Za-z0-9|+\-]{0,10}|[A-Z]{2}[\s-]?\d{3})\b/
   // Names that are not all capitals. A bullet reading only "CompTIA Security+"
   // matches neither rule above, and was dropped before the extractor saw it.
@@ -95,7 +144,10 @@
     return out
   }
 
-  const sentences = text
+  // A title can carry the rule itself ("Security Engineer (Singaporean Only)"),
+  // so a title that talks about credentials or citizenship is read as a line.
+  const head = given.title || title
+  const sentences = ((CRED.test(head) ? head + '\n' : '') + text)
     .split(/(?<=[.!?;:•·])\s+|\n+/)
     .map((s) => s.replace(/\s+/g, ' ').trim())
     .flatMap(pieces)
@@ -114,24 +166,31 @@
   }
 
   const id =
+    given.id ||
     (seek
-      ? (jobsdb ? 'jobsdb-' : 'seek-') + (location.pathname.match(/\/job\/(\d+)/) || [])[1]
+      ? (jobsdb ? 'jobsdb-' : jobstreet ? 'jobstreet-' : 'seek-') + (location.pathname.match(/\/job\/(\d+)/) || [])[1]
+      : jobnet
+        ? 'jobnet-' + (location.pathname.match(/\/(\d+)\/?$/) || [])[1]
       : 'li-' + (location.href.match(/currentJobId=(\d+)|\/jobs\/view\/(\d+)/) || []).filter(Boolean)[1]) ||
     'unknown'
 
   const row = {
     id,
-    source: jobsdb ? 'jobsdb' : seek ? 'seek' : 'linkedin',
-    url: seek
-      ? (jobsdb ? 'https://th.jobsdb.com' : 'https://au.seek.com') + location.pathname
-      : 'https://www.linkedin.com/jobs/view/' + id.replace('li-', '') + '/',
-    title,
-    employer,
-    state,
+    source: given.source || (jobsdb ? 'jobsdb' : jobstreet ? 'jobstreet' : seek ? 'seek' : jobnet ? 'jobnet' : 'linkedin'),
+    url:
+      given.url ||
+      (seek
+        ? (jobsdb ? 'https://th.jobsdb.com' : jobstreet ? 'https://' + host : 'https://au.seek.com') + location.pathname
+        : jobnet
+          ? 'https://www.jobnet.com.mm' + location.pathname
+          : 'https://www.linkedin.com/jobs/view/' + id.replace('li-', '') + '/'),
+    title: given.title || title,
+    employer: given.employer || employer,
+    state: given.state || state,
     bodyChars: text.length,
     sentences: kept,
     capturedAt: new Date().toISOString().slice(0, 10),
-    harness: 6,
+    harness: 8,
   }
 
   /*

@@ -62,6 +62,7 @@ export const ICON = {
   roles: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6a2 2 0 012 2v1h2.5A2.5 2.5 0 0122 8.500V11H2V8.500A2.5 2.5 0 014.500 6H7V5a2 2 0 012-2zm0 3h6V5H9v1zM2 13h8v1a1 1 0 001 1h2a1 1 0 001-1v-1h8v5.500A2.500 2.500 0 0119.500 21h-15A2.500 2.500 0 012 18.500V13z"/></svg>',
   certs: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 014.9 12l1.600 6.400a.8.8 0 01-1.200.870L12 19.200l-5.300 2.070a.8.8 0 01-1.200-.870L7.100 14A7 7 0 0112 2zm0 3.500a3.500 3.500 0 100 7 3.500 3.500 0 000-7z"/></svg>',
   mine: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 110 10 5 5 0 010-10zm0 12c4.400 0 8 2.200 8 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1c0-2.800 3.600-5 8-5z"/></svg>',
+  insights: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-4 12.740V17a1 1 0 001 1h6a1 1 0 001-1v-2.260A7 7 0 0012 2zM9 19.500h6V20a2 2 0 01-2 2h-2a2 2 0 01-2-2v-.500z"/></svg>',
 }
 
 /* ---- certifications the visitor holds: same storage key as the live site ---- */
@@ -400,4 +401,199 @@ export function roleOptions(c: any, q: string, current: string | null) {
       })
       .join('') || '<p class="ui-quiet ui-gap">No role matches that.</p>'
   )
+}
+
+/* ---------- insights: sentences written from the counts ---------- */
+const andList = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+/** "about one ad in four", for a share that is easier to picture as a fraction. */
+const oneIn = (k: number, n: number) => {
+  const r = Math.round(n / k)
+  const words = ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+  return r <= 1 ? 'almost every ad' : `about one ad in ${words[r] ?? r}`
+}
+/** What each kind of rule is called on the page. */
+const BAR_LABEL: [string, string][] = [
+  ['citizen', 'Citizens only'],
+  ['clearance', 'Security clearance needed'],
+  ['resident', 'Citizen or permanent resident'],
+  ['rights', 'Existing work rights'],
+  ['none', 'No rule stated'],
+]
+
+/**
+ * The Insights view for one country: findings, what the ads say to someone
+ * applying from abroad, and the lists behind both.
+ *
+ * Every sentence is assembled here from the country's counts, and a finding
+ * that the counts cannot support is left out, not padded. Nothing is written
+ * per country, so the view keeps up with the data by itself.
+ */
+export function insightsParts(c: any) {
+  const N: number = c.n
+  const ins = c.ins
+  const b = (s: unknown) => `<b>${esc(s)}</b>`
+  const roles = (Object.entries(c.roles) as [string, any][])
+    .map(([id, r]) => ({ id, label: roleById(id).label as string, hard: ins.byRole[id]?.[0] ?? 0, ...r }))
+    .sort((x, y) => y.n - x.n)
+  const name = (x: any) => D.certs[x.i].name as string
+  const top = c.certs.slice(0, 5)
+  const hard: number = ins.bars.citizen + ins.bars.clearance + ins.bars.resident
+  const open: number = ins.bars.none
+  const big = roles.filter((r) => !isThin(r.n))
+  const roleChips = (rs: typeof roles) =>
+    `<div class="dm-ins__go">${rs
+      .map((r) => `<button type="button" class="ui-tagbtn" data-go-role="${r.id}">${esc(r.label)} <small>${num(r.n)}</small></button>`)
+      .join('')}</div>`
+
+  /* ---- findings ---- */
+  const items: { title: string; body: string }[] = []
+  if (roles.length) {
+    const [r1, r2, r3] = roles
+    items.push({
+      title: `${r1.label} has the most ads`,
+      body:
+        `<p>${b(num(r1.n))} of the ${num(N)} ads (${pct(r1.n, N)}) are for ${esc(r1.label)}.` +
+        (r2 ? ` ${esc(r2.label)} (${num(r2.n)})${r3 ? ` and ${esc(r3.label)} (${num(r3.n)})` : ''} ${r3 ? 'come' : 'comes'} next.` : '') +
+        `</p>${roleChips(roles.slice(0, 3))}`,
+    })
+  }
+  if (top.length) {
+    items.push({
+      title: `${name(top[0])} is the certification named most`,
+      body:
+        `<p>${b(pct(top[0].n, N))} of ads name ${esc(name(top[0]))}.` +
+        (top.length > 1 ? ` After it: ${andList(top.slice(1).map((x: any) => `${esc(name(x))} (${pct(x.n, N)})`))}.` : '') +
+        ` ${pct(c.withCert, N)} of ads name at least one certification, so ${pct(N - c.withCert, N)} name none.</p>`,
+    })
+  }
+  const early = c.certs.filter((x: any) => tierIndex(x.i) >= 0 && tierIndex(x.i) <= 1).slice(0, 3)
+  const j = ins.junior
+  if (early.length || j.n) {
+    const tiers = D.tiers.slice(0, 2).map((t: any) => String(t.label).toLowerCase())
+    items.push({
+      title: 'Starting out',
+      body:
+        '<p>' +
+        (early.length
+          ? `At ${andList(tiers)} level the ads name ${andList(early.map((x: any) => `${esc(name(x))} (${pct(x.n, N)})`))} most. `
+          : '') +
+        (j.n
+          ? `${b(num(j.n))} ${j.n === 1 ? 'ad is' : 'ads are'} titled for graduates, interns or juniors (${pct(j.n, N)})` +
+            (j.roles.length ? `, mostly ${andList(j.roles.slice(0, 2).map(([id]: [string]) => esc(roleById(id).label)))}.` : '.')
+          : 'No ad read is titled for graduates, interns or juniors.') +
+        '</p>',
+    })
+  }
+  if (c.states.length) {
+    const [s1, s2, s3] = c.states
+    const located = c.states.reduce((t: number, s: [string, number]) => t + s[1], 0)
+    items.push({
+      title: `${s1[0]} has the most ads`,
+      body:
+        `<p>${b(pct(s1[1], N))} of ads are in ${esc(s1[0])}` +
+        (s2 ? `${s3 ? ',' : ' and'} ${pct(s2[1], N)} in ${esc(s2[0])}` : '') +
+        (s3 ? ` and ${pct(s3[1], N)} in ${esc(s3[0])}` : '') +
+        '.' +
+        (located < N ? ` ${num(N - located)} ads do not say where the job is.` : '') +
+        '</p>',
+    })
+  }
+  if (big.length >= 2) {
+    const by = [...big].sort((x, y) => y.withCert / y.n - x.withCert / x.n)
+    const hi = by[0]
+    const lo = by[by.length - 1]
+    items.push({
+      title: 'Where a certification counts most',
+      body: `<p>${b(pct(hi.withCert, hi.n))} of ${esc(hi.label)} ads name a certification, the most of any role with 25 or more ads. ${esc(lo.label)} is lowest, at ${pct(lo.withCert, lo.n)}.</p>${roleChips([hi, lo])}`,
+    })
+  }
+  if (c.frameworks.length) {
+    const f = c.frameworks.slice(0, 3)
+    items.push({
+      title: 'Frameworks to know',
+      body:
+        `<p>${b(f[0][0])} is named in ${pct(f[0][1], N)} of ads` +
+        (f.length > 1 ? `, then ${andList(f.slice(1).map(([l, n]: [string, number]) => `${esc(l)} (${pct(n, N)})`))}` : '') +
+        '.</p>',
+    })
+  }
+
+  /* ---- applying from abroad ---- */
+  const bars = BAR_LABEL.filter(([k]) => ins.bars[k] > 0).map(([k, l]) => ({ l, n: ins.bars[k] as number }))
+  const lead =
+    hard || ins.bars.rights
+      ? `<p>${b(num(hard))} of the ${num(N)} ads (${pct(hard, N)}) are only for citizens, permanent residents or people who hold a security clearance.` +
+        (ins.bars.rights ? ` ${num(ins.bars.rights)} more ask for work rights you already hold.` : '') +
+        ` The other ${b(num(open))} (${pct(open, N)}) state no rule.</p>`
+      : `<p>None of the ${num(N)} ads read states a citizenship, residency or clearance rule.</p>`
+  const openness = big.filter((r) => r.n).map((r) => ({ ...r, share: r.hard / r.n }))
+  const fewest = [...openness].sort((x, y) => x.share - y.share || y.n - x.n).slice(0, 3)
+  const most = [...openness].filter((r) => r.hard > 0).sort((x, y) => y.share - x.share).slice(0, 3)
+  const roleShare = (rs: typeof openness) => andList(rs.map((r) => `${esc(r.label)} (${pct(r.hard, r.n)})`))
+  const byRule =
+    // Only worth comparing roles when rules are common enough to differ between them.
+    hard / N >= 0.05 && openness.length >= 2 && most.length >= 2
+      ? `<dl class="dm-ins__pairs">
+          ${most.length ? `<div><dt>Roles with the most rules</dt><dd>${roleShare(most)}</dd></div>` : ''}
+          <div><dt>Roles with the fewest</dt><dd>${roleShare(fewest)}</dd></div>
+        </dl>
+        <p class="ui-quiet dm-ins__fine">Share of each role's ads that are closed to people without citizenship, residency or a clearance. Roles with 25 or more ads.</p>`
+      : ''
+  const openCerts: [number, number][] = ins.openCerts.slice(0, 5)
+  const certLine = openCerts.length
+    ? `<p class="dm-ins__lbl">Named most in the ${num(open)} ads that state no rule</p>
+       <div class="dm-ins__tags">${openCerts.map(([i, n]) => `<span class="ui-tag ui-tag--mono">${esc(D.certs[i].name)} <b>${pct(n, open)}</b></span>`).join('')}</div>`
+    : ''
+  // What to do with it: each line appears only when the counts behind it exist.
+  const todo: string[] = []
+  if (hard / N >= 0.15)
+    todo.push(
+      `Read the citizenship line before anything else: ${oneIn(hard, N)} is closed whatever your skills${most.length ? `, most often ${esc(most[0].label)}` : ''}.`,
+    )
+  else if (hard) todo.push(`Few ads carry a rule here (${pct(hard, N)}), so most of the market is at least open to an application.`)
+  const openRoles = roles.map((r) => ({ ...r, free: r.n - r.hard - (ins.byRole[r.id]?.[1] ?? 0) })).sort((x, y) => y.free - x.free).slice(0, 2)
+  if (openRoles.length && openRoles[0].free)
+    todo.push(`Most ads with no stated rule are for ${andList(openRoles.filter((r) => r.free).map((r) => `${esc(r.label)} (${num(r.free)})`))}.`)
+  if (openCerts.length)
+    todo.push(
+      `${esc(D.certs[openCerts[0][0]].name)} is the certification those ads name most` +
+        (early.length ? `; at ${String(D.tiers[0].label).toLowerCase()} or ${String(D.tiers[1].label).toLowerCase()} level it is ${esc(name(early[0]))}` : '') +
+        '.',
+    )
+  if (j.n) todo.push(`${num(j.n)} graduate, intern or junior ${j.n === 1 ? 'ad' : 'ads'}${j.hard ? `, ${num(j.hard)} of them closed by a citizenship or clearance rule` : ', none with a citizenship or clearance rule'}.`)
+  const abroad =
+    lead +
+    (bars.length > 1 ? miniBars(bars, N, 1) : '') +
+    byRule +
+    certLine +
+    (todo.length ? `<p class="dm-ins__lbl">What to do with this</p><ul class="dm-ins__todo">${todo.map((t) => `<li>${t}</li>`).join('')}</ul>` : '') +
+    `<p class="ui-note dm-ins__note"><strong>No rule stated is not an offer to sponsor.</strong> It means the ad does not rule you out in writing. Visas and sponsorship are not in the ads: check them with the employer and the country's immigration authority.</p>`
+
+  /* ---- the lists behind it ---- */
+  const sections: { title: string; lead: string; body: string }[] = []
+  if (roles.length)
+    sections.push({
+      title: 'Roles with the most ads',
+      lead: `${roles[0].label}, ${pct(roles[0].n, N)}`,
+      body: miniBars(roles.slice(0, 6).map((r) => ({ l: r.label, n: r.n, go: r.id })), N),
+    })
+  if (top.length)
+    sections.push({
+      title: `Top ${top.length === 5 ? 'five' : top.length} certifications`,
+      lead: `${name(top[0])}, ${pct(top[0].n, N)}`,
+      body: miniBars(top.map((x: any) => ({ l: name(x), n: x.n })), N),
+    })
+  if (c.states.length)
+    sections.push({
+      title: 'Where the jobs are',
+      lead: `${c.states[0][0]}, ${pct(c.states[0][1], N)}`,
+      body: miniBars(c.states.slice(0, 6).map(([l, n]: [string, number]) => ({ l, n })), N),
+    })
+  if (c.frameworks.length)
+    sections.push({
+      title: 'Frameworks named',
+      lead: `${c.frameworks[0][0]}, ${pct(c.frameworks[0][1], N)}`,
+      body: miniBars(c.frameworks.slice(0, 5).map(([l, n]: [string, number]) => ({ l, n })), N),
+    })
+  return { items, abroad, sections, topRole: roles[0], topCert: top[0] ? name(top[0]) : null, topCertN: top[0]?.n ?? 0, open, hard }
 }

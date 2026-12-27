@@ -273,6 +273,12 @@ const OVERRIDES = {
   'indeed-057b573bec6d8553': ['risk', 'IT and cyber risk supervision'],
   // Runs the MDR analyst shifts.
   'careers-sophos-4b3d24e7-9eac-46b3-8c45-47e4aa3648a7': ['soc-role', 'MDR operations manager'],
+  // CIAM is customer identity and access management; the title has no word the rules know.
+  'seek-96658298': ['iam', 'CIAM = customer identity and access management (PingFederate)'],
+  // Kernellix's ASVA team: "Adversary Simulation and Vulnerability Assessment".
+  'careers-kernellix-security-analyst': ['pentest-role', 'ASVA = adversary simulation and vulnerability assessment'],
+  // "Lead and execute end-to-end vulnerability assessments and penetration tests (VAPT)".
+  'careers-ritz-senior-cyber-security-specialist': ['pentest-role', 'leads vulnerability assessments and penetration tests'],
 }
 
 /*

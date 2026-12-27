@@ -383,7 +383,8 @@
       "name": "CPA",
       "vendor": "CPA Australia",
       "vendorByCountry": {
-        "th": "TFAC"
+        "th": "TFAC",
+        "sg": "Several accounting bodies"
       },
       "roadmap": null,
       "pattern": "\\bCPA\\b",
@@ -1081,6 +1082,236 @@
       "roadmap": null,
       "pattern": "Archer certification",
       "note": "The advert asks for an RSA Archer certification without naming the level."
+    },
+    {
+      "id": "icsi-cnss",
+      "name": "CNSS",
+      "vendor": "ICSI",
+      "roadmap": null,
+      "pattern": "Certified Network Security Specialist|ICSI CNSS\\b",
+      "note": "Certified Network Security Specialist, from the International CyberSecurity Institute (UK). Never matched as a bare acronym: CNSS is also the US Committee on National Security Systems."
+    },
+    {
+      "id": "fortinet-fcss",
+      "name": "FCSS",
+      "vendor": "Fortinet",
+      "roadmap": null,
+      "pattern": "\\bFCSS\\b|Fortinet Certified Solution Specialist"
+    },
+    {
+      "id": "eccouncil-case",
+      "name": "CASE",
+      "vendor": "EC-Council",
+      "roadmap": null,
+      "pattern": "\\bCASE\\b(?=\\s*\\(Certified Application)|Certified Application Security Engineer|EC-Council[^.]{0,30}\\bCASE\\b|(?:OSCP|OSWE|GWEB|CSSLP|CEH)\\s*(?:,|/|or|and)\\s*CASE\\b|\\bCASE\\s*(?:,|/|or|and)\\s*(?:OSCP|OSWE|GWEB|CSSLP)\\b",
+      "note": "CASE is an ordinary word in capitals, so the full name or the issuer must be there."
+    },
+    {
+      "id": "eccouncil-cciso",
+      "name": "CCISO",
+      "vendor": "EC-Council",
+      "roadmap": null,
+      "pattern": "\\bCCISO\\b|Certified Chief Information Security Officer"
+    },
+    {
+      "id": "scs-citpm",
+      "name": "CITPM",
+      "vendor": "Singapore Computer Society",
+      "roadmap": null,
+      "pattern": "\\bCITPM\\b|Certified IT Project Manager",
+      "note": "Project management, not security. Named in Singapore security advertisements."
+    },
+    {
+      "id": "cyberark-cde",
+      "name": "CyberArk CDE",
+      "vendor": "CyberArk",
+      "roadmap": null,
+      "pattern": "CyberArk Certified Delivery Engineer|\\bCDE-PAM\\b|CyberArk[^.]{0,30}\\bCDE\\b"
+    },
+    {
+      "id": "scrum-cspo",
+      "name": "CSPO",
+      "vendor": "Scrum Alliance",
+      "roadmap": null,
+      "pattern": "\\bCSPO\\b|Certified Scrum Product Owner"
+    },
+    {
+      "id": "incose-asep",
+      "name": "ASEP",
+      "vendor": "INCOSE",
+      "roadmap": null,
+      "pattern": "\\bASEP\\b|Associate Systems Engineering Professional"
+    },
+    {
+      "id": "incose-csep",
+      "name": "CSEP",
+      "vendor": "INCOSE",
+      "roadmap": null,
+      "pattern": "\\bCSEP\\b|Certified Systems Engineering Professional"
+    },
+    {
+      "id": "redhat-rhca",
+      "name": "RHCA",
+      "vendor": "Red Hat",
+      "roadmap": null,
+      "pattern": "\\bRHCA\\b"
+    },
+    {
+      "id": "iapp-fip",
+      "name": "FIP",
+      "vendor": "IAPP",
+      "roadmap": null,
+      "pattern": "Fellow of Information Privacy",
+      "note": "Three letters, so only the full name matches."
+    },
+    {
+      "id": "iapp-pls",
+      "name": "PLS",
+      "vendor": "IAPP",
+      "roadmap": null,
+      "pattern": "Privacy Law Specialist",
+      "note": "Three letters, so only the full name matches."
+    },
+    {
+      "id": "fortinet-fcp",
+      "name": "FCP",
+      "vendor": "Fortinet",
+      "roadmap": null,
+      "pattern": "Fortinet Certified Professional|Fortinet[^.]{0,40}\\bFCP\\b|\\bFCP\\b\\s*/\\s*FCSS\\b",
+      "note": "Three letters, so Fortinet or FCSS must be beside it."
+    },
+    {
+      "id": "crest-crtsa",
+      "name": "CRTSA",
+      "vendor": "CREST",
+      "roadmap": null,
+      "pattern": "\\bCRTSA\\b|Registered Technical Security Architect"
+    },
+    {
+      "id": "huawei-hcia",
+      "name": "HCIA",
+      "vendor": "Huawei",
+      "roadmap": null,
+      "pattern": "\\bHCIA\\b"
+    },
+    {
+      "id": "huawei-hcip",
+      "name": "HCIP",
+      "vendor": "Huawei",
+      "roadmap": null,
+      "pattern": "\\bHCIP\\b"
+    },
+    {
+      "id": "dama-cdmp",
+      "name": "CDMP",
+      "vendor": "DAMA International",
+      "roadmap": null,
+      "pattern": "\\bCDMP\\b|Certified Data Management Professional"
+    },
+    {
+      "id": "cncf-ckad",
+      "name": "CKAD",
+      "vendor": "CNCF",
+      "roadmap": null,
+      "pattern": "\\bCKAD\\b|Certified Kubernetes Application Developer"
+    },
+    {
+      "id": "apm-qualification",
+      "name": "APM qualification",
+      "vendor": "Association for Project Management",
+      "roadmap": null,
+      "pattern": "(?:PMP|PRINCE2)[^.]{0,30}\\bAPM\\b|\\bAPM\\s+(?:PMQ|PFQ)\\b|Association for Project Management",
+      "note": "Three letters and also 'application performance monitoring', so it needs another project-management name beside it."
+    },
+    {
+      "id": "pdpc-practitioner",
+      "name": "Practitioner Certificate in Personal Data Protection (Singapore)",
+      "vendor": "PDPC and IAPP",
+      "roadmap": null,
+      "pattern": "Practitioner Certificate in Personal Data Protection|Personal Data Protection \\(Singapore\\)[^.]{0,40}certif"
+    },
+    {
+      "id": "imi-ciam",
+      "name": "CIAM",
+      "vendor": "Identity Management Institute",
+      "roadmap": null,
+      "pattern": "Certified Identity and Access Manager|\\bCIAM\\b",
+      "requires": "certif",
+      "note": "CIAM is also customer identity and access management, so the sentence must be about certification."
+    },
+    {
+      "id": "magnet-mcfe",
+      "name": "MCFE",
+      "vendor": "Magnet Forensics",
+      "roadmap": null,
+      "pattern": "\\bMCFE\\b|Magnet Certified Forensics Examiner"
+    },
+    {
+      "id": "acfe-cfe",
+      "name": "CFE",
+      "vendor": "ACFE",
+      "roadmap": null,
+      "pattern": "Certified Fraud Examiner|\\bCFE\\b",
+      "requires": "certif|Certified Fraud Examiner|\\bACFE\\b",
+      "note": "Three letters, so the sentence must be about certification."
+    },
+    {
+      "id": "oracle-oci-foundations",
+      "name": "OCI Foundations Associate",
+      "vendor": "Oracle",
+      "roadmap": null,
+      "pattern": "Oracle Cloud Infrastructure (?:\\(OCI\\) )?Foundations|\\bOCI Foundations"
+    },
+    {
+      "id": "cyberab-ccp",
+      "name": "Certified CMMC Professional",
+      "vendor": "The Cyber AB",
+      "roadmap": null,
+      "pattern": "Certified CMMC Professional|CMMC[^.]{0,60}\\bCCP\\b"
+    },
+    {
+      "id": "cyberab-cca",
+      "name": "Certified CMMC Assessor",
+      "vendor": "The Cyber AB",
+      "roadmap": null,
+      "pattern": "Certified CMMC Assessor|CMMC[^.]{0,70}\\bL?CCA\\b"
+    },
+    {
+      "id": "cellebrite-ccme",
+      "name": "CCME",
+      "vendor": "Cellebrite",
+      "roadmap": null,
+      "pattern": "\\bCCME\\b|Cellebrite Certified Mobile Examiner"
+    },
+    {
+      "id": "lf-lfcs",
+      "name": "LFCS",
+      "vendor": "Linux Foundation",
+      "roadmap": null,
+      "pattern": "\\bLFCS\\b|Linux Foundation Certified System Administrator"
+    },
+    {
+      "id": "zscaler-zdte",
+      "name": "ZDTE",
+      "vendor": "Zscaler",
+      "roadmap": null,
+      "pattern": "\\bZDTE\\b"
+    },
+    {
+      "id": "acams-cams",
+      "name": "CAMS",
+      "vendor": "ACAMS",
+      "roadmap": null,
+      "pattern": "Certified Anti-Money Laundering Specialist|\\bCAMS\\b",
+      "requires": "certif|\\bACAMS\\b|Anti-Money",
+      "note": "Anti-money-laundering, not security. Also a word for cameras, so the sentence must be about certification."
+    },
+    {
+      "id": "ms-ai-900",
+      "name": "AI-900",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bAI-900\\b|Azure AI Fundamentals"
     }
   ],
   "$comment_overrides": "Keyed by roadmap certification id. `pattern` replaces the generated one; `name` replaces the display name; `note` is carried through. A generated pattern is just the acronym, so anything with a spelled-out form, a plus sign, a slash or a collision needs one.",
@@ -1324,6 +1555,15 @@
     },
     "ambiguous-ccse": {
       "pattern": "(?<!CCSA(?:, | ?/ ?| or | and ))\\bCCSE\\b"
+    },
+    "isc2-csslp": {
+      "name": "CSSLP",
+      "pattern": "\\bC\\|?S[\\-|._]?SLP\\b|\\bCCSLP\\b|Certified Secure Software Lifecycle Professional"
+    },
+    "isfce-cce": {
+      "name": "CCE",
+      "pattern": "ISFCE Certified Computer Examiner|Certified Computer Examiner|\\bCCE\\b",
+      "requires": "forensic|\\bGCFE\\b|\\bCFCE\\b|\\bEnCE\\b|Certified Computer Examiner"
     }
   },
   "clearance": [
@@ -1331,25 +1571,55 @@
       "id": "pv",
       "label": "Positive Vetting",
       "rank": 4,
-      "pattern": "Positive Vetting|\\bPV\\b clearance|\\bTSPV\\b"
+      "pattern": "Positive Vetting|\\bPV\\b clearance|\\bTSPV\\b",
+      "in": [
+        "au"
+      ]
     },
     {
       "id": "nv2",
       "label": "NV2",
       "rank": 3,
-      "pattern": "\\bNV2\\b|Negative Vetting Level 2"
+      "pattern": "\\bNV2\\b|Negative Vetting Level 2",
+      "in": [
+        "au"
+      ]
     },
     {
       "id": "nv1",
       "label": "NV1",
       "rank": 2,
-      "pattern": "\\bNV1\\b|Negative Vetting Level 1"
+      "pattern": "\\bNV1\\b|Negative Vetting Level 1",
+      "in": [
+        "au"
+      ]
     },
     {
       "id": "baseline",
       "label": "Baseline",
       "rank": 1,
-      "pattern": "Baseline[\\s-]?(security)?[\\s-]?clearance|\\bBaseline\\b[^.]{0,30}clearance"
+      "pattern": "Baseline[\\s-]?(security)?[\\s-]?clearance|\\bBaseline\\b[^.]{0,30}clearance",
+      "in": [
+        "au"
+      ]
+    },
+    {
+      "id": "sg-cat1",
+      "label": "Cat 1 clearance (Singapore)",
+      "rank": 4,
+      "in": [
+        "sg"
+      ],
+      "pattern": "\\bCAT[\\s-]?1\\b[^.]{0,40}clearance|clearance[^.]{0,40}\\bCAT[\\s-]?1\\b"
+    },
+    {
+      "id": "sg-cat2",
+      "label": "Cat 2 clearance (Singapore)",
+      "rank": 3,
+      "in": [
+        "sg"
+      ],
+      "pattern": "\\bCAT[\\s-]?2[AB]\\b|\\bCAT[\\s-]?2\\b[^.]{0,40}clearance|clearance[^.]{0,40}\\bCAT[\\s-]?2\\b"
     },
     {
       "id": "unspecified",
@@ -1442,13 +1712,43 @@
     },
     {
       "id": "pdpa",
-      "label": "PDPA (Thailand)",
+      "label": "PDPA",
       "pattern": "\\bPDPA\\b|Personal Data Protection Act|พ\\.?ร\\.?บ\\.?\\s?คุ้มครองข้อมูลส่วนบุคคล"
     },
     {
       "id": "bot-th",
       "label": "Bank of Thailand",
       "pattern": "Bank of Thailand|ธนาคารแห่งประเทศไทย"
+    },
+    {
+      "id": "mas-trm",
+      "label": "MAS TRM",
+      "pattern": "MAS\\s+TRM|TRM\\s+Guidelines|Technology Risk Management (?:Guidelines|Notice)|MAS\\s+(?:Notice|Guidelines?)\\s+(?:on\\s+)?(?:Technology Risk|Cyber Hygiene)|MAS\\s+Cyber Hygiene"
+    },
+    {
+      "id": "ccop",
+      "label": "CCoP (Singapore CII)",
+      "pattern": "\\bCCoP\\b|Cybersecurity Code of Practice"
+    },
+    {
+      "id": "im8",
+      "label": "IM8 (Singapore government)",
+      "pattern": "\\bIM8\\b|Instruction Manual 8"
+    },
+    {
+      "id": "mtcs",
+      "label": "MTCS SS 584",
+      "pattern": "\\bMTCS\\b|SS\\s?584"
+    },
+    {
+      "id": "sg-cyber-marks",
+      "label": "Cyber Essentials / Cyber Trust (CSA)",
+      "pattern": "Cyber Trust(?:\\s+mark)?|CSA\\s+Cyber Essentials|Cyber Essentials\\s+(?:and|&|/)\\s+Cyber Trust"
+    },
+    {
+      "id": "dptm",
+      "label": "Data Protection Trustmark",
+      "pattern": "\\bDPTM\\b|Data Protection Trust\\s?mark"
     }
   ],
   "$comment_frameworks": "Named in the ad, not held by the candidate. Separate from certifications on purpose: 'experience with ISO 27001' is not 'holds ISO 27001 Lead Auditor'.",
@@ -1457,34 +1757,85 @@
       "id": "citizen",
       "label": "Australian citizenship",
       "rank": 3,
-      "pattern": "Australian\\s+citizen|citizenship\\s+is\\s+(?:a\\s+)?(?:mandatory|required|essential)|must\\s+(?:be|hold).{0,25}Australian\\s+citizen"
+      "pattern": "Australian\\s+citizen|citizenship\\s+is\\s+(?:a\\s+)?(?:mandatory|required|essential)|must\\s+(?:be|hold).{0,25}Australian\\s+citizen",
+      "in": [
+        "au"
+      ],
+      "kind": "citizen"
     },
     {
       "id": "pr",
       "label": "Citizen or permanent resident",
       "rank": 2,
-      "pattern": "permanent\\s+resident|permanent\\s+residency|\\bPR\\s+holder|citizen(?:s)?\\s+or\\s+permanent"
+      "pattern": "permanent\\s+resident|permanent\\s+residency|\\bPR\\s+holder|citizen(?:s)?\\s+or\\s+permanent",
+      "in": [
+        "au",
+        "th",
+        "mm"
+      ],
+      "kind": "resident"
     },
     {
       "id": "workrights",
       "label": "Work rights only",
       "rank": 1,
-      "pattern": "(?:full|unrestricted|valid)\\s+(?:working\\s+rights|work\\s+rights|rights\\s+to\\s+work)|rights?\\s+to\\s+work\\s+in\\s+Australia"
+      "pattern": "(?:full|unrestricted|valid)\\s+(?:working\\s+rights|work\\s+rights|rights\\s+to\\s+work)|rights?\\s+to\\s+work\\s+in\\s+Australia",
+      "kind": "rights"
     },
     {
       "id": "th-national",
       "label": "Thai nationality",
       "rank": 3,
-      "pattern": "Thai\\s+(?:national(?:ity)?|citizen(?:ship)?)|สัญชาติไทย"
+      "pattern": "Thai\\s+(?:national(?:ity)?|citizen(?:ship)?)|สัญชาติไทย",
+      "in": [
+        "th"
+      ],
+      "kind": "citizen"
+    },
+    {
+      "id": "mm-national",
+      "label": "Myanmar nationality",
+      "rank": 3,
+      "pattern": "Myanmar\\s+(?:national(?:s|ity)?|citizen(?:s|ship)?)(?!\\s+Bank)|မြန်မာနိုင်ငံသား",
+      "in": [
+        "mm"
+      ],
+      "kind": "citizen"
+    },
+    {
+      "id": "sg-citizen",
+      "label": "Singapore citizens only",
+      "rank": 3,
+      "pattern": "Singaporeans?\\s+only|Singapore(?:an)?\\s+citizens?\\s+only|only\\s+(?:for\\s+|open\\s+to\\s+)?Singapore(?:an)?(?:s|\\s+citizens?)\\b(?!\\s*(?:/|,|or|and|&))|must\\s+be\\s+(?:a\\s+)?Singapore(?:an)?\\s+citizen\\b(?!\\s*(?:/|,|or|and|&))|Singapore(?:an)?\\s+citizenship\\s+(?:is\\s+)?(?:a\\s+)?(?:mandatory|required|essential|must)|(?<!(?:US|U\\.S\\.|American|Australian|Malaysian)\\s)citizenship\\s+is\\s+(?:a\\s+)?(?:mandatory|required|essential)",
+      "in": [
+        "sg"
+      ],
+      "kind": "citizen"
+    },
+    {
+      "id": "sg-pr",
+      "label": "Singapore citizen or PR",
+      "rank": 2,
+      "in": [
+        "sg"
+      ],
+      "pattern": "permanent\\s+resident|permanent\\s+residency|\\bPR\\s+holder|citizens?\\s+or\\s+permanent|Singaporeans?\\s*(?:/|,|or|and|&)\\s*(?:Singapore(?:an)?\\s+)?S?PRs?\\b|\\bSC\\s*(?:/|or|and|&)\\s*S?PRs?\\b|citizens?\\s*(?:/|,|or|and|&)\\s*(?:Singapore\\s+)?S?PRs?\\b|\\bS?PRs?\\s+only\\b",
+      "kind": "resident"
     },
     {
       "id": "workpermit",
       "label": "Work permit required",
       "rank": 1,
-      "pattern": "work\\s+permit|ใบอนุญาตทำงาน"
+      "pattern": "work\\s+permit|ใบอนุญาตทำงาน",
+      "in": [
+        "au",
+        "th",
+        "mm"
+      ],
+      "kind": "rights"
     }
   ],
-  "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless.",
+  "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless. Each rule has a `kind` (citizen, resident or rights), which is how the Insights view groups them without knowing any country's rules by name, and may have `in`, the countries it applies to.",
   "genericCert": {
     "id": "generic",
     "label": "Certification wanted, none named",

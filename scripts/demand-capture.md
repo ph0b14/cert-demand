@@ -194,6 +194,105 @@ at reading speed.
 | Blognone Jobs | `jobs.blognone.com/search?q=security` | a handful |
 | Company career pages | see below | ids are `careers-<company>-<slug>`, `source: "careers"` |
 
+### Myanmar
+
+The market is small: a full sweep on 2026-12-27 counted 14 adverts. Much of
+Myanmar's hiring is posted as pictures on Facebook, TikTok and Instagram, which
+are not read.
+
+| source | how to search | notes |
+|---|---|---|
+| JobNet | `jobnet.com.mm/jobs?kw=<role>`; further pages are a postback, `__doPostBack('ctl00$BodyPlaceHolder$pagerControl','N')` | the advert is `.job-details__wrapper-left`; the employer and region are in the page's JobPosting block, which is not valid JSON. Closed adverts stay readable, with `datePosted` and `validThrough` |
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=104136533` | about 50 jobs across every security search; results include Yemen, Peru and Germany, so check the place |
+| Employers' own pages | Kernellix `/hiring/`, RITZ (a PDF the owner links), BIM Group | ids are `careers-<company>-<slug>`. A PDF is read on screen and its lines typed in, with `bodyChars: null` and a `provenance` |
+
+Checked and empty: MyJobs (`myjobs.com.mm`, no `www`), Alote (guards and
+drivers), Global Technology's careers site, JobExpress, TalentShowOff.
+
+- One page listing several grades of one job with one shared line about
+  certifications is one advert (Kernellix).
+- An advert that has closed is counted only when it was posted in the last
+  twelve months; record `posted` and `closed` on the row.
+- The capture script is installed per site by pasting it into a temporary text
+  box. The local receiver cannot be used: Chrome holds the request for a
+  local-network permission prompt.
+- On LinkedIn the page's own rules forbid `eval` inside stored code. Run each
+  stored snippet at the top level, one call each.
+- "Myanmar Citizens Bank" is not a nationality rule.
+
+### Singapore
+
+First hunt 2026-12-27: 2,083 adverts read, 1,362 counted. Singapore is the
+largest market so far: JobStreet alone lists about 1,500 results for "cyber
+security" and roughly half the titles are security work.
+
+| source | how to search | notes |
+|---|---|---|
+| JobStreet | `sg.jobstreet.com/<role>-jobs`, then the page's own Next link | SEEK's platform, same selectors, ids are `jobstreet-<n>`. The advert is in the page source of `/job/<n>` |
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=102454443` | 25 cards a page; the Next button has no label, only the text "Next" |
+| Careers@Gov | `jobs.careers.gov.sg/?s=<word>`, then "Next page" | every ministry and agency except GovTech's own feed. Ids are `careers-gov-<n>` from `/jobs/hrp/<n>/…`. The advert is in the page source; keep what lies between "What the role is" and "About your application process" |
+| GovTech | Greenhouse feed `govtech` | the same jobs appear on Careers@Gov under `/jobs/greenhouse/<n>`, so those links are skipped there |
+| Employer feeds | Greenhouse, Ashby, SmartRecruiters, Amazon | Binance, OKX, Airwallex, Cloudflare and others; see "Employer and recruiter sites" |
+
+- **Timers stop in a background tab.** After five minutes hidden, Chrome runs a
+  page's timers once a minute, and a reader left running in a tab that is not
+  in front crawls. Sleep through a Web Worker instead: a worker's timers are
+  not slowed. Every runner on every site does this now.
+- **List pages want real clicks.** Fetching JobStreet's result pages from a
+  script was refused with 429 on the third page at four seconds apart. Clicking
+  the page's own Next link, in the tab or in a same-site frame, is not.
+- **JobStreet stops a fast read.** Adverts were fetched one every 9 seconds, then
+  6.5. After about 400 the site began answering with Cloudflare's "Just a
+  moment" check, in bursts, and kept doing so at one every 15 seconds. The read
+  was stopped at 458 of 753. The check is not worked around, and opening the
+  same adverts another way after it has appeared is working around it. The
+  owner reloaded the site to clear it, and the other 294 were then read at one
+  every 15 seconds without a single refusal. So: read JobStreet at one every 15
+  seconds from the start (about 75 minutes for 300), stop on two refusals in a
+  row, and ask the owner to clear the check.
+- **LinkedIn shows 1,000 results a search and no more.** "Cyber security" filled
+  all 40 pages. "IT audit", "identity access management", "data protection
+  officer", "DevSecOps" and "threat intelligence" each reached adverts the first
+  search never showed; "information security", "SOC analyst", "penetration
+  tester", "GRC" and "cloud security" added almost nothing. A search is stopped
+  after three pages in a row with fewer than two new security titles.
+- **Check the copy of the capture script on each site.** LinkedIn still held the
+  script from the Thailand hunt, patched in place, without the rule that
+  Singapore has no states; 61 rows came back marked "SA". Paste the current
+  script on every site at the start of a hunt, and after merging confirm no
+  Singapore row has a state.
+- Singapore's clearance categories are in the dictionary as Cat 1 and Cat 2.
+- **Stop a search when it runs dry.** JobStreet answers "security consultant"
+  with thousands of results sorted by relevance. Walk a search until three
+  pages in a row bring fewer than three new security titles, then move on.
+- **The title gate needs a second rule for guards.** "Security Officer",
+  "Security Systems Engineer" (CCTV) and airport security pass any gate that
+  looks for the word "security". A title is read when it names the field
+  (cyber, information, cloud, application … security) or when it has none of
+  the guarding words.
+- `it risk` matches "Cred**it risk**". Write `\bit risk`.
+- **Citizenship rules belong to a country** (`in` in the dictionary). "Singapore
+  Citizenship is required" was first counted as Australian citizenship, because
+  the rule for "citizenship is required" dated from when Australia was the only
+  country. Singapore has two: citizens only, and citizen or PR.
+- A title can carry the rule: "Security Engineer (Singaporean Only)". From
+  harness 8 a title that talks about credentials or citizenship is kept as a
+  line.
+
+Not used in Singapore:
+
+- **MyCareersFuture**: its terms say no part of the site may be "stored in a
+  retrieval system" without written permission.
+- **Indeed** (`sg.indeed.com`): after the owner cleared the human check, the
+  results page carried a card no visitor can see, with a made-up id, that
+  exists to catch automated readers. Eight adverts had been read by then and
+  are kept; nothing more was read, and the trap was not worked around.
+- **Jora Singapore** has closed.
+- **Careers@Gov in a frame**: the site forbids framing, so adverts are fetched
+  one at a time instead.
+- **Workday sites** (DBS, Singtel, UOB, PayPal, CrowdStrike) answered 429 to a
+  single request each.
+
 Not used: **WorkVenture**, whose site notice does not permit extracting or
 compiling its listings, and **Jooble**, whose terms forbid any automated process
 from accessing or copying the site. A cleared human check does not change that.
@@ -270,6 +369,26 @@ stop at the first advert already in the file:
 
 On the first run of this, twelve of twelve SEEK adverts and six of eight
 LinkedIn adverts were new — a far better hit rate than any deep page.
+
+What the second run (2026-12-27, two days after the first) added to that:
+
+- **A return visit only adds.** Rows already held are never re-read, so an
+  advert that has since been taken down stays in the dataset as it was read.
+- **Jora cannot be checked by id.** It gives the same job a new id each time it
+  re-lists it: none of 348 date-sorted adverts matched a held id, and about
+  three in four were jobs already held. Read the result cards' title and
+  company (`.job-card`, `.job-company`), match those against held rows, and
+  open only what is left. Search with `&st=date&a=3d`; the advert is
+  `#job-description-container`, with `h1`, `.company` and `.location`.
+- **LinkedIn's "past 3 days" is one pool.** Every keyword returned the same
+  adverts, so one search paged to the end (`&sortBy=DD&f_TPR=r259200&start=N`)
+  is enough. Set `phk_country` before capturing: it is shared by every country
+  read on that site.
+- **Lists of ids come back as an array of short strings**, not through the
+  clipboard, which the owner may be using. Only captured rows need the
+  clipboard, and each paste is checked for length before it is trusted.
+- JobsDB, JobThai, JobTopGun and the NSW board held nothing new that was
+  security work. Indeed showed its human check and was left for the owner.
 
 ## Reading titles before opening adverts
 
@@ -427,6 +546,26 @@ Always split long lines with `pieces()` in `harness.js`; never drop them.
 
 Indeed's newer page keeps the description in `.react-native-html-content`; the
 older one uses `#jobDescriptionText`.
+
+## The Insights view
+
+Nothing is written by hand for it. `src/lib/insights.ts` counts, at build time,
+who each advert says may apply and which adverts are for people starting out;
+`insightsParts` in `src/lib/view.ts` puts those counts, and the ones the other
+views already use, into sentences. A finding the counts cannot support is left
+out. So after a hunt there is nothing to update: build, and the view says what
+the new data says.
+
+Two things keep it true when a country is added:
+
+- Give every citizenship rule in `patterns.manual.json` a `kind`: `citizen`
+  (citizens only), `resident` (citizen or permanent resident) or `rights`
+  (work rights the applicant already holds). The view groups by kind and never
+  by a rule's name. A clearance always counts as a bar.
+- Give it `in`, the countries the rule makes sense in.
+
+"No rule stated" means only that: the advert does not rule anyone out in
+writing. The view says so beside the number, and must keep saying so.
 
 ## What is published
 

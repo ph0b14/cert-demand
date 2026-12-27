@@ -199,7 +199,7 @@ export function roleStats(country: string, roleId: string): RoleStats {
           .map(([id, c]) => ({ id, n: c }))
           .sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName)),
       }))
-      .sort((a, b) => b.n - a.n),
+      .sort(byBody),
     states: tally(rows, (p) => (p.state ? [p.state] : [])).map((t) => ({
       state: t.key,
       n: t.n,
@@ -398,6 +398,22 @@ export function certStats(country: string): CertStat[] {
   return [...m.values()].sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName))
 }
 
+/**
+ * The order of issuing bodies. First by how many adverts name at least one of
+ * the body's certifications, which is what the bar shows. Bodies level on that
+ * are split by their mentions in total: one advert naming four GIAC
+ * certifications and CISSP puts GIAC first. Then by how many different
+ * certifications, then by name, so the order never depends on which advert
+ * happened to be read first.
+ */
+function byBody(
+  a: { vendor: string; n: number; certs: { n: number }[] },
+  b: { vendor: string; n: number; certs: { n: number }[] },
+) {
+  const total = (v: { certs: { n: number }[] }) => v.certs.reduce((t, c) => t + c.n, 0)
+  return b.n - a.n || total(b) - total(a) || b.certs.length - a.certs.length || a.vendor.localeCompare(b.vendor)
+}
+
 /** Issuing bodies ranked by how many postings name at least one of their certs. */
 export function vendorStats(country: string) {
   const rows = postings(country)
@@ -418,7 +434,7 @@ export function vendorStats(country: string) {
   for (const c of byCert.values()) m.get(c.vendor)?.certs.push(c)
   return [...m.values()]
     .map((v) => ({ ...v, certs: v.certs.sort(byDemand((id) => certVendor(id, country), roadmapLevel, certName)) }))
-    .sort((a, b) => b.n - a.n)
+    .sort(byBody)
 }
 
 export const FMT = {

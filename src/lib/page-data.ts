@@ -28,6 +28,7 @@ import {
   clearanceLabel,
   residencyLabel,
 } from './demand'
+import { countryInsights } from './insights'
 import { TIERS, tierFor } from '../tiers'
 import { ROADMAP_SITE, ADD_COUNTRY_URL } from '../site'
 import roadmap from '../../data/roadmap-certs.json'
@@ -47,6 +48,9 @@ const SOURCE: Record<string, string> = {
   jobthai: 'JobThai',
   jobtopgun: 'JobTopGun',
   jobbkk: 'JobBKK',
+  jobstreet: 'JobStreet',
+  careersgov: 'Careers@Gov',
+  jobnet: 'JobNet',
 }
 /** A role's name where there is room for a word or two: the bar of roles on a phone. */
 const SHORT: Record<string, string> = {
@@ -117,6 +121,7 @@ function compute() {
     }
     const src = new Map<string, number>()
     for (const p of rows) src.set(SOURCE[p.source] ?? p.source, (src.get(SOURCE[p.source] ?? p.source) ?? 0) + 1)
+    const ins = countryInsights(c.id)
     const fw = new Map<string, number>()
     for (const p of rows) for (const f of p.frameworks) fw.set(frameworkLabel(f), (fw.get(frameworkLabel(f)) ?? 0) + 1)
     return {
@@ -151,6 +156,13 @@ function compute() {
           roles: x.roles.map((r) => [roleIdx.get(r.role), r.n]),
         })),
         vendors: vendorStats(c.id).map((v) => [v.vendor, v.n, v.certs.map((x) => ci(x.id))]),
+        // What the Insights view is written from: who may apply, and who is starting out.
+        ins: {
+          bars: ins.bars,
+          byRole: ins.byRole,
+          openCerts: ins.openCerts.map(([id, n]) => [ci(id), n]),
+          junior: ins.junior,
+        },
         // One entry per counted ad that names a certification: [role, [certs]].
         ads: rows.filter((p) => p.certs.length).map((p) => [roleIdx.get(p.role), p.certs.map(ci)]),
       },
