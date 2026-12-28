@@ -313,6 +313,9 @@ export function countrySummary(country: string) {
     sources: [...new Set(rows.map((p) => p.source))],
     firstCapture: rows.map((p) => p.capturedAt).sort()[0] ?? null,
     lastCapture: rows.map((p) => p.capturedAt).sort().at(-1) ?? null,
+    /** The newest day this country was swept. Counts every advert read that day, so a sweep
+     *  that found only repeats of jobs already held still moves it. */
+    lastSweep: allPostings(country).map((p) => p.capturedAt).sort().at(-1) ?? null,
     roles: ROLES.map((r) => ({ role: r, n: rows.filter((p) => p.role === r.id).length })).sort(
       (a, b) => b.n - a.n,
     ),

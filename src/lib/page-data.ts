@@ -134,6 +134,8 @@ function compute() {
         // Time zones that place a visitor in this country, for choosing where to open.
         zones: (c.zones ?? []) as string[],
         n: sum.n,
+        // The newest day ads were collected here: this country's "updated" date.
+        updated: sum.lastSweep,
       },
       detail: {
         demonym: c.demonym,
@@ -145,6 +147,7 @@ function compute() {
         withResidency: sum.withResidency,
         first: sum.firstCapture,
         last: sum.lastCapture,
+        updated: sum.lastSweep,
         sources: [...src].sort((a, b) => b[1] - a[1]),
         states: sum.states.map((s) => [s.state, s.n]),
         frameworks: [...fw].sort((a, b) => b[1] - a[1]),

@@ -105,6 +105,7 @@ const description = 'Which security certifications employers ask for, by role an
             <div>
               <h1 class="ui-title dm-q" id="dm-q"></h1>
               <p class="dm-line" id="dm-line"></p>
+              <p class="ui-quiet dm-updated" id="dm-updated"></p>
             </div>
             <dl class="ui-stats dm-stats" id="dm-stats"></dl>
           </div>
@@ -170,7 +171,7 @@ const description = 'Which security certifications employers ask for, by role an
   <script>
     import {
       D, esc, num, pct, countryOf, roleById, axisMax, isThin, held, toggleHeld, coverage, vendorMap, topRole,
-      arrowKeys, dateRange, ICON, flagTag, place, certRows, certAbout, miniBars, roleSections, mineParts, roleOptions, bodyTags, insightsParts,
+      arrowKeys, dateRange, fmtDate, ICON, flagTag, place, certRows, certAbout, miniBars, roleSections, mineParts, roleOptions, bodyTags, insightsParts,
     } from '../lib/view'
     import { phone, makeSheet, placeLens, toast } from '../lib/ui'
 
@@ -322,6 +323,8 @@ const description = 'Which security certifications employers ask for, by role an
           : 'Add what you hold to see where you stand.'
       }
       $('#dm-line').innerHTML = line
+      // When this country's ads were last collected. Each country is swept on its own days.
+      $('#dm-updated').textContent = c.updated ? `Updated ${fmtDate(c.updated)}` : ''
       $('#dm-stats').innerHTML = stats.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}<small>${esc(s)}</small></dd></div>`).join('')
     }
 
@@ -332,9 +335,9 @@ const description = 'Which security certifications employers ask for, by role an
       el.innerHTML = `${flagTag(c.id) || ICON.globe}<span>${esc(c.label)}</span>${ICON.updown}`
       el.setAttribute('aria-label', `Country: ${c.label}. Change country`)
     }
-    const countryList = (): { id: string; label: string; n: number }[] =>
+    const countryList = (): { id: string; label: string; n: number; updated: string | null }[] =>
       D.countries
-        .map((c: any) => ({ id: c.id, label: c.label, n: c.n }))
+        .map((c: any) => ({ id: c.id, label: c.label, n: c.n, updated: c.updated ?? null }))
         .sort((a: { label: string }, b: { label: string }) => a.label.localeCompare(b.label))
     function cpickBody() {
       const all = countryList()
@@ -344,7 +347,7 @@ const description = 'Which security certifications employers ask for, by role an
       $('#dm-cpick').classList.toggle('ui-modal--tall', long)
       const q = long ? $<HTMLInputElement>('#dm-cpick-q').value.trim().toLowerCase() : ''
       const row = (c: (typeof all)[number]) =>
-        `<button type="button" class="ui-item" role="option" aria-selected="${c.id === st.country}" data-country-opt="${esc(c.id)}">${ICON.tick}<span>${flagTag(c.id)}${esc(c.label)}</span><small>${num(c.n)} ads</small></button>`
+        `<button type="button" class="ui-item" role="option" aria-selected="${c.id === st.country}" data-country-opt="${esc(c.id)}">${ICON.tick}<span>${flagTag(c.id)}${esc(c.label)}</span><small><span>${num(c.n)} ads</span>${c.updated ? `<span class="dm-cdate">${fmtDate(c.updated).replace(/ \d{4}$/, '')}</span>` : ''}</small></button>`
       const lately = long && !q ? recent().filter((id) => id !== st.country).map((id) => all.find((c) => c.id === id)!).filter(Boolean).slice(0, 3) : []
       const list = all.filter((c) => !q || c.label.toLowerCase().includes(q) || c.id === q)
       $('#dm-cpick-body').innerHTML =

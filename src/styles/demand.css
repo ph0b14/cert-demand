@@ -796,6 +796,17 @@
 .dm-line {
   display: none;
 }
+/* In the country list: the day each country was last updated, after its count. */
+.dm-cdate::before {
+  content: ' · ';
+}
+/* When this country's ads were last collected. */
+.dm-updated {
+  margin: 14px 0 0;
+}
+.dm-updated:empty {
+  display: none;
+}
 
 /* ---------- view switch (tablet) and the role bar (anything narrower than the sidebar layout) ---------- */
 .dm-switch,
@@ -1011,6 +1022,18 @@
     margin: 10px 0 0;
     font-size: 0.9375rem;
     line-height: 1.55;
+  }
+  .dm-updated {
+    margin-top: 6px;
+  }
+  /* A phone's menu is narrow: the date goes under the count so the country's name is never cut. */
+  #dm-cpick .ui-item small {
+    display: grid;
+    justify-items: end;
+    line-height: 1.3;
+  }
+  .dm-cdate::before {
+    content: none;
   }
   .dm-line b {
     color: var(--ui-head);
