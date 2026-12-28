@@ -804,7 +804,7 @@
       "level": 40,
       "fullName": "CyberWarFare Labs Certified Digital Forensics Analyst",
       "domain": "forensics",
-      "status": "announced"
+      "status": "active"
     },
     {
       "id": "cwl-cedp",
@@ -1002,7 +1002,7 @@
       "level": 32,
       "fullName": "CyberWarFare Labs Offensive C2 Analyst",
       "domain": "pentest",
-      "status": "announced"
+      "status": "active"
     },
     {
       "id": "cwl-oco-ai",
