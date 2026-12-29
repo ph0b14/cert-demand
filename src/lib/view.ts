@@ -6,6 +6,7 @@
  * come from the shared kit in ./ui.
  */
 import { toast } from './ui'
+import { LEVELS } from './level'
 
 /**
  * What every country shares: roles, the certification catalogue, the list of
@@ -276,10 +277,50 @@ export function bodyTags(list: [number, number][], body: string, open?: Set<stri
   )
 }
 /** The four supporting sections of a role, as { title, lead, body }. */
-export function roleSections(c: any, roleId: string, o: { allBodies?: boolean; openBodies?: Set<string> } = {}) {
+export function roleSections(
+  c: any,
+  roleId: string,
+  o: { allBodies?: boolean; openBodies?: Set<string>; payAds?: number } = {},
+) {
   const r = c.roles[roleId]
   if (!r) return []
-  const out: { id: string; title: string; lead: string; body: string }[] = []
+  /** `main` marks a section drawn in the wide column, under the certifications. */
+  const out: { id: string; title: string; lead: string; body: string; main?: boolean }[] = []
+  const lv: number[] | undefined = c.ins.levels.roles[roleId]
+  if (lv)
+    out.push({
+      id: 'level',
+      main: true,
+      title: 'Level',
+      lead: `${pct(lv[2] + lv[3], r.n)} senior or above`,
+      body:
+        levelOne(lv, c.ins.levels.all, c.inName ?? c.label) +
+        `<p class="ui-quiet dm-fine">Read from the job title alone. A title that names no level, or a spread of levels, counts as mid; any title with manager, head, director or chief counts as management.</p>`,
+    })
+  const P = c.ins.pay
+  const pr = P?.roles[roleId]
+  const payAds = o.payAds ?? 5
+  if (pr && pr.n >= payAds) {
+    // The role as a whole, then each level with enough of its own ads, highest first.
+    const perLevel = (pr.levels as any[])
+      .map((x, i) => (x && x.n >= Math.min(payAds, 3) ? { l: LEVELS[i].label as string, ...x } : null))
+      .filter(Boolean)
+      .sort((x: any, y: any) => y.mid - x.mid) as PayRow[]
+    out.push({
+      id: 'pay',
+      main: true,
+      title: 'Advertised pay',
+      lead: `${money(pr.lo, P.symbol)}${pr.hi > pr.lo ? `–${money(pr.hi, P.symbol).slice(P.symbol.length)}` : ''}`,
+      body:
+        (o.payAds !== undefined
+          ? `<p class="ui-note dm-ins__thin"><strong>Preview only.</strong> The usual minimum of 5 ads is switched off here.</p>`
+          : '') +
+        payRanges([{ l: 'All levels', ...pr }, ...(perLevel.length > 1 ? perLevel : [])], P.symbol, { lead: true, what: 'Level' }) +
+        `<p class="ui-quiet dm-fine">${num(pr.n)} of this role's ${num(r.n)} ads (${pct(pr.n, r.n)}) state ${
+          P.period === 'year' ? 'a yearly salary' : 'a monthly salary'
+        }; the rest give no figure. Each figure is as the ad words it, so what it includes (a bonus, allowances, superannuation) varies.</p>`,
+    })
+  }
   if (r.bodies.length) {
     const list = (o.allBodies ? r.bodies : r.bodies.slice(0, 5)).map(([v, n, cs]: any) => ({
       l: v,
@@ -409,6 +450,158 @@ export function roleOptions(c: any, q: string, current: string | null) {
   )
 }
 
+/* ---------- the two charts in Insights: level split, advertised pay ---------- */
+const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
+const goRole = (l: string, go?: string) =>
+  go ? `<button type="button" class="ui-plain" data-go-role="${go}">${esc(l)}</button>` : esc(l)
+
+/**
+ * One bar per row, cut into the share of that row's ads at each level, junior
+ * to management. A share is printed inside its piece when the piece is wide
+ * enough; every share is in the piece's tooltip and in the table underneath.
+ */
+export function levelBars(rows: { l: string; go?: string; xs: number[] }[]) {
+  const said = (xs: number[]) => LEVELS.map((l, i) => `${l.label} ${pct(xs[i], total(xs))}`).join(', ')
+  return `<div class="dm-chart"><ul class="dm-lv__key">${LEVELS.map((l, i) => `<li><i data-l="${i}"></i>${l.label}</li>`).join('')}</ul>
+    <ul class="ui-mini dm-lv">${rows
+      .map((r) => {
+        const n = total(r.xs)
+        return `<li>
+          <span class="ui-l">${goRole(r.l, r.go)}</span>
+          <span class="ui-v ui-num"><small>${num(n)} ${n === 1 ? 'ad' : 'ads'}</small></span>
+          <span class="dm-lv__bar" role="img" aria-label="${esc(said(r.xs))}">${r.xs
+            .map((x, i) =>
+              x
+                ? `<i data-l="${i}" style="flex-grow:${x}" title="${LEVELS[i].label}: ${pct(x, n)} (${num(x)} of ${num(n)} ads)">${
+                    x / n >= 0.1 ? `<b>${pct(x, n)}</b>` : ''
+                  }</i>`
+                : '',
+            )
+            .join('')}</span>
+        </li>`
+      })
+      .join('')}</ul>
+    <details class="dm-nums">
+      <summary>Show the numbers</summary>
+      <div class="dm-nums__wrap"><table>
+        <thead><tr><th scope="col">Role</th>${LEVELS.map((l) => `<th scope="col">${l.label}</th>`).join('')}<th scope="col">Ads</th></tr></thead>
+        <tbody>${rows
+          .map(
+            (r) =>
+              `<tr><th scope="row">${esc(r.l)}</th>${r.xs.map((x) => `<td>${pct(x, total(r.xs))}</td>`).join('')}<td>${num(total(r.xs))}</td></tr>`,
+          )
+          .join('')}</tbody>
+      </table></div>
+    </details></div>`
+}
+
+/** One role's own split with every share printed, and the country's split under it to compare with. */
+export function levelOne(xs: number[], all: number[], where: string) {
+  const n = total(xs)
+  const bar = (v: number[]) => {
+    const t = total(v)
+    return `<span class="dm-lv__bar" role="img" aria-label="${esc(LEVELS.map((l, i) => `${l.label} ${pct(v[i], t)}`).join(', '))}">${v
+      .map((x, i) =>
+        x
+          ? `<i data-l="${i}" style="flex-grow:${x}" title="${LEVELS[i].label}: ${pct(x, t)} (${num(x)} of ${num(t)} ads)">${x / t >= 0.1 ? `<b>${pct(x, t)}</b>` : ''}</i>`
+          : '',
+      )
+      .join('')}</span>`
+  }
+  return `<div class="dm-chart"><ul class="dm-lv__key dm-lv__vals">${LEVELS.map(
+    (l, i) => `<li><i data-l="${i}"></i><span>${l.label}</span><b class="ui-num">${pct(xs[i], n)}</b><small class="ui-num">${num(xs[i])}</small></li>`,
+  ).join('')}</ul>
+    <ul class="ui-mini dm-lv">
+      <li><span class="ui-l">This role</span><span class="ui-v ui-num"><small>${num(n)} ${n === 1 ? 'ad' : 'ads'}</small></span>${bar(xs)}</li>
+      <li><span class="ui-l">All ads in ${esc(where)}</span><span class="ui-v ui-num"><small>${num(total(all))} ads</small></span>${bar(all)}</li>
+    </ul></div>`
+}
+
+/** "A$120k", "S$6.5k": an amount short enough to sit on an axis. */
+export const money = (v: number, symbol: string) =>
+  symbol + (v >= 1000 ? `${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k` : String(Math.round(v)))
+/** Round axis values that cover lo to hi in about five steps. */
+function axisTicks(lo: number, hi: number) {
+  const raw = (hi - lo || hi || 1) / 5
+  const pow = 10 ** Math.floor(Math.log10(raw))
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((x) => x >= raw)!
+  const out: number[] = []
+  for (let v = Math.floor(lo / step) * step; v < hi + step; v += step) out.push(v)
+  return out
+}
+export interface PayRow {
+  l: string
+  go?: string
+  n: number
+  min: number
+  max: number
+  lo: number
+  hi: number
+  mid: number
+}
+/**
+ * Advertised pay, one row per role on a shared axis, highest first. The thick
+ * bar is the typical range (the middle low to the middle high of the role's
+ * ads), the thin line runs from the lowest figure to the highest, and the mark
+ * is the middle of the ads' midpoints.
+ */
+export function payRanges(rows: PayRow[], symbol: string, o: { lead?: boolean; key?: boolean; what?: string } = {}) {
+  // The scale is set by the typical ranges, which are what the chart compares. A lone advert far above or
+  // below them would squeeze every bar into a corner, so a line may run off the scale: it fades at that end,
+  // and its real ends are in the table.
+  const tLo = Math.min(...rows.map((r) => Math.min(r.lo, r.mid)))
+  const tHi = Math.max(...rows.map((r) => Math.max(r.hi, r.mid)))
+  const reach = tHi - tLo || tHi || 1
+  const t = axisTicks(
+    Math.max(Math.min(...rows.map((r) => r.min)), tLo - reach * 0.5, 0),
+    Math.min(Math.max(...rows.map((r) => r.max)), tHi + reach),
+  )
+  const a = t[0]
+  const z = t[t.length - 1]
+  const at = (v: number) => Math.min(100, Math.max(0, ((v - a) / (z - a)) * 100))
+  const m = (v: number) => money(v, symbol)
+  const range = (lo: number, hi: number) => (m(lo) === m(hi) ? m(lo) : `${m(lo)}–${m(hi).slice(symbol.length)}`)
+  const cut = rows.some((r) => r.min < a || r.max > z)
+  return `<div class="dm-chart">${
+    o.key === false
+      ? ''
+      : `<ul class="dm-pay__key">
+      <li><i class="dm-pay__typ"></i>Typical range</li>
+      <li><i class="dm-pay__ext"></i>Lowest to highest</li>
+      <li><i class="dm-pay__mid"></i>Middle</li>
+    </ul>`
+  }
+    <ul class="ui-mini dm-pay${o.lead ? ' dm-pay--lead' : ''}">${rows
+      .map(
+        (r) => `<li>
+          <span class="ui-l">${goRole(r.l, r.go)}</span>
+          <span class="ui-v ui-num">${range(r.lo, r.hi)}<small>${num(r.n)} ${r.n === 1 ? 'ad' : 'ads'}</small></span>
+          <span class="dm-pay__track" style="--steps:${t.length - 1}" role="img" aria-label="${esc(
+            `Typical range ${range(r.lo, r.hi)}, middle ${m(r.mid)}, lowest ${m(r.min)}, highest ${m(r.max)}`,
+          )}" title="${esc(`Typical ${range(r.lo, r.hi)} · middle ${m(r.mid)} · lowest ${m(r.min)} · highest ${m(r.max)}`)}">
+            <i class="dm-pay__ext${r.min < a ? ' is-cut-l' : ''}${r.max > z ? ' is-cut-r' : ''}" style="left:${at(r.min).toFixed(2)}%;width:${(at(r.max) - at(r.min)).toFixed(2)}%"></i>
+            <i class="dm-pay__typ" style="left:${at(r.lo).toFixed(2)}%;width:${(at(r.hi) - at(r.lo)).toFixed(2)}%"></i>
+            <i class="dm-pay__mid" style="left:${at(r.mid).toFixed(2)}%"></i>
+          </span>
+        </li>`,
+      )
+      .join('')}</ul>
+    <div class="dm-pay__axis" aria-hidden="true"><div>${t.map((v) => `<span style="left:${at(v).toFixed(2)}%">${m(v)}</span>`).join('')}</div></div>
+    ${cut ? '<p class="ui-quiet dm-fine dm-pay__cut">A line that fades out runs past the scale. Its ends are in the numbers.</p>' : ''}
+    <details class="dm-nums">
+      <summary>Show the numbers</summary>
+      <div class="dm-nums__wrap"><table>
+        <thead><tr><th scope="col">${esc(o.what ?? 'Role')}</th><th scope="col">Ads</th><th scope="col">Lowest</th><th scope="col">Typical</th><th scope="col">Middle</th><th scope="col">Highest</th></tr></thead>
+        <tbody>${rows
+          .map(
+            (r) =>
+              `<tr><th scope="row">${esc(r.l)}</th><td>${num(r.n)}</td><td>${m(r.min)}</td><td>${range(r.lo, r.hi)}</td><td>${m(r.mid)}</td><td>${m(r.max)}</td></tr>`,
+          )
+          .join('')}</tbody>
+      </table></div>
+    </details></div>`
+}
+
 /* ---------- insights: sentences written from the counts ---------- */
 const andList = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 /** "about one ad in four", for a share that is easier to picture as a fraction. */
@@ -434,7 +627,10 @@ const BAR_LABEL: [string, string][] = [
  * that the counts cannot support is left out, not padded. Nothing is written
  * per country, so the view keeps up with the data by itself.
  */
-export function insightsParts(c: any) {
+export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number } = {}) {
+  /** A role's pay is drawn from this many ads or more, and the chart needs this many such roles. */
+  const payAds = opts.payAds ?? 5
+  const payRoles = opts.payRoles ?? 3
   const N: number = c.n
   const ins = c.ins
   const b = (s: unknown) => `<b>${esc(s)}</b>`
@@ -472,6 +668,49 @@ export function insightsParts(c: any) {
         ` ${pct(c.withCert, N)} of ads name at least one certification, so ${pct(N - c.withCert, N)} name none.</p>`,
     })
   }
+  const lv: number[] = ins.levels.all
+  const upOf = (id: string) => {
+    const xs: number[] = ins.levels.roles[id] ?? [0, 0, 0, 0]
+    return xs[2] + xs[3]
+  }
+  if (N) {
+    // Leadership is management by definition, so it is left out of the comparison between roles.
+    const by = big.filter((r) => r.id !== 'leadership').sort((x, y) => upOf(y.id) / y.n - upOf(x.id) / x.n)
+    const hi = by[0]
+    const lo = by[by.length - 1]
+    items.push({
+      title: `${pct(lv[2] + lv[3], N)} of ads are senior or management`,
+      body:
+        `<p>${b(pct(lv[2], N))} of ads are titled senior, lead or principal and ${b(pct(lv[3], N))} manager, head or director. ` +
+        `${pct(lv[0], N)} are for people starting out. The other ${pct(lv[1], N)} name no level, or a spread of levels, and are counted as mid.` +
+        (by.length >= 2
+          ? ` ${esc(hi.label)} ads sit highest (${pct(upOf(hi.id), hi.n)} senior or management) and ${esc(lo.label)} lowest (${pct(upOf(lo.id), lo.n)}).`
+          : '') +
+        `</p>${by.length >= 2 ? roleChips([hi, lo]) : ''}`,
+    })
+  }
+  if (ins.pay) {
+    const P = ins.pay
+    const paid = roles
+      .filter((r) => (P.roles[r.id]?.n ?? 0) >= payAds)
+      .map((r) => ({ ...r, pay: P.roles[r.id] }))
+      .sort((x, y) => y.pay.mid - x.pay.mid)
+    const stated = (Object.values(P.roles) as any[]).reduce((t2, r) => t2 + r.n, 0)
+    if (paid.length >= payRoles) {
+      const hi = paid[0]
+      const lo = paid[paid.length - 1]
+      const per = P.period === 'year' ? 'a year' : 'a month'
+      const span = (x: any) =>
+        x.pay.hi > x.pay.lo ? `${money(x.pay.lo, P.symbol)} to ${money(x.pay.hi, P.symbol)}` : money(x.pay.lo, P.symbol)
+      items.push({
+        title: `${hi.label} ads advertise the highest pay`,
+        body:
+          `<p>Only ${b(pct(stated, N))} of ads print a salary (${num(stated)} of ${num(N)}). Among roles with ${payAds} or more of those, ` +
+          `${esc(hi.label)} is highest, typically ${b(span(hi))} ${per}, and ${esc(lo.label)} lowest at ${span(lo)}.</p>` +
+          roleChips([hi, lo]),
+      })
+    }
+  }
   const early = c.certs.filter((x: any) => tierIndex(x.i) >= 0 && tierIndex(x.i) <= 1).slice(0, 3)
   const j = ins.junior
   if (early.length || j.n) {
@@ -484,9 +723,9 @@ export function insightsParts(c: any) {
           ? `At ${andList(tiers)} level the ads name ${andList(early.map((x: any) => `${esc(name(x))} (${pct(x.n, N)})`))} most. `
           : '') +
         (j.n
-          ? `${b(num(j.n))} ${j.n === 1 ? 'ad is' : 'ads are'} titled for graduates, interns or juniors (${pct(j.n, N)})` +
+          ? `${b(num(j.n))} ${j.n === 1 ? 'ad is' : 'ads are'} titled for graduates, interns, juniors or level 1 staff (${pct(j.n, N)})` +
             (j.roles.length ? `, mostly ${andList(j.roles.slice(0, 2).map(([id]: [string]) => esc(roleById(id).label)))}.` : '.')
-          : 'No ad read is titled for graduates, interns or juniors.') +
+          : 'No ad read is titled for graduates, interns, juniors or level 1 staff.') +
         '</p>',
     })
   }
@@ -566,7 +805,7 @@ export function insightsParts(c: any) {
         (early.length ? `; at ${String(D.tiers[0].label).toLowerCase()} or ${String(D.tiers[1].label).toLowerCase()} level it is ${esc(name(early[0]))}` : '') +
         '.',
     )
-  if (j.n) todo.push(`${num(j.n)} graduate, intern or junior ${j.n === 1 ? 'ad' : 'ads'}${j.hard ? `, ${num(j.hard)} of them closed by a citizenship or clearance rule` : ', none with a citizenship or clearance rule'}.`)
+  if (j.n) todo.push(`${num(j.n)} graduate, intern, junior or level 1 ${j.n === 1 ? 'ad' : 'ads'}${j.hard ? `, ${num(j.hard)} of them closed by a citizenship or clearance rule` : ', none with a citizenship or clearance rule'}.`)
   const abroad =
     lead +
     (bars.length > 1 ? miniBars(bars, N, 1) : '') +
@@ -576,13 +815,85 @@ export function insightsParts(c: any) {
     `<p class="ui-note dm-ins__note"><strong>No rule stated is not an offer to sponsor.</strong> It means the ad does not rule you out in writing. Visas and sponsorship are not in the ads: check them with the employer and the country's immigration authority.</p>`
 
   /* ---- the lists behind it ---- */
-  const sections: { title: string; lead: string; body: string }[] = []
+  /** `main` marks a chart that compares every role: drawn across the full width, under both columns. */
+  const sections: { title: string; lead: string; body: string; main?: boolean }[] = []
   if (roles.length)
     sections.push({
       title: 'Roles with the most ads',
       lead: `${roles[0].label}, ${pct(roles[0].n, N)}`,
       body: miniBars(roles.slice(0, 6).map((r) => ({ l: r.label, n: r.n, go: r.id })), N),
     })
+  if (N) {
+    const rows = [{ l: 'All ads', xs: lv }, ...big.map((r) => ({ l: r.label, go: r.id, xs: ins.levels.roles[r.id] as number[] }))]
+    sections.push({
+      title: 'Level by role',
+      main: true,
+      lead: `${pct(lv[2] + lv[3], N)} senior or above`,
+      body:
+        levelBars(rows) +
+        `<p class="ui-quiet dm-fine">Read from the job title alone. A title that names no level, or a spread of levels, counts as mid; any title with manager, head, director or chief counts as management.${
+          rows.length > 1 ? ' Roles with 25 or more ads; every role has its own split on its page.' : ''
+        }</p>`,
+    })
+    const blocks = LEVELS.map((l, i) => {
+      const n = lv[i]
+      const lc = ins.levelCerts[i]
+      if (!n) return ''
+      return `<div class="dm-lvc">
+          <p class="dm-ins__lbl"><b>${l.label}</b> ${num(n)} ${n === 1 ? 'ad' : 'ads'}, ${pct(lc.withCert, n)} name a certification${
+            isThin(n) ? ' <span class="ui-tag ui-tag--warn">small sample</span>' : ''
+          }</p>
+          ${
+            lc.certs.length
+              ? `<div class="dm-ins__tags">${lc.certs
+                  .slice(0, 4)
+                  .map(([i2, k]: [number, number]) => `<span class="ui-tag ui-tag--mono">${esc(D.certs[i2].name)} <b>${pct(k, n)}</b></span>`)
+                  .join('')}</div>`
+              : ''
+          }
+        </div>`
+    }).join('')
+    const lead4 = ins.levelCerts[2]?.certs[0] ?? ins.levelCerts[1]?.certs[0]
+    sections.push({
+      title: 'Certifications by level',
+      lead: lead4 ? `${D.certs[lead4[0]].name} for ${ins.levelCerts[2]?.certs[0] ? 'senior' : 'mid'}` : '',
+      body: blocks + '<p class="ui-quiet dm-fine">The certifications named most in ads at each level, as a share of that level\'s ads.</p>',
+    })
+  }
+  if (ins.pay) {
+    const P = ins.pay
+    const stated = (Object.values(P.roles) as any[]).reduce((t2, r) => t2 + r.n, 0)
+    const rows: PayRow[] = roles
+      .filter((r) => (P.roles[r.id]?.n ?? 0) >= payAds)
+      .map((r) => ({ l: r.label, go: r.id, ...P.roles[r.id] }))
+      .sort((x, y) => y.mid - x.mid)
+    const byLevel = (P.levels as any[])
+      .map((x, i) => (x && x.n >= payAds ? { l: LEVELS[i].label as string, ...x } : null))
+      .filter(Boolean)
+      .sort((x: any, y: any) => y.mid - x.mid) as PayRow[]
+    if (rows.length >= payRoles)
+      sections.push({
+        title: 'Advertised pay by role',
+        main: true,
+        lead: `${rows[0].l}, ${money(rows[0].mid, P.symbol)}`,
+        body:
+          (opts.payAds !== undefined
+            ? `<p class="ui-note dm-ins__thin"><strong>Preview only.</strong> The usual minimum of 5 ads a role is switched off here, so most rows are one or two ads.</p>`
+            : '') +
+          payRanges(rows, P.symbol) +
+          (byLevel.length > 1 ? `<p class="dm-ins__lbl dm-pay__lbl">By level, all roles together</p>${payRanges(byLevel, P.symbol, { key: false, what: 'Level' })}` : '') +
+          `<p class="ui-quiet dm-fine">${num(stated)} of the ${num(N)} ads (${pct(stated, N)}) state ${
+            P.period === 'year' ? 'a yearly salary' : 'a monthly salary'
+          }; the rest give no figure. Roles with ${payAds} or more such ads, highest middle first. Each figure is as the ad words it, so what it includes (a bonus, allowances, superannuation) varies.${
+            P.other ? ` ${num(P.other)} ${P.other === 1 ? 'ad quotes' : 'ads quote'} pay for another period (by the day or the hour, mostly) and ${P.other === 1 ? 'is' : 'are'} left out.` : ''
+          }</p>` +
+          // Contract work is quoted by the day: worth its own line once there is enough of it.
+          (P.day && P.day.n >= payAds
+            ? `<p class="dm-ins__lbl dm-pay__lbl">Contract day rates</p>
+               <p class="dm-pay__day"><b>${money(P.day.lo, P.symbol)}${P.day.hi > P.day.lo ? ` to ${money(P.day.hi, P.symbol)}` : ''}</b> a day is typical across the ${num(P.day.n)} ads that quote one, from ${money(P.day.min, P.symbol)} at the lowest to ${money(P.day.max, P.symbol)} at the highest.</p>`
+            : ''),
+      })
+  }
   if (top.length)
     sections.push({
       title: `Top ${top.length === 5 ? 'five' : top.length} certifications`,

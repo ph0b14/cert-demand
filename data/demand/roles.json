@@ -200,6 +200,7 @@
         "scanNote": "Every title on these result pages was read and judged before any advert was opened. The spread is what sets the plausible size of the real pool."
       },
       "areas": "states",
+      "pay": { "period": "year", "symbol": "A$", "min": 30000, "max": 800000, "not": "USD|US\\$|CA\\$|CAD|NZD|NZ\\$|SGD|GBP|EUR|[£€]" },
       "frameworkNote": "Essential Eight, the ISM, the PSPF and the SOCI Act are Australian instruments with no overseas equivalent."
     },
     {
@@ -216,6 +217,7 @@
     },
     {
       "id": "sg",
+      "pay": { "period": "month", "symbol": "S$", "min": 1500, "max": 60000, "not": "USD|US\\$|AUD|A\\$|MYR|\\bRM ?\\d|GBP|EUR|[£€]" },
       "label": "Singapore",
       "demonym": "Singaporean",
       "zones": ["Asia/Singapore"],
@@ -256,6 +258,7 @@
     },
     {
       "id": "th",
+      "pay": { "period": "month", "symbol": "฿", "min": 9000, "max": 600000, "not": "USD|US\\$|SGD|GBP|EUR|[£€$]" },
       "label": "Thailand",
       "demonym": "Thai",
       "zones": ["Asia/Bangkok"],

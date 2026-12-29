@@ -133,7 +133,9 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "grc-analyst"
+    "role": "grc-analyst",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-140454",
@@ -164,7 +166,9 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-141392",
@@ -191,7 +195,9 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "pentest-role"
+    "role": "pentest-role",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-141443",
@@ -239,7 +245,9 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "leadership"
+    "role": "leadership",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-141737",
@@ -258,7 +266,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-137204",
@@ -277,7 +287,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "pentest-role"
+    "role": "pentest-role",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-140548",
@@ -305,7 +317,9 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "leadership"
+    "role": "leadership",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "jobnet-135433",
@@ -327,7 +341,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "redteam"
+    "role": "redteam",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "li-4501411932",
@@ -372,9 +388,9 @@
     "title": "Security Operations Center Analyst Level 1",
     "employer": "Linux Lab",
     "state": "Yangon",
-    "bodyChars": 2335,
-    "capturedAt": "2026-12-27",
-    "harness": 7,
+    "bodyChars": 2342,
+    "capturedAt": "2026-12-29",
+    "harness": 9,
     "certs": [
       "btl1",
       "comptia-cysa-plus",
@@ -390,7 +406,8 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "soc-role"
+    "role": "soc-role",
+    "salary": null
   },
   {
     "id": "li-4488851667",
@@ -482,7 +499,9 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "soc-role"
+    "role": "soc-role",
+    "salary": "Negotiable",
+    "payChecked": "2026-12-29"
   },
   {
     "id": "careers-ritz-senior-cyber-security-specialist",

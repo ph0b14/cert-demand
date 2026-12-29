@@ -176,6 +176,9 @@ const description = 'Which security certifications employers ask for, by role an
     import { phone, makeSheet, placeLens, toast } from '../lib/ui'
 
     const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!
+    // While developing only: ?preview=pay draws the pay chart from however few ads state pay, to check its design.
+    const PAY_PREVIEW =
+      import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'pay' ? { payAds: 1, payRoles: 1 } : {}
     const $$ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)]
     const FAM: Record<string, string> = { offensive: 'Offensive', defensive: 'Defensive', platform: 'Platform', grc: 'GRC', specialist: 'Specialist' }
 
@@ -297,7 +300,7 @@ const description = 'Which security certifications employers ask for, by role an
         line = `<b>${num(c.n)}</b> ads. <b>${c.certs.length}</b> certifications named.`
       } else if (st.view === 'insights') {
         // The same counts as the other views, read for what they add up to.
-        const p = insightsParts(c)
+        const p = insightsParts(c, PAY_PREVIEW)
         $('#dm-q').innerHTML = `What security job ads in ${place(c)} tell you`
         stats = [
           ['Ads read', num(c.n), `${num(c.employers)} employers`],
@@ -484,8 +487,10 @@ const description = 'Which security certifications employers ask for, by role an
              ${r.generic ? `<span class="ui-quiet">${r.generic} more ads ask for a certification without naming one.</span>` : ''}
            </div>`
         : `<p class="dm-none"><b>None of the ${r.n} ads names a certification.</b>${r.generic ? ` ${r.generic} ask for one without saying which.` : ''}</p>`
-      return `<div class="dm-col"><section class="ui-card dm-card">${head('Certifications named', isThin(r.n))}${list}</section></div>
-        <div class="dm-col">${roleSections(c, st.role, { allBodies: st.allBodies, openBodies: st.openBodies }).map(sec).join('')}</div>`
+      const secs = roleSections(c, st.role, { allBodies: st.allBodies, openBodies: st.openBodies, ...(PAY_PREVIEW.payAds ? { payAds: PAY_PREVIEW.payAds } : {}) })
+      // The charts go under the certifications, where there is room to draw them; the short lists stay at the side.
+      return `<div class="dm-col"><section class="ui-card dm-card">${head('Certifications named', isThin(r.n))}${list}</section>${secs.filter((x) => x.main).map(sec).join('')}</div>
+        <div class="dm-col">${secs.filter((x) => !x.main).map(sec).join('')}</div>`
     }
 
     function viewAll() {
@@ -562,7 +567,7 @@ const description = 'Which security certifications employers ask for, by role an
     /** What the counts add up to: findings on the left, the lists behind them on the right. */
     function viewInsights() {
       const c = C()
-      const p = insightsParts(c)
+      const p = insightsParts(c, PAY_PREVIEW)
       return `<div class="dm-col">
           <section class="ui-card dm-card">
             ${head('What the ads say', isThin(c.n))}
@@ -574,7 +579,11 @@ const description = 'Which security certifications employers ask for, by role an
             <div class="dm-ins__abroad">${p.abroad}</div>
           </section>
         </div>
-        <div class="dm-col">${p.sections.map(sec).join('')}</div>`
+        <div class="dm-col">${p.sections.filter((x) => !x.main).map(sec).join('')}</div>
+        ${
+          // The charts that compare every role run the full width, under both columns.
+          p.sections.some((x) => x.main) ? `<div class="dm-col dm-col--full">${p.sections.filter((x) => x.main).map(sec).join('')}</div>` : ''
+        }`
     }
 
     function render(keepFocus?: string) {

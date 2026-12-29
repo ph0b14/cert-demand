@@ -894,6 +894,9 @@
   gap: 14px;
   min-width: 0;
 }
+.dm-col--full {
+  grid-column: 1 / -1;
+}
 .dm-card {
   padding: 22px 22px 18px;
 }
@@ -1258,5 +1261,362 @@
 @media (max-width: 759px) {
   .dm-ins__pairs > div {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- insights: level split (one cut bar per role) ---------- */
+/*
+ * Four steps of one colour, weakest for junior and strongest for management,
+ * mixed from the bar colour and the card so the order reads the same in light
+ * and dark. Text inside a piece takes whichever ink passes on that step.
+ */
+.dm-lv,
+.dm-lv__key {
+  --lv-0: color-mix(in srgb, var(--ui-bar) 20%, var(--box-color));
+  --lv-1: color-mix(in srgb, var(--ui-bar) 44%, var(--box-color));
+  --lv-2: color-mix(in srgb, var(--ui-bar) 70%, var(--box-color));
+  --lv-3: var(--ui-bar);
+  --lv-ink: #111317;
+  --lv-ink-3: #fff;
+}
+html[data-theme='dark'] :is(.dm-lv, .dm-lv__key) {
+  /* On a dark card the weakest step needs more colour to stay apart from the card. */
+  --lv-0: color-mix(in srgb, var(--ui-bar) 30%, var(--box-color));
+  --lv-1: color-mix(in srgb, var(--ui-bar) 50%, var(--box-color));
+  --lv-2: color-mix(in srgb, var(--ui-bar) 72%, var(--box-color));
+  --lv-ink: #f2f3f5;
+  --lv-ink-3: #061018;
+}
+.dm-lv__key,
+.dm-pay__key {
+  list-style: none;
+  margin: 4px 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.8125rem;
+  color: var(--ui-text);
+}
+.dm-lv__key li,
+.dm-pay__key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dm-lv__key i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.dm-lv [data-l='0'],
+.dm-lv__key [data-l='0'] {
+  background: var(--lv-0);
+}
+.dm-lv [data-l='1'],
+.dm-lv__key [data-l='1'] {
+  background: var(--lv-1);
+}
+.dm-lv [data-l='2'],
+.dm-lv__key [data-l='2'] {
+  background: var(--lv-2);
+}
+.dm-lv [data-l='3'],
+.dm-lv__key [data-l='3'] {
+  background: var(--lv-3);
+}
+.dm-lv .dm-lv__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dm-lv__bar > i {
+  flex: 1 1 0;
+  min-width: 3px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-style: normal;
+}
+.dm-lv__bar b {
+  font: 600 0.6875rem/1 var(--lg-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--lv-ink);
+}
+.dm-lv__bar [data-l='3'] b {
+  color: var(--lv-ink-3);
+}
+/* The first row is the whole country: set a little apart from the roles. */
+.dm-lv > li:first-child:not(:only-child) {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.dm-fine {
+  margin: 14px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.dm-nums {
+  margin-top: 12px;
+}
+.dm-nums > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ui-acc);
+  cursor: pointer;
+  list-style: none;
+}
+.dm-nums > summary::-webkit-details-marker {
+  display: none;
+}
+.dm-nums[open] > summary {
+  color: var(--ui-faint);
+}
+.dm-nums__wrap {
+  overflow-x: auto;
+  margin-top: 4px;
+}
+.dm-nums table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.dm-nums :is(th, td) {
+  padding: 7px 8px;
+  text-align: right;
+  white-space: nowrap;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-head);
+}
+.dm-nums thead th {
+  border-top: 0;
+  font-weight: 600;
+  color: var(--ui-faint);
+}
+.dm-nums :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+  font-weight: 400;
+}
+
+/* ---------- insights: certifications by level ---------- */
+.dm-lvc + .dm-lvc {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ui-line);
+}
+.dm-lvc .dm-ins__lbl {
+  margin: 0;
+  font-weight: 400;
+}
+.dm-lvc .dm-ins__lbl b {
+  margin-right: 6px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ui-head);
+}
+.dm-lvc .ui-tag--warn {
+  margin-left: 6px;
+  padding: 2px 8px;
+}
+.dm-lvc .dm-ins__tags {
+  margin-top: 8px;
+}
+
+/* ---------- insights: advertised pay (a range per role on one axis) ---------- */
+.dm-pay .dm-pay__track {
+  grid-column: 1 / -1;
+  position: relative;
+  display: block;
+  height: 18px;
+  /* A faint line at every axis value, so a bar can be read against the scale under the list. */
+  background-image: linear-gradient(to right, var(--ui-track) 1px, transparent 1px);
+  background-size: calc(100% / var(--steps)) 100%;
+  box-shadow: inset -1px 0 0 var(--ui-track);
+}
+.dm-pay__track > i {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.dm-pay__ext {
+  height: 2px;
+  min-width: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--ui-bar) 55%, var(--box-color));
+}
+.dm-pay__typ {
+  height: 10px;
+  min-width: 4px;
+  border-radius: 4px;
+  background: var(--ui-bar);
+}
+.dm-pay__mid {
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ui-head);
+  box-shadow: 0 0 0 1.5px var(--box-color);
+}
+.dm-pay__key i {
+  position: static;
+  flex: none;
+  transform: none;
+  box-shadow: none;
+  margin: 0;
+}
+.dm-pay__key .dm-pay__typ {
+  width: 18px;
+}
+.dm-pay__key .dm-pay__ext {
+  width: 18px;
+}
+.dm-pay__key .dm-pay__mid {
+  height: 12px;
+}
+.dm-pay__axis {
+  margin-top: 8px;
+}
+.dm-pay__axis > div {
+  position: relative;
+  height: 18px;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-faint);
+}
+.dm-pay__axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dm-pay__axis span:first-child {
+  transform: none;
+}
+.dm-pay__axis span:last-child {
+  transform: translateX(-100%);
+}
+
+/* A role's own split: the key carries each share and its count. */
+.dm-lv__vals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+.dm-lv__vals li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+}
+.dm-lv__vals span {
+  color: var(--ui-head);
+}
+.dm-lv__vals b {
+  font-weight: 600;
+  color: var(--ui-head);
+}
+.dm-lv__vals small {
+  min-width: 3em;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--ui-faint);
+}
+.dm-pay--lead > li:first-child:not(:only-child) {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.dm-pay__lbl {
+  margin: 22px 0 10px;
+}
+
+/*
+ * A chart knows the width it was given. With room (the wide column on a
+ * desktop) each row runs across: name, bar, figure. Every bar then starts and
+ * ends at the same place, so rows can be compared down the page and the pay
+ * axis lines up under them.
+ */
+.dm-chart {
+  container-type: inline-size;
+}
+@container (min-width: 540px) {
+  .dm-lv > li,
+  .dm-pay > li {
+    grid-template-columns: 30% minmax(0, 1fr) 4.75rem;
+    gap: 0 14px;
+    align-items: center;
+  }
+  .dm-pay > li {
+    grid-template-columns: 30% minmax(0, 1fr) 10.5rem;
+  }
+  .dm-lv .dm-lv__bar,
+  .dm-pay .dm-pay__track {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .dm-lv .ui-v,
+  .dm-pay .ui-v {
+    grid-column: 3;
+    text-align: right;
+  }
+  .dm-pay__axis {
+    padding: 0 calc(10.5rem + 14px) 0 calc(30% + 14px);
+  }
+  .dm-lv__vals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .dm-lv__vals li {
+    display: inline-flex;
+    gap: 7px;
+  }
+  .dm-lv__vals small {
+    min-width: 0;
+  }
+  .dm-lv {
+    gap: 10px;
+  }
+}
+
+/* A pay line that runs past the scale fades out at that end. */
+.dm-pay__ext.is-cut-r {
+  background: linear-gradient(to right, color-mix(in srgb, var(--ui-bar) 55%, var(--box-color)) 60%, transparent);
+}
+.dm-pay__ext.is-cut-l {
+  background: linear-gradient(to left, color-mix(in srgb, var(--ui-bar) 55%, var(--box-color)) 60%, transparent);
+}
+.dm-pay__ext.is-cut-l.is-cut-r {
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--ui-bar) 55%, var(--box-color)) 30% 70%, transparent);
+}
+.dm-pay__cut {
+  margin-top: 6px;
+}
+
+.dm-pay__day {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ui-text);
+}
+.dm-pay__day b {
+  font-weight: 600;
+  color: var(--ui-head);
+}
+/* In the middle column the pay scale is short: every other figure is enough. */
+@container (min-width: 540px) and (max-width: 860px) {
+  .dm-pay__axis span:nth-child(even) {
+    display: none;
   }
 }

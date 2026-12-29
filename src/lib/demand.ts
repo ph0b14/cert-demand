@@ -24,7 +24,10 @@ export interface Posting {
   location: string
   state: string | null
   workType: string | null
+  /** The pay line as the advert words it: a figure, "Competitive", or null when it prints none. */
   salary: string | null
+  /** The day the advert was last read for its pay line. Absent on a row never read for it. */
+  payChecked?: string
   postedAgo: string | null
   bodyChars: number | null
   /** Collected, then judged not to be security-practitioner work. Kept in

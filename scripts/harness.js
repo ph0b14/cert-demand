@@ -86,7 +86,11 @@
   // Singapore is one city: there is no region to record, and no pattern that
   // could mistake a word for one.
   const STATE = country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : STATE_AU
-  const loc = seek
+  // A reader that fetched the advert instead of opening it passes the place
+  // in `loc`: the page on screen is then a list of results, not the advert.
+  const loc = given.loc !== undefined
+    ? given.loc
+    : seek
     ? document.querySelector('[data-automation="job-detail-location"]')?.innerText || ''
     : jobnet
       ? (ld.match(/"addressRegion"\s*:\s*"([^"]*)"/) || [])[1] || ''
@@ -96,7 +100,7 @@
     text.slice(0, 400).match(STATE) ||
     // The place is in the page's heading, outside the advert's own text. Not
     // for Australia: its state codes (SA, WA, NT, ACT) are ordinary words.
-    (country !== 'au' && (document.body.innerText || '').slice(0, 1500).match(STATE)) || [null])[0]
+    (country !== 'au' && given.loc === undefined && (document.body.innerText || '').slice(0, 1500).match(STATE)) || [null])[0]
   if (state && /^nay ?pyi ?taw$|^naypyidaw$/i.test(state)) state = 'Nay Pyi Taw'
   // LinkedIn's heading writes the place as "Sydney, New South Wales, Australia"
   // or "Sydney, NSW", outside the advert's text. Only a state that follows a
@@ -188,10 +192,21 @@
     employer: given.employer || employer,
     state: given.state || state,
     bodyChars: text.length,
+    // The pay the advert prints in its own heading, as worded, or null. Read
+    // here so a hunt records it on the first visit (harness 9); adverts read
+    // before that were revisited once with scripts/pay-runner.js.
+    salary:
+      ('salary' in given
+        ? given.salary
+        : seek
+          ? (document.querySelector('[data-automation="job-detail-salary"]')?.innerText || '').replace(/\s+/g, ' ').trim()
+          : '') || null,
     sentences: kept,
     capturedAt: new Date().toISOString().slice(0, 10),
-    harness: 8,
+    harness: 9,
   }
+  // The pay line was looked for on this visit, whether or not the advert prints one.
+  if (seek || 'salary' in given) row.payChecked = row.capturedAt
 
   /*
    * Two ways out. When scripts/demand-receiver.mjs is running and its token

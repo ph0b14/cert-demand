@@ -165,6 +165,9 @@ function compute() {
           byRole: ins.byRole,
           openCerts: ins.openCerts.map(([id, n]) => [ci(id), n]),
           junior: ins.junior,
+          levels: ins.levels,
+          levelCerts: ins.levelCerts.map((l) => ({ withCert: l.withCert, certs: l.certs.map(([id, n]) => [ci(id), n]) })),
+          pay: ins.pay,
         },
         // One entry per counted ad that names a certification: [role, [certs]].
         ads: rows.filter((p) => p.certs.length).map((p) => [roleIdx.get(p.role), p.certs.map(ci)]),

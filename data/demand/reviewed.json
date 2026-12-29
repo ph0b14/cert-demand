@@ -916,6 +916,46 @@
     "jobstreet-96309824": {
       "keep": false,
       "why": "security products company; not clearly information security"
+    },
+    "li-4505535530": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "jora-515f7c45475bb60bf988db3b0c67af4e": {
+      "keep": false,
+      "why": "police audio and video forensics unit, not information security"
+    },
+    "jobstreet-96685543": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4505049458": {
+      "keep": false,
+      "why": "data centre physical security"
+    },
+    "li-4505065374": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "jobsdb-96687004": {
+      "keep": false,
+      "why": "product manager for a distributor; sells security products, does not practise security"
+    },
+    "seek-96663630": {
+      "keep": false,
+      "why": "alliance and partner management; security is the product line"
+    },
+    "jora-3dec3725f9f7ccc5928f6a5314f05db7": {
+      "keep": false,
+      "why": "network architect; security is one item in a list of technologies"
+    },
+    "careers-gov-17094115": {
+      "keep": true,
+      "why": "data security governance and IM8 compliance at the statistics department; asks for ISO 27001 experience"
+    },
+    "li-4505505023": {
+      "keep": false,
+      "why": "piecework for an expert network, paid by the hour; not a security job"
     }
   },
   "sameJob": {

@@ -574,3 +574,94 @@ into git. The scripts work on `data/private/<country>/postings.json`, which is
 ignored, and every save rewrites `data/demand/<country>/postings.json` without
 the text. `npm run validate` fails if any gets in. The private copy exists only
 on this machine: back it up, because a rescan needs it.
+
+## Level and pay
+
+**Level** needs no collecting. `levelOf` in `src/lib/level.ts` reads it from the
+job title at build time: junior (graduate, intern, junior, level 1), senior
+(senior, lead, principal, staff), management (manager, head, director, chief,
+vice president) and mid for a title that names no level or a spread of them.
+It is literal on purpose: a project manager counts as management, and an AVP,
+which is a bank grade, counts as senior. Change the rule there and every
+country follows.
+
+**Pay** is the line an advert prints in its heading, stored as worded in
+`salary` ("$120k - $140k + super", "Negotiable"), with `payChecked` for the day
+it was read. Nothing is estimated and nothing is taken from the advert's body.
+`payOf` turns the line into figures only when it can: a range or one amount,
+in the period the country quotes pay in. That period, the currency sign and
+the bounds for a figure with no period beside it are the country's `pay` rule
+in `data/demand/roles.json`; a country with no rule shows no pay. Day and
+hourly rates are read but kept out of the salary charts.
+
+- From harness 9 the capture script records `salary` on SEEK, JobStreet and
+  JobsDB as it reads. On other sites pass it in `window.__phk.salary`.
+- Adverts read before that were revisited once, on 2026-12-29, with
+  `scripts/pay-runner.js` and stored with `node scripts/demand-pay.mjs
+  <country> <results.json>`. The runner reads one line per advert at the
+  site's pace and stops on two refusals.
+- One job listed on several boards uses another copy's figure when the counted
+  copy prints none (`copyPay` in `src/lib/insights.ts`). So read the
+  duplicates too: most of Jora's pay comes from copies of SEEK and LinkedIn
+  jobs.
+- A role's pay is shown once five of its adverts state a salary, and the
+  comparison between roles once three roles have that many.
+
+Where the pay line is, and what happened on the first pass:
+
+| board | where | notes |
+|---|---|---|
+| SEEK, JobStreet, JobsDB | `[data-automation="job-detail-salary"]` in the page source | SEEK: 129 of 334 live adverts printed a line, about 70 of them a salary figure and 30 a day or hourly rate. JobStreet 107 of 645, JobsDB 19 of 147. Advertisers also use the box for slogans, and one put a link in it |
+| Jora | one of the `.badge` labels under the title | 146 of 986; a page that answers 410 still shows it. Jora rewrites every figure as "$x - $y a year", so a day rate can arrive as "$800 - $950 a year": the country's bounds drop it |
+| JobThai | `#job-salary`, filled in after the page loads | open each advert in a same-site frame and read it there |
+| JobBKK | after `เงินเดือน (บาท) :` in the page text | the site blocks Web Workers, so its reader keeps time with a plain timer |
+| JobTopGun | `Salary: …` in the page's description tag | readable without a browser |
+| JobNet | `.salary-no-link` | all nine said "Negotiable" |
+| Indeed | the "Job details" block: "Pay information not provided" or the figure | one advert at a time in the tab. After 42 it sent the tab to a sign-in page marked as bot detection; reading stopped there and was not resumed |
+| I work for NSW | — | showed a human check; not read |
+| LinkedIn, Careers@Gov, employer feeds | — | not read for pay: they rarely print it |
+
+Result of the first pass (2026-12-29), counted jobs with a salary figure:
+Australia 123 of 1,264, Singapore 95 of 1,362, Thailand 50 of 385, Myanmar none
+(every JobNet advert says "Negotiable"). All readers ran at the pace above for
+about three hours with no refusal except Indeed's.
+
+## The third run (2026-12-29): what a return visit looks like now
+
+Two days after the second run, every board was sorted by date and walked back
+to what was already held. Counted adverts went from 1,264 to 1,361 in
+Australia, 1,362 to 1,408 in Singapore and 385 to 396 in Thailand; Myanmar
+stayed at 14.
+
+- **SEEK, JobStreet, JobsDB** share one reader, `scripts/scan-seek.js`, stored
+  on each site as `phk_scan` beside the capture script. `__list(3)` walks
+  `/<words>-jobs?sortmode=ListedDate` with the page's Next link until a page is
+  nearly all older than three days; `__cands()` returns the titles that pass
+  the gate; `__read(ids)` reads each advert from its page source, lays its
+  markup out off screen and hands it to the capture script with the place and
+  the pay line. "cyber security" found almost everything: "information
+  security", "penetration tester", "SOC analyst", "IT audit" and "identity
+  access management" added three titles between the three sites.
+- **Jora**: 478 cards in three days, 168 past the gate, 88 of those already
+  held by title and employer's first word, 77 read. Its result pages are full
+  page loads, so each page turn is a click from outside. Jora glues a "Hybrid"
+  badge to some titles: strip it after merging.
+- **LinkedIn**: one search per country (`keywords=cyber security`,
+  `sortBy=DD&f_TPR=r259200`) with the stored walker `phk_liw`. Australia 79
+  read (23 of them turned out to be held: `phk_li_seen` does not know the
+  adverts read before the walker existed), Singapore 45, Thailand 18, Myanmar
+  one, already held.
+- **Careers@Gov** keeps its own `phk_rows` as the record of what is held, so
+  do not clear it there: its reader skips whatever is in it. Three new.
+- **Nothing new that is security work**: JobTopGun (titles are in the page's
+  ItemList block), JobThai and JobBKK.
+- **Not reached**: JobNet answered 522 all day; Indeed was left alone after
+  the previous day's bot-detection page; I work for NSW shows a human check;
+  APSJobs is closed until 4 January.
+- Moving rows out uses the clipboard both ways (the capture script in, the
+  rows out). Save what is on it first and put it back after each use.
+- Nine titles were dropped on reading (a lawyer, a police audio-visual unit,
+  two physical security posts, two expert-network piecework listings, a
+  distributor's product manager, an alliances director, a network architect)
+  and one rescued (a data security officer the guard rule had dropped). All
+  are in `reviewed.json` with the reason.
