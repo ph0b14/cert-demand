@@ -251,6 +251,31 @@
       "note": "Singapore is the largest market read so far. Counted here: LinkedIn, JobStreet, the government's Careers@Gov board, GovTech's own feed and employers' hiring feeds. MyCareersFuture and Indeed are not used. Government and defence adverts are the ones that say “Singaporeans only”."
     },
     {
+      "id": "my",
+      "pay": { "period": "month", "symbol": "RM", "min": 1500, "max": 80000, "not": "USD|US\\$|SGD|S\\$|AUD|GBP|EUR|[£€]" },
+      "label": "Malaysia",
+      "demonym": "Malaysian",
+      "zones": ["Asia/Kuala_Lumpur", "Asia/Kuching"],
+      "status": "live",
+      "board": {
+        "label": "JobStreet “cyber security”",
+        "listed": 976,
+        "on": "2026-12-30",
+        "note": "Keyword search total on my.jobstreet.com. Most results are not security practice, so every title is judged before an advert is read.",
+        "scans": [
+          {
+            "page": "JobStreet, every result of 10 role searches",
+            "titles": 1527,
+            "practitioner": 310
+          }
+        ],
+        "scanNote": "Every title was judged before any advert was opened, and JobStreet was read at one advert every 15 seconds. LinkedIn Malaysia was walked for “cyber security” and 10 further role searches until they stopped returning new titles; 445 adverts were read there."
+      },
+      "areas": "states",
+      "frameworkNote": "BNM RMiT is Bank Negara Malaysia’s Risk Management in Technology policy for financial institutions; PDPA here is Malaysia’s Personal Data Protection Act 2010; the Cyber Security Act 2024 is the law covering national critical information infrastructure.",
+      "note": "Counted here: LinkedIn and JobStreet. Indeed, Foundit and Maukerja are not used, because their terms rule out automated reading. Most adverts are in Kuala Lumpur and Selangor, and seven say they are open to Malaysian citizens only."
+    },
+    {
       "id": "us",
       "label": "United States",
       "demonym": "American",

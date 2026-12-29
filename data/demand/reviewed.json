@@ -956,6 +956,146 @@
     "li-4505505023": {
       "keep": false,
       "why": "piecework for an expert network, paid by the hour; not a security job"
+    },
+    "jobstreet-96499403": {
+      "keep": false,
+      "why": "\"Securities\" here is finance"
+    },
+    "jobstreet-96530638": {
+      "keep": false,
+      "why": "physical security of a data centre property and its guards"
+    },
+    "jobstreet-96609709": {
+      "keep": false,
+      "why": "security guard"
+    },
+    "jobstreet-96257985": {
+      "keep": false,
+      "why": "fire panel, locks, cameras and door hardware at a factory; physical security"
+    },
+    "jobstreet-96249874": {
+      "keep": false,
+      "why": "door hardware, CCTV and security officers at a factory; physical security"
+    },
+    "jobstreet-96659362": {
+      "keep": false,
+      "why": "CCTV, access control and alarm systems at a factory; physical security"
+    },
+    "jobstreet-96560609": {
+      "keep": false,
+      "why": "guard deployment, surveillance and site inspections; physical security"
+    },
+    "jobstreet-96322865": {
+      "keep": false,
+      "why": "in-house guard post; asks for armed forces or police experience"
+    },
+    "jobstreet-94277157": {
+      "keep": false,
+      "why": "hotel safety and security"
+    },
+    "jobstreet-96500401": {
+      "keep": false,
+      "why": "CCTV and visitor access at a property; physical security"
+    },
+    "jobstreet-96674464": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "jobstreet-96396634": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "jobstreet-96516295": {
+      "keep": false,
+      "why": "guarding at a shopping mall"
+    },
+    "jobstreet-96407671": {
+      "keep": false,
+      "why": "warehouse security and loss prevention"
+    },
+    "jobstreet-95243042": {
+      "keep": false,
+      "why": "cyber insurance broking and business development, not security practice"
+    },
+    "li-4385043679": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4491811623": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "jobstreet-96200459": {
+      "keep": false,
+      "why": "sells military radios through US defence funding programmes; not information security"
+    },
+    "jobstreet-96483133": {
+      "keep": false,
+      "why": "market research on the cybersecurity industry, not security practice"
+    },
+    "li-4478121130": {
+      "keep": false,
+      "why": "market research on the cybersecurity industry, not security practice"
+    },
+    "li-4501673037": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "jobstreet-96378989": {
+      "keep": false,
+      "why": "product manager for a distributor; sells security products, does not practise security"
+    },
+    "jobstreet-96253169": {
+      "keep": false,
+      "why": "product owner for identity-verification products, not security practice"
+    },
+    "li-4498148423": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "li-4480017134": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "li-4503662118": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4471752050": {
+      "keep": false,
+      "why": "legal and company-secretarial executive; data protection is one duty among many"
+    },
+    "jobstreet-96631367": {
+      "keep": false,
+      "why": "backup and recovery engineering; \"data protection\" here means backups"
+    },
+    "li-4485802979": {
+      "keep": false,
+      "why": "corporate security intelligence: country risk and falsified medicines, not cyber"
+    },
+    "li-4505887040": {
+      "keep": false,
+      "why": "one notice covering many openings across software, QA and project roles; not a single security job"
+    },
+    "jobstreet-96243361": {
+      "keep": true,
+      "why": "security monitoring and alert analysis; deploys SIEM, WAF, PAM and NDR"
+    },
+    "jobstreet-96361240": {
+      "keep": true,
+      "why": "writes detection rules and SIEM content in the Cyber Fusion Centre"
+    },
+    "li-4432966966": {
+      "keep": true,
+      "why": "assures information and cyber security and technology risk; asks for CISSP, CISM, CISA or CRISC"
+    },
+    "jobstreet-96628262": {
+      "keep": true,
+      "why": "penetration testing intern at a security testing firm; the title is misspelt"
+    },
+    "li-4488122983": {
+      "keep": false,
+      "why": "access control, visitor management and video systems; physical security systems"
     }
   },
   "sameJob": {

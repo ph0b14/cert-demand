@@ -2892,7 +2892,8 @@
       "cisco-ccnp",
       "ms-az-104",
       "pmi-pmp",
-      "redhat-rhcsa"
+      "redhat-rhcsa",
+      "vmware-vcp"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -3075,7 +3076,8 @@
       "comptia-network-plus",
       "itil4-foundation",
       "cisco-ccna",
-      "fortinet-nse"
+      "fortinet-nse",
+      "juniper-jncia"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -13313,7 +13315,8 @@
     "certs": [
       "isc2-cissp",
       "cisco-ccna",
-      "cisco-ccnp"
+      "cisco-ccnp",
+      "vmware-vcp"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -14562,7 +14565,7 @@
     "url": "https://www.linkedin.com/jobs/view/4445091005/",
     "title": "Associate Director - Cyber Security",
     "employer": "Makro PRO",
-    "state": "Bangkok",
+    "state": null,
     "bodyChars": 3005,
     "capturedAt": "2026-12-29",
     "harness": 9,
@@ -15519,7 +15522,7 @@
     "url": "https://www.linkedin.com/jobs/view/4445090603/",
     "title": "GRC Specialist (ISO27001)",
     "employer": "Makro PRO",
-    "state": "Bangkok",
+    "state": null,
     "bodyChars": 4643,
     "capturedAt": "2026-12-29",
     "harness": 9,
@@ -27541,7 +27544,7 @@
     "url": "https://www.linkedin.com/jobs/view/4489809118/",
     "title": "Information Systems Security Officer (ISSO) -31142",
     "employer": "Mission Technologies, a division of HII",
-    "state": "Bangkok",
+    "state": null,
     "bodyChars": 9460,
     "capturedAt": "2026-12-29",
     "harness": 9,

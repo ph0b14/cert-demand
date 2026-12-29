@@ -325,6 +325,65 @@ The same job is often on four boards under an English name, a Thai name and a
 trading name (Makro PRO / CP Axtra / Lotus's). `classify-roles.mjs` matches on
 shared text; pairs it cannot see go in `sameJob` in `reviewed.json`.
 
+### Malaysia
+
+First hunt 2026-12-30: 755 adverts read, 579 counted. Two sources: JobStreet
+(`my.jobstreet.com`, 310 read) and LinkedIn (`geoId=106808692`, 445 read).
+
+**Sites not read, and why.** Read each board's terms and robots file before the
+first advert. On 2026-12-30:
+
+- **Indeed** (`malaysia.indeed.com`): the terms forbid any automated system
+  ("bots, scrapers, spiders, AI or Agentic AI") without written permission, and
+  its bot detection stopped a read in Australia the day before. Not used in any
+  country from here on.
+- **Foundit**: the terms forbid robots and "intelligent agents" navigating or
+  searching the site.
+- **Maukerja**: the terms forbid scraping or systematic extraction without
+  written consent, and the robots file bars this reader by name.
+- **JobStreet**: the robots file disallows `*/job/` for all agents. It is read
+  the way Singapore's was: in the site owner's signed-in browser, one advert
+  every 15 seconds, stopping on two refusals in a row. Say so in the report.
+
+**What Malaysia needed that the others did not.**
+
+- **States and towns.** `areas: "states"`. Adverts name a town more often than
+  a state, so the capture script maps towns to their state (`MY_TOWN` in
+  `scripts/harness.js`): Petaling Jaya, Cyberjaya and Bangi are Selangor;
+  Bangsar, Cheras and KL Eco City are Kuala Lumpur; Bayan Lepas is Penang. Add
+  a town when one turns up unplaced; "Malaysia" alone and "Malaysia (Remote)"
+  stay unplaced, which is correct.
+- **On LinkedIn the place comes from the advert's own result card.** The top
+  of a results page is the list, not the advert, so reading the place from the
+  page gave every advert the first card's town. The walker now passes the
+  card's text as `loc` and keeps every card's text in `phk_li_loc`. This flaw
+  also put wrong states on 47 Australian adverts captured on 29 December;
+  they were corrected from their cards on 30 December (11 are remote and now
+  carry no state).
+- **Citizenship.** Two rules, both `in: my`: Malaysian citizens only, and
+  citizen or permanent resident. Seven counted adverts state the first. The
+  capture script (harness 10) now also keeps lines about locals only, work
+  permits, visas and sponsorship; a 30-advert re-read with it found no rule
+  the first read had missed.
+- **Frameworks.** BNM RMiT (Bank Negara's Risk Management in Technology
+  policy) and the Cyber Security Act 2024 / NACSA / NCII are in the
+  dictionary. "PDPA" in a Malaysian advert is Malaysia's Act of 2010.
+- **Certifications found here first**: CyberSecurity Malaysia's Global ACE
+  scheme (CSOC and CPT), NCSP, CCAK, CQRM, CHPS, RHCSS, CFCS, JNCIA, VCP,
+  PMI-ACP, Open FAIR, CAIP and SANS SSAP. Left uncounted because the advert's
+  wording matches no certification that exists: "CrowdStrike Certified
+  Incident Responder (CCIR)", "GWAB" and "CCSM".
+- **Pay.** Monthly, in RM; the rule drops figures in other currencies (a few
+  JobStreet adverts for Malaysian jobs quote SGD) and anything under RM 1,500,
+  which is an intern allowance. Two adverts write thousands with a dot
+  ("RM 4.000") and are not read as pay. Only JobStreet prints pay, so only
+  Security Engineer and SOC Analyst have enough figures for a chart, and the
+  Insights page shows no role comparison yet.
+- **Titles.** "Security" in a Malaysian title is very often guarding: 14 of
+  the 31 titles dropped after reading the advert were guards, CCTV or site
+  security. "Securities Operations" is finance. Four real security jobs were
+  rescued from the gate, one of them a misspelt "Penetrating Testing Intern".
+
 ## After every hunt
 
 1. **Read every counted title**, by role. The title gate keeps out most of what

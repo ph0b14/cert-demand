@@ -35,7 +35,9 @@
   const given = window.__phk || {}
   // Which country is being collected. It only chooses the place names to look
   // for; set localStorage.phk_country to 'mm' or 'th' on sites both share.
-  const country = localStorage.getItem('phk_country') || (jobsdb ? 'th' : jobnet ? 'mm' : jobstreet ? 'sg' : 'au')
+  const country =
+    localStorage.getItem('phk_country') ||
+    (jobsdb ? 'th' : jobnet ? 'mm' : jobstreet ? (host.startsWith('my.') ? 'my' : 'sg') : 'au')
 
   const body =
     (given.body && document.querySelector(given.body)) ||
@@ -85,7 +87,28 @@
     /\b(Yangon|Mandalay|Nay ?Pyi ?Taw|Naypyidaw|Bago|Mawlamyine|Taunggyi|Pathein|Monywa|Myitkyina|Sittwe|Magway|Lashio|Thanlyin|Pyin Oo Lwin|Myawaddy|Dawei|Hpa-?An)\b/i
   // Singapore is one city: there is no region to record, and no pattern that
   // could mistake a word for one.
-  const STATE = country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : STATE_AU
+  // Malaysia's states and federal territories, and the towns adverts name
+  // instead of them. A town is recorded as its state (see MY_TOWN below).
+  const STATE_MY =
+    /\b(Kuala Lumpur|Selangor|Penang|Pulau Pinang|Johor|Sabah|Sarawak|Perak|Kedah|Kelantan|Terengganu|Pahang|Negeri Sembilan|Melaka|Malacca|Perlis|Putrajaya|Labuan|Petaling Jaya|Shah Alam|Subang Jaya|Cyberjaya|Klang|Puchong|Bangsar|Damansara|Mont Kiara|Johor Bahru|Iskandar Puteri|George ?Town|Bayan Lepas|Butterworth|Kuching|Kota Kinabalu|Ipoh|Seremban|Kuantan|Alor Setar|Kulim|Bukit Jalil|Cheras|Sentul|Setapak|Kepong|Segambut|Wangsa Maju|Bukit Bintang|KLCC|Taman Wilayah|Ampang|Sepang|Sungai Buloh|Bangi|Kajang|Seri Kembangan|Rawang|Selayang|Port Klang|Putra Heights|Bandar Sunway|Bandar Utama|Gelang Patah|Pasir Gudang|Senai|Kulai|Bayan Baru|Batu Kawan|Nilai|Bukit Raja|Petaling|Muar|KL Eco City)\b/i
+  const MY_TOWN = {
+    'pulau pinang': 'Penang', malacca: 'Melaka', 'petaling jaya': 'Selangor', 'shah alam': 'Selangor',
+    'subang jaya': 'Selangor', cyberjaya: 'Selangor', klang: 'Selangor', puchong: 'Selangor', damansara: 'Selangor',
+    bangsar: 'Kuala Lumpur', 'mont kiara': 'Kuala Lumpur', 'johor bahru': 'Johor', 'iskandar puteri': 'Johor',
+    georgetown: 'Penang', 'george town': 'Penang', 'bayan lepas': 'Penang', butterworth: 'Penang',
+    kuching: 'Sarawak', 'kota kinabalu': 'Sabah', ipoh: 'Perak', seremban: 'Negeri Sembilan', kuantan: 'Pahang',
+    'alor setar': 'Kedah', kulim: 'Kedah',
+    'bukit jalil': 'Kuala Lumpur', cheras: 'Kuala Lumpur', sentul: 'Kuala Lumpur', setapak: 'Kuala Lumpur',
+    kepong: 'Kuala Lumpur', segambut: 'Kuala Lumpur', 'wangsa maju': 'Kuala Lumpur', 'bukit bintang': 'Kuala Lumpur',
+    klcc: 'Kuala Lumpur', 'taman wilayah': 'Kuala Lumpur', ampang: 'Selangor', sepang: 'Selangor',
+    'sungai buloh': 'Selangor', bangi: 'Selangor', kajang: 'Selangor', 'seri kembangan': 'Selangor', rawang: 'Selangor',
+    selayang: 'Selangor', 'port klang': 'Selangor', 'putra heights': 'Selangor', 'bandar sunway': 'Selangor',
+    'bandar utama': 'Selangor', 'gelang patah': 'Johor', 'pasir gudang': 'Johor', senai: 'Johor', kulai: 'Johor',
+    'bayan baru': 'Penang', 'batu kawan': 'Penang', nilai: 'Negeri Sembilan',
+    'bukit raja': 'Selangor', petaling: 'Selangor', muar: 'Johor', 'kl eco city': 'Kuala Lumpur',
+  }
+  const STATE =
+    country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : country === 'my' ? STATE_MY : STATE_AU
   // A reader that fetched the advert instead of opening it passes the place
   // in `loc`: the page on screen is then a list of results, not the advert.
   const loc = given.loc !== undefined
@@ -102,14 +125,26 @@
     // for Australia: its state codes (SA, WA, NT, ACT) are ordinary words.
     (country !== 'au' && given.loc === undefined && (document.body.innerText || '').slice(0, 1500).match(STATE)) || [null])[0]
   if (state && /^nay ?pyi ?taw$|^naypyidaw$/i.test(state)) state = 'Nay Pyi Taw'
+  if (state && country === 'my') {
+    const k = state.toLowerCase()
+    // Written as the advert may have cased it; stored one way.
+    state = MY_TOWN[k] || k.replace(/\b[a-z]/g, (c) => c.toUpperCase())
+  }
   // LinkedIn's heading writes the place as "Sydney, New South Wales, Australia"
   // or "Sydney, NSW", outside the advert's text. Only a state that follows a
   // comma is taken, so "SA" or "ACT" in a sentence is never mistaken for one.
   if (!state && country === 'au' && !seek) {
-    const head = (document.body.innerText || '').slice(0, 1500)
+    // On a results page the top of the body is the list, and its first card is
+    // some other job: a reader working there passes this advert's own place in
+    // `loc`, and that is used instead.
+    const head = given.loc !== undefined ? ', ' + given.loc : (document.body.innerText || '').slice(0, 1500)
     const FULL = { 'New South Wales': 'NSW', Victoria: 'VIC', Queensland: 'QLD', 'Western Australia': 'WA', 'South Australia': 'SA', Tasmania: 'TAS', 'Northern Territory': 'NT', 'Australian Capital Territory': 'ACT' }
     const m = head.match(/,\s*(NSW|VIC|QLD|WA|SA|TAS|NT|ACT)\b/) || head.match(new RegExp(',\\s*(' + Object.keys(FULL).join('|') + ')\\b'))
     if (m) state = FULL[m[1]] || m[1]
+    // A card may name only the city: "Greater Sydney Area", "Melbourne, Australia".
+    const CITY = { Sydney: 'NSW', Melbourne: 'VIC', Brisbane: 'QLD', 'Gold Coast': 'QLD', Perth: 'WA', Adelaide: 'SA', Canberra: 'ACT', Hobart: 'TAS', Darwin: 'NT' }
+    const c = !state && given.loc !== undefined && given.loc.match(new RegExp('\\b(' + Object.keys(CITY).join('|') + ')\\b'))
+    if (c) state = CITY[c[1]]
   }
 
   // --- the sentences worth keeping ----------------------------------------
@@ -120,7 +155,7 @@
   // mid-advert, and a Thai line naming CISSP must not be dropped before the
   // extractor ever sees it.
   const CRED =
-    /certif|credential|qualificat|accredit|endorse|licen[cs]e|clearance|citizen|Singaporean|work pass|employment pass|permanent resident|right to work|ใบรับรอง|ประกาศนียบัตร|คุณสมบัติ|ประสบการณ์|ปริญญา|สัญชาติไทย|ใบอนุญาตทำงาน|ความรู้|လက်မှတ်|အရည်အချင်း|ဘွဲ့|အတွေ့အကြုံ|နိုင်ငံသား/i
+    /certif|credential|qualificat|accredit|endorse|licen[cs]e|clearance|citizen|Singaporean|work pass|employment pass|permanent resident|right to work|Malaysians?\s+(?:only|citizen|national|and|or|\/|&)|(?:open|only|restricted|limited)\s+to\s+(?:Malaysian|local)|locals?\s+only|local\s+candidates?|warganegara|pemastautin|work\s+(?:permit|visa)|\bvisa\b|sponsorship|expatriate|ใบรับรอง|ประกาศนียบัตร|คุณสมบัติ|ประสบการณ์|ปริญญา|สัญชาติไทย|ใบอนุญาตทำงาน|ความรู้|လက်မှတ်|အရည်အချင်း|ဘွဲ့|အတွေ့အကြုံ|နိုင်ငံသား/i
   const ACRONYM = /\b(?:[A-Z]{2,}[A-Za-z0-9|+\-]{0,10}|[A-Z]{2}[\s-]?\d{3})\b/
   // Names that are not all capitals. A bullet reading only "CompTIA Security+"
   // matches neither rule above, and was dropped before the extractor saw it.
@@ -203,7 +238,7 @@
           : '') || null,
     sentences: kept,
     capturedAt: new Date().toISOString().slice(0, 10),
-    harness: 9,
+    harness: 10,
   }
   // The pay line was looked for on this visit, whether or not the advert prints one.
   if (seek || 'salary' in given) row.payChecked = row.capturedAt

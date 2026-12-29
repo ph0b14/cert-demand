@@ -509,7 +509,8 @@
     "residency": null,
     "frameworks": [
       "pdpa",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -6771,6 +6772,7 @@
       "isaca-cism",
       "pmi-pmp",
       "prince2",
+      "pmi-acp",
       "isc2-ccsp"
     ],
     "reviewCerts": [],
@@ -6803,7 +6805,8 @@
       "pci",
       "pdpa",
       "bot-th",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -7416,7 +7419,8 @@
     "frameworks": [
       "iso27001",
       "pci",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -7443,7 +7447,8 @@
     "residency": null,
     "frameworks": [
       "pci",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -16211,7 +16216,8 @@
     "residency": null,
     "frameworks": [
       "pdpa",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -21621,7 +21627,8 @@
     "frameworks": [
       "iso27001",
       "pci",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -26411,7 +26418,8 @@
       "pci",
       "pdpa",
       "bot-th",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -29241,7 +29249,8 @@
     "frameworks": [
       "attack",
       "mas-trm",
-      "ccop"
+      "ccop",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -32400,7 +32409,8 @@
       "nist",
       "cobit",
       "cis",
-      "bot-th"
+      "bot-th",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -32887,7 +32897,8 @@
     "residency": null,
     "frameworks": [
       "pci",
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -33184,7 +33195,8 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "mas-trm"
+      "mas-trm",
+      "rmit"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -36852,7 +36864,8 @@
     "residency": null,
     "frameworks": [
       "mas-trm",
-      "ccop"
+      "ccop",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -42702,6 +42715,7 @@
       "isaca-cism",
       "pmi-pmp",
       "prince2",
+      "pmi-acp",
       "isc2-ccsp"
     ],
     "reviewCerts": [],
@@ -44490,7 +44504,8 @@
       "nist",
       "cobit",
       "cis",
-      "bot-th"
+      "bot-th",
+      "rmit"
     ],
     "genericCert": true,
     "dictionary": 3,

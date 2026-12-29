@@ -50,7 +50,7 @@
       "name": "GIAC (unspecified)",
       "vendor": "GIAC",
       "roadmap": null,
-      "pattern": "\\bGIAC\\b|\\bSANS\\b(?!\\s*(?:CWE|Top|IP\\b))",
+      "pattern": "\\bGIAC\\b|\\bSANS\\b(?!\\s*(?:CWE|Top|IP\\b|Security Awareness Professional))",
       "note": "Catch-all. Only counts when no specific G-code matched in the same posting.",
       "requires": "certif|GIAC|course|\\bCREST\\b|credential|qualificat|accredit|ใบรับรอง|ประกาศนียบัตร|\\bCISSP\\b|\\bCISM\\b|\\bCISA\\b|\\bCRISC\\b|\\bCCSP\\b|\\bCCSK\\b|\\bCEH\\b|\\bOSCP\\b|\\bGCIH\\b|Security\\+|\\bAZ-?500\\b|\\bSC-?[1-5]00\\b"
     },
@@ -1049,7 +1049,7 @@
       "name": "CSX",
       "vendor": "ISACA",
       "roadmap": null,
-      "pattern": "\\bCSX(?:-P|-F)?\\b|Cybersecurity Nexus",
+      "pattern": "\\bCSX(?:-?P|-F)?\\b|Cybersecurity Nexus",
       "note": "ISACA's Cybersecurity Nexus line; adverts write only CSX."
     },
     {
@@ -1312,6 +1312,114 @@
       "vendor": "Microsoft",
       "roadmap": null,
       "pattern": "\\bAI-900\\b|Azure AI Fundamentals"
+    },
+    {
+      "id": "apmg-ncsp",
+      "name": "NCSP",
+      "vendor": "APMG International",
+      "roadmap": null,
+      "pattern": "\\bNCSP\\b|NIST Cyber ?security Professional",
+      "note": "NIST Cybersecurity Professional; APMG International issues the certificates."
+    },
+    {
+      "id": "globalace-csoc",
+      "name": "Global ACE CSOC",
+      "vendor": "CyberSecurity Malaysia",
+      "roadmap": null,
+      "pattern": "Global ACE[^.]{0,80}\\bCSOC\\b|Certified Secur(?:e|ity) Operations? Cent(?:re|er) Analyst \\(CSOC\\)",
+      "note": "Security operations centre analyst certificate under CyberSecurity Malaysia's Global ACE scheme."
+    },
+    {
+      "id": "globalace-cpt",
+      "name": "Global ACE CPT",
+      "vendor": "CyberSecurity Malaysia",
+      "roadmap": null,
+      "pattern": "Global ACE\\s+CPT\\b|Global ACE[^.]{0,60}Certified Penetration Tester",
+      "note": "Penetration tester certificate under CyberSecurity Malaysia's Global ACE scheme."
+    },
+    {
+      "id": "iiper-cqrm",
+      "name": "CQRM",
+      "vendor": "IIPER",
+      "roadmap": null,
+      "pattern": "\\bCQRM\\b|Certified in Quantitative Risk Management",
+      "note": "Quantitative risk management, not security. Named in a technology risk advert, so counted as asked for."
+    },
+    {
+      "id": "csa-ccak",
+      "name": "CCAK",
+      "vendor": "Cloud Security Alliance and ISACA",
+      "roadmap": null,
+      "pattern": "\\bCCAK\\b|Certificate of Cloud Auditing Knowledge"
+    },
+    {
+      "id": "pmi-acp",
+      "name": "PMI-ACP",
+      "vendor": "PMI",
+      "roadmap": null,
+      "pattern": "\\bPMI-ACP\\b",
+      "note": "Agile project management, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "ahima-chps",
+      "name": "CHPS",
+      "vendor": "AHIMA",
+      "roadmap": null,
+      "pattern": "\\bCHPS\\b|Certified in Healthcare Privacy and Security"
+    },
+    {
+      "id": "redhat-rhcss",
+      "name": "RHCSS",
+      "vendor": "Red Hat",
+      "roadmap": null,
+      "pattern": "\\bRHCSS\\b",
+      "note": "Red Hat Certified Security Specialist, which Red Hat has retired; adverts still name it."
+    },
+    {
+      "id": "acfcs-cfcs",
+      "name": "CFCS",
+      "vendor": "ACFCS",
+      "roadmap": null,
+      "pattern": "\\bCFCS\\b|Certified Financial Crime Specialist",
+      "note": "Financial crime, not security. Named beside GIAC certifications in a cyber fusion advert, so counted as asked for."
+    },
+    {
+      "id": "juniper-jncia",
+      "name": "JNCIA",
+      "vendor": "Juniper",
+      "roadmap": null,
+      "pattern": "\\bJNCIA\\b"
+    },
+    {
+      "id": "vmware-vcp",
+      "name": "VCP",
+      "vendor": "VMware",
+      "roadmap": null,
+      "pattern": "\\bVCP\\b|VMware Certified Professional",
+      "note": "Virtualisation, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "opengroup-openfair",
+      "name": "Open FAIR",
+      "vendor": "The Open Group",
+      "roadmap": null,
+      "pattern": "\\bOpen\\s?(?:Group\\s+)?FAIR\\b",
+      "requires": "certif|credential|qualificat|accredit|ใบรับรอง|ประกาศนียบัตร|\\bCISSP\\b|\\bCISM\\b|\\bCISA\\b|\\bCRISC\\b|\\bCCSP\\b|\\bCCSK\\b|\\bCEH\\b|\\bOSCP\\b|\\bGCIH\\b|Security\\+|\\bAZ-?500\\b|\\bSC-?[1-5]00\\b"
+    },
+    {
+      "id": "certnexus-caip",
+      "name": "CAIP",
+      "vendor": "CertNexus",
+      "roadmap": null,
+      "pattern": "\\bCAIP\\b|Certified Artificial Intelligence Practitioner"
+    },
+    {
+      "id": "sans-ssap",
+      "name": "SSAP",
+      "vendor": "SANS Institute",
+      "roadmap": null,
+      "pattern": "\\bSSAP\\b|SANS Security Awareness Professional",
+      "note": "Security awareness programme credential from SANS; not a GIAC certification."
     }
   ],
   "$comment_overrides": "Keyed by roadmap certification id. `pattern` replaces the generated one; `name` replaces the display name; `note` is carried through. A generated pattern is just the acronym, so anything with a spelled-out form, a plus sign, a slash or a collision needs one.",
@@ -1546,7 +1654,7 @@
       "pattern": "Offensive Security Exploitation Expert"
     },
     "pdso-cde": {
-      "pattern": "CDE \\(Certified DevSecOps"
+      "pattern": "CDE \\(Certified DevSecOps|Certified DevSecOps Expert \\(CDE\\)"
     },
     "cs-ccsa": {
       "name": "CCSA",
@@ -1564,6 +1672,10 @@
       "name": "CCE",
       "pattern": "ISFCE Certified Computer Examiner|Certified Computer Examiner|\\bCCE\\b",
       "requires": "forensic|\\bGCFE\\b|\\bCFCE\\b|\\bEnCE\\b|Certified Computer Examiner"
+    },
+    "pdso-cdp": {
+      "name": "CDP",
+      "pattern": "Practical DevSecOps Certified DevSecOps Professional|Practical DevSecOps[\\s-]+C\\|?DP\\b|\\bCDP(?=,\\s*CKS\\b)"
     }
   },
   "clearance": [
@@ -1749,6 +1861,16 @@
       "id": "dptm",
       "label": "Data Protection Trustmark",
       "pattern": "\\bDPTM\\b|Data Protection Trust\\s?mark"
+    },
+    {
+      "id": "rmit",
+      "label": "BNM RMiT",
+      "pattern": "\\bRMiT\\b|Risk Management in Technology"
+    },
+    {
+      "id": "my-csa",
+      "label": "Cyber Security Act 2024 (Malaysia)",
+      "pattern": "Cyber Security Act(?: 2024)?\\b(?=[^.]{0,60}(?:Malaysia|NACSA|NCII))|\\bNACSA\\b|\\bNCII\\b"
     }
   ],
   "$comment_frameworks": "Named in the ad, not held by the candidate. Separate from certifications on purpose: 'experience with ISO 27001' is not 'holds ISO 27001 Lead Auditor'.",
@@ -1830,9 +1952,30 @@
       "in": [
         "au",
         "th",
-        "mm"
+        "mm",
+        "my"
       ],
       "kind": "rights"
+    },
+    {
+      "id": "my-citizen",
+      "label": "Malaysian citizens only",
+      "rank": 3,
+      "in": [
+        "my"
+      ],
+      "kind": "citizen",
+      "pattern": "Malaysian\\s+citizens?\\b(?!\\s*(?:/|,|or|and|&)\\s*(?:Malaysian\\s+)?(?:PRs?\\b|permanent))|Malaysians?\\s+only|local\\s+Malaysian\\s+candidates?|only\\s+(?:for\\s+|open\\s+to\\s+)?Malaysians\\b(?!\\s*(?:/|,|or|and|&))|must\\s+be\\s+(?:a\\s+)?Malaysian\\b(?!\\s*(?:/|,|or|and|&))|open\\s+to\\s+Malaysians\\b(?!\\s*(?:/|,|or|and|&))|Malaysian\\s+citizenship\\s+(?:is\\s+)?(?:a\\s+)?(?:mandatory|required|essential|must)|warganegara\\s+Malaysia"
+    },
+    {
+      "id": "my-pr",
+      "label": "Malaysian citizen or PR",
+      "rank": 2,
+      "in": [
+        "my"
+      ],
+      "kind": "resident",
+      "pattern": "permanent\\s+resident|permanent\\s+residency|\\bPR\\s+holder|citizens?\\s+or\\s+permanent|Malaysians?\\s*(?:/|,|or|and|&)\\s*(?:Malaysian\\s+)?PRs?\\b|pemastautin\\s+tetap"
     }
   ],
   "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless. Each rule has a `kind` (citizen, resident or rights), which is how the Insights view groups them without knowing any country's rules by name, and may have `in`, the countries it applies to.",

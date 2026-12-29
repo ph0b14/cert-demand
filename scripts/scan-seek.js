@@ -61,15 +61,19 @@
   const idOf = (a) => ((a.querySelector('a[href*="/job/"]')?.getAttribute('href') || '').match(/\/job\/(\d+)/) || [])[1]
   const st = (window.__st = { phase: 'idle', pages: 0, note: '', read: 0, refused: 0, log: [] })
 
-  window.__list = async (maxDays = 3, maxPages = 10) => {
+  // `dry` ends a walk after that many pages in a row with no new title past the gate: for a first
+  // hunt, where a search is walked by relevance to its end and not by date back to the last visit.
+  window.__list = async (maxDays = 3, maxPages = 10, dry = 0) => {
     st.phase = 'listing'
     st.pages = 0
+    let stale = 0
     for (let i = 0; i < 30 && !document.querySelector('article'); i++) await sleep(500)
     for (let p = 0; p < maxPages; p++) {
       const cards = [...document.querySelectorAll('article')]
       const list = JSON.parse(localStorage.getItem('phk_new') || '{}')
       let add = 0
       let old = 0
+      let fresh = 0
       let first = ''
       for (const a of cards) {
         const id = idOf(a)
@@ -79,6 +83,7 @@
         if (d > maxDays) old++
         if (!list[id]) {
           add++
+          if (gate((a.querySelector('[data-automation="jobTitle"]')?.textContent || '').trim())) fresh++
           list[id] =
             (a.querySelector('[data-automation="jobTitle"]')?.textContent || '').trim().slice(0, 90) +
             ' @' +
@@ -89,7 +94,12 @@
       }
       localStorage.setItem('phk_new', JSON.stringify(list))
       st.pages++
-      st.note = `${location.pathname} page ${p + 1}: ${cards.length} cards, ${add} not noted before, ${old} older than ${maxDays} days`
+      st.note = `${location.pathname} page ${p + 1}: ${cards.length} cards, ${add} not noted before (${fresh} past the gate), ${old} older than ${maxDays} days`
+      stale = fresh ? 0 : stale + 1
+      if (dry && stale >= dry) {
+        st.note += ` | ${dry} pages with no new security title`
+        break
+      }
       // Promoted cards sit out of order, so "nearly all older" ends the walk, not "all".
       if (!cards.length || old >= cards.length - 2) {
         st.note += ' | reached older adverts'
