@@ -29,7 +29,7 @@
       "name": "CRISC",
       "vendor": "ISACA",
       "roadmap": null,
-      "pattern": "\\bCRISC\\b|Certified in Risk and Information"
+      "pattern": "\\bCRISC\\b|Certified in Risk and Information|\\bCRSIC\\b|\\bCIRISC\\b"
     },
     {
       "id": "isaca-cgeit",
@@ -879,7 +879,7 @@
       "name": "ServiceNow CIS",
       "vendor": "ServiceNow",
       "roadmap": null,
-      "pattern": "ServiceNow CIS\\b|ServiceNow Certified Implementation Specialist"
+      "pattern": "ServiceNow CIS\\b|ServiceNow Certified Implementation Specialist|\\bCIS-(?:ITSM|Discovery|SecOps|SIR|VR|RC)\\b"
     },
     {
       "id": "wiz-delivery",
@@ -900,7 +900,7 @@
       "name": "PCNSA",
       "vendor": "Palo Alto Networks",
       "roadmap": null,
-      "pattern": "\\bPCNSA\\b"
+      "pattern": "\\bPCNSA\\b|\\bPNCSA\\b"
     },
     {
       "id": "redhat-rhcsa",
@@ -984,7 +984,7 @@
       "name": "Scrum Master",
       "vendor": "Several",
       "roadmap": null,
-      "pattern": "Scrum Master[^.]{0,40}(?:qualif|certif)|Certified Scrum Master"
+      "pattern": "Scrum Master[^.]{0,40}(?:qualif|certif)|Certified Scrum Master|(?:PMP|SAFe SPC|PRINCE2), CSM\\b|\\bCSM\\b(?=, (?:CISSP|PMP))"
     },
     {
       "id": "six-sigma",
@@ -1420,6 +1420,79 @@
       "roadmap": null,
       "pattern": "\\bSSAP\\b|SANS Security Awareness Professional",
       "note": "Security awareness programme credential from SANS; not a GIAC certification."
+    },
+    {
+      "id": "lpi-any",
+      "name": "LPIC (unspecified)",
+      "vendor": "Linux Professional Institute",
+      "roadmap": null,
+      "pattern": "\\bLPIC(?:-\\d)?\\b|\\bLPI\\b[^.]{0,20}certif",
+      "note": "The advert names the institute, not a level."
+    },
+    {
+      "id": "cwnp-cwna",
+      "name": "CWNA",
+      "vendor": "CWNP",
+      "roadmap": null,
+      "pattern": "\\bCWNA\\b"
+    },
+    {
+      "id": "cwnp-cwsp",
+      "name": "CWSP",
+      "vendor": "CWNP",
+      "roadmap": null,
+      "pattern": "\\bCWSP\\b"
+    },
+    {
+      "id": "cwnp-cwne",
+      "name": "CWNE",
+      "vendor": "CWNP",
+      "roadmap": null,
+      "pattern": "\\bCWNE\\b"
+    },
+    {
+      "id": "safe-spc",
+      "name": "SAFe SPC",
+      "vendor": "Scaled Agile",
+      "roadmap": null,
+      "pattern": "SAFe®? SPC\\b|SAFe®? Program Consultant"
+    },
+    {
+      "id": "asis-psp",
+      "name": "PSP",
+      "vendor": "ASIS International",
+      "roadmap": null,
+      "pattern": "Physical Security Professional|ASIS[^.]{0,30}\\bPSP\\b",
+      "note": "Physical security, not information security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "iiba-cbap",
+      "name": "CBAP",
+      "vendor": "IIBA",
+      "roadmap": null,
+      "pattern": "\\bCBAP\\b",
+      "note": "Business analysis, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "sa-ctprp",
+      "name": "CTPRP",
+      "vendor": "Shared Assessments",
+      "roadmap": null,
+      "pattern": "\\bCTPRP\\b|Certified Third[- ]Party Risk Professional"
+    },
+    {
+      "id": "sa-ctpra",
+      "name": "CTPRA",
+      "vendor": "Shared Assessments",
+      "roadmap": null,
+      "pattern": "\\bCTPRA\\b|Certified Third[- ]Party Risk Assessor"
+    },
+    {
+      "id": "hitrust-ccsfp",
+      "name": "CCSFP",
+      "vendor": "HITRUST",
+      "roadmap": null,
+      "pattern": "\\bCCSFP\\b|Certified CSF Practitioner"
     }
   ],
   "$comment_overrides": "Keyed by roadmap certification id. `pattern` replaces the generated one; `name` replaces the display name; `note` is carried through. A generated pattern is just the acronym, so anything with a spelled-out form, a plus sign, a slash or a collision needs one.",
@@ -1454,7 +1527,7 @@
     },
     "oscp": {
       "name": "OSCP",
-      "pattern": "\\bOSCP\\b|Offensive Security Certified Professional"
+      "pattern": "\\bOSCP\\b|Offensive Security Certified Professional|\\bPEN-200\\b"
     },
     "osep": {
       "name": "OSEP",
@@ -1462,7 +1535,8 @@
     },
     "oswe": {
       "name": "OSWE",
-      "pattern": "\\bOSWE\\b|\\bAWAE\\b"
+      "pattern": "\\bOSWE\\b|\\bAWAE\\b|\\bOWSE\\b",
+      "note": "OWSE is OSWE with two letters swapped: the advert lists it after OSCP, OSCE and GXPN."
     },
     "ceh": {
       "name": "CEH",
@@ -1676,6 +1750,10 @@
     "pdso-cdp": {
       "name": "CDP",
       "pattern": "Practical DevSecOps Certified DevSecOps Professional|Practical DevSecOps[\\s-]+C\\|?DP\\b|\\bCDP(?=,\\s*CKS\\b)"
+    },
+    "osda": {
+      "name": "OSDA",
+      "pattern": "\\bO\\|?S[\\-|._]?DA\\b|OffSec Defense Analyst|\\bSOC-200\\b"
     }
   },
   "clearance": [
@@ -1734,6 +1812,60 @@
       "pattern": "\\bCAT[\\s-]?2[AB]\\b|\\bCAT[\\s-]?2\\b[^.]{0,40}clearance|clearance[^.]{0,40}\\bCAT[\\s-]?2\\b"
     },
     {
+      "id": "nz-topsecret",
+      "label": "Top Secret (New Zealand)",
+      "rank": 3,
+      "in": [
+        "nz"
+      ],
+      "pattern": "Top Secret(?: Special)?[^.]{0,50}clearance|clearance[^.]{0,50}Top Secret|\\bTSS\\b[^.]{0,20}clearance"
+    },
+    {
+      "id": "nz-secret",
+      "label": "Secret (New Zealand)",
+      "rank": 2,
+      "in": [
+        "nz"
+      ],
+      "pattern": "(?<!Top )\\bSecret\\b[- ](?:level |national )?(?:security )?clearance|clearance[^.]{0,40}(?:at|to)\\s+(?:a\\s+|the\\s+)?(?:minimum\\s+)?Secret\\b"
+    },
+    {
+      "id": "nz-confidential",
+      "label": "Confidential (New Zealand)",
+      "rank": 1,
+      "in": [
+        "nz"
+      ],
+      "pattern": "\\bConfidential\\b[- ](?:level |national )?(?:security )?clearance|clearance[^.]{0,40}(?:at|to)\\s+(?:a\\s+|the\\s+)?(?:minimum\\s+)?Confidential\\b"
+    },
+    {
+      "id": "ca-topsecret",
+      "label": "Top Secret (Canada)",
+      "rank": 3,
+      "in": [
+        "ca"
+      ],
+      "pattern": "Top Secret|Très secret|\\bTS/SCI\\b|Level III\\b[^.]{0,30}clearance|clearance[^.]{0,30}Level III\\b|\\bTS\\b[^.]{0,12}clearance"
+    },
+    {
+      "id": "ca-secret",
+      "label": "Secret (Canada)",
+      "rank": 2,
+      "in": [
+        "ca"
+      ],
+      "pattern": "(?<!Top )\\bSecret\\b[^.]{0,6}(?:\\(Level II\\)\\s*)?(?:level\\s+)?(?:security\\s+)?clearance|clearance[^.]{0,40}(?:at|to|of)?\\s*(?:the\\s+)?(?<!Top )\\bSecret\\b(?!s)|Level II\\b[^.]{0,30}clearance|clearance[^.]{0,30}Level II\\b|NATO Secret|cote[^.]{0,30}(?<!très )\\bsecret\\b|\\bSecret\\b[- ]cleared"
+    },
+    {
+      "id": "ca-reliability",
+      "label": "Reliability Status (Canada)",
+      "rank": 1,
+      "in": [
+        "ca"
+      ],
+      "pattern": "(?:Enhanced\\s+)?Reliability\\s+(?:Status|clearance|check|level)|Reliability[- ]cleared|cote\\s+de\\s+fiabilité|fiabilité\\s+approfondie"
+    },
+    {
       "id": "unspecified",
       "label": "Clearance, level unstated",
       "rank": 0,
@@ -1750,7 +1882,7 @@
     {
       "id": "ism",
       "label": "ISM",
-      "pattern": "Information Security Manual|\\bISM\\b"
+      "pattern": "(?<!New Zealand )Information Security Manual|\\bISM\\b"
     },
     {
       "id": "pspf",
@@ -1871,6 +2003,103 @@
       "id": "my-csa",
       "label": "Cyber Security Act 2024 (Malaysia)",
       "pattern": "Cyber Security Act(?: 2024)?\\b(?=[^.]{0,60}(?:Malaysia|NACSA|NCII))|\\bNACSA\\b|\\bNCII\\b"
+    },
+    {
+      "id": "vn-csl",
+      "label": "Cybersecurity Law (Vietnam)",
+      "pattern": "Luật An ninh mạng|Luật ANM\\b|Luật ATTT|Luật An toàn thông tin|(?:Vietnam(?:ese|['’]s)?|local)[^.]{0,60}Cyber ?security Law\\b|Cyber ?security Law\\b[^.]{0,60}Vietnam|Nghị định 33[13]/2026"
+    },
+    {
+      "id": "vn-pdp",
+      "label": "Personal data protection law (Vietnam)",
+      "pattern": "bảo vệ dữ liệu cá nhân|(?:Decree|Nghị định) (?:13/2023|356/2025)|\\bPDP Law\\b|\\bPDPD\\b|Luật Dữ liệu|Law on Personal Data Protection|(?:Vietnam(?:ese|['’]s)?|local)[^.]{0,80}Personal Data Protection Law\\b|Personal Data Protection Law \\(?2025"
+    },
+    {
+      "id": "vn-levels",
+      "label": "Information system security levels (Vietnam)",
+      "pattern": "cấp độ (?:ATTT|an toàn|hệ thống)|hồ sơ (?:đề xuất )?cấp độ|theo cấp độ hệ thống|an ninh cấp độ|Nghị định 85/2016|TCVN 11930|TCVN 14423"
+    },
+    {
+      "id": "sbv",
+      "label": "State Bank of Vietnam rules",
+      "pattern": "Thông tư[^.]{0,30}NHNN|quy định (?:của )?NHNN|\\bNHNN\\b|\\bSBV\\b|State Bank of Vietnam|Thông tư (?:09/2020|50/2024)"
+    },
+    {
+      "id": "nzism",
+      "label": "NZISM",
+      "pattern": "\\bNZISM\\b|New Zealand Information Security Manual"
+    },
+    {
+      "id": "psr",
+      "label": "PSR (New Zealand)",
+      "pattern": "Protective Security Requirements|\\bPSR\\b",
+      "in": [
+        "nz",
+        "au"
+      ]
+    },
+    {
+      "id": "nz-privacy",
+      "label": "Privacy Act 2020 (New Zealand)",
+      "pattern": "Privacy Act 2020|(?:NZ|New Zealand)(?:['’]s)? Privacy Act"
+    },
+    {
+      "id": "hisf",
+      "label": "HISO / Health Information Security Framework",
+      "pattern": "\\bHISO\\b|Health Information Security Framework|\\bHISF\\b"
+    },
+    {
+      "id": "smb1001",
+      "label": "SMB1001",
+      "pattern": "\\bSMB\\s?1001\\b"
+    },
+    {
+      "id": "itsg33",
+      "label": "ITSG-33",
+      "pattern": "ITSG[- ]?33"
+    },
+    {
+      "id": "pipeda",
+      "label": "PIPEDA",
+      "pattern": "\\bPIPEDA\\b|\\bLPRPDE\\b"
+    },
+    {
+      "id": "law25",
+      "label": "Quebec Law 25",
+      "pattern": "\\bLaw 25\\b|\\bLoi 25\\b|\\bBill 64\\b"
+    },
+    {
+      "id": "osfi",
+      "label": "OSFI B-13",
+      "pattern": "\\bOSFI\\b|\\bBSIF\\b|\\bB-13\\b"
+    },
+    {
+      "id": "pbmm",
+      "label": "Protected B / PBMM",
+      "pattern": "Protected B\\b|\\bPBMM\\b|Protégé B\\b"
+    },
+    {
+      "id": "cccs",
+      "label": "Canadian Centre for Cyber Security",
+      "in": [
+        "ca"
+      ],
+      "pattern": "Canadian Centre for Cyber Security|Centre canadien pour la cybersécurité|\\bCCCS\\b"
+    },
+    {
+      "id": "phipa",
+      "label": "PHIPA",
+      "pattern": "\\bPHIPA\\b"
+    },
+    {
+      "id": "cgp",
+      "label": "Controlled Goods Program",
+      "pattern": "Controlled Goods|marchandises contrôlées"
+    },
+    {
+      "id": "cpcsc",
+      "label": "CPCSC",
+      "pattern": "\\bCPCSC\\b|Canadian Program for Cyber Security Certification"
     }
   ],
   "$comment_frameworks": "Named in the ad, not held by the candidate. Separate from certifications on purpose: 'experience with ISO 27001' is not 'holds ISO 27001 Lead Auditor'.",
@@ -1948,12 +2177,13 @@
       "id": "workpermit",
       "label": "Work permit required",
       "rank": 1,
-      "pattern": "work\\s+permit|ใบอนุญาตทำงาน",
+      "pattern": "work\\s+permit|ใบอนุญาตทำงาน|giấy phép lao động",
       "in": [
         "au",
         "th",
         "mm",
-        "my"
+        "my",
+        "vn"
       ],
       "kind": "rights"
     },
@@ -1976,13 +2206,83 @@
       ],
       "kind": "resident",
       "pattern": "permanent\\s+resident|permanent\\s+residency|\\bPR\\s+holder|citizens?\\s+or\\s+permanent|Malaysians?\\s*(?:/|,|or|and|&)\\s*(?:Malaysian\\s+)?PRs?\\b|pemastautin\\s+tetap"
+    },
+    {
+      "id": "vn-national",
+      "label": "Vietnamese nationality",
+      "rank": 3,
+      "in": [
+        "vn"
+      ],
+      "kind": "citizen",
+      "pattern": "Vietnamese\\s+(?:national(?:s|ity)?|citizen(?:s|ship)?)\\b|Vietnamese\\s+only|only\\s+Vietnamese|quốc tịch Việt Nam|công dân Việt Nam"
+    },
+    {
+      "id": "nz-citizen",
+      "label": "New Zealand citizenship",
+      "rank": 3,
+      "in": [
+        "nz"
+      ],
+      "kind": "citizen",
+      "pattern": "(?<!Residents and )(?:NZ|New Zealand)\\s+citizen(?:s|ship)?\\b(?!\\s+for\\s+at\\s+least)(?!\\s*(?:/|,|or|and|&)\\s*(?:(?:a |NZ |New Zealand )?(?:permanent|resident|residency)|PR\\b))(?![^.]*(?:valid\\s+(?:NZ\\s+|New Zealand\\s+)?(?:work(?:ing)?\\s+)?visa|right\\s+to\\s+(?:live\\s+and\\s+)?work|work\\s+rights))|citizenship\\s+is\\s+(?:a\\s+)?(?:mandatory|required|essential)"
+    },
+    {
+      "id": "nz-resident",
+      "label": "NZ citizen or resident",
+      "rank": 2,
+      "in": [
+        "nz"
+      ],
+      "kind": "resident",
+      "pattern": "(?:(?:NZ|New Zealand)\\s+(?:citizens?|citizenship)\\s*(?:/|,|or|and|&)\\s*(?:(?:a |NZ |New Zealand )?(?:permanent )?residen(?:t|ts|cy))|(?:NZ|New Zealand)\\s+(?:permanent\\s+)?residen(?:t|ts|cy)\\b|(?:New Zealand|NZ)[^.]{0,30}citizenship\\s*/\\s*permanent residency|residence class visa|(?:NZ|New Zealand)\\s+PR\\b)(?![^.]*(?:valid\\s+(?:NZ\\s+|New Zealand\\s+)?(?:work(?:ing)?\\s+)?visa|right\\s+to\\s+(?:live\\s+and\\s+)?work|work\\s+rights))"
+    },
+    {
+      "id": "nz-workrights",
+      "label": "Right to work in New Zealand",
+      "rank": 1,
+      "in": [
+        "nz"
+      ],
+      "kind": "rights",
+      "pattern": "(?:legal(?:ly)?\\s+)?(?:right|entitle[dm]ent|entitled|eligible|eligibility)\\s+to\\s+(?:live\\s+and\\s+)?work\\s+in\\s+(?:NZ|New Zealand)|valid\\s+(?:NZ\\s+|New Zealand\\s+)?work(?:ing)?\\s+visa|(?:NZ|New Zealand)\\s+work\\s+(?:visa|rights)|work\\s+rights\\s+in\\s+(?:NZ|New Zealand)|visa\\s+sponsorship\\s+is\\s+not\\s+(?:available|provided|offered)|no\\s+visa\\s+sponsorship"
+    },
+    {
+      "id": "ca-citizen",
+      "label": "Canadian citizenship",
+      "rank": 3,
+      "in": [
+        "ca"
+      ],
+      "kind": "citizen",
+      "pattern": "^(?!.*(?:(?:legally\\s+)?(?:entitled|eligible|authori[sz]ed)\\s+to\\s+work|eligibility\\s+to\\s+work|work\\s+permit|\\bvisa\\b|permis\\s+de\\s+travail|given\\s+priority|priority\\s+will|priorité)).*(?:(?:must|shall|required|requires|requirement|mandatory|only|prerequisite|limited\\s+to)[^.]{0,60}Canadian\\s+citizens?(?:hip)?\\b(?!\\s*(?:/|,|or|and|&)\\s*(?:(?:a\\s+|Canadian\\s+)?permanent|PRs?\\b|landed))|Canadian\\s+citizens?(?:hip)?\\b(?!\\s*(?:/|,|or|and|&)\\s*(?:(?:a\\s+|Canadian\\s+)?permanent|PRs?\\b|landed))[^.]{0,40}(?:is\\s+)?(?:required|mandatory|a\\s+must|only\\b|prerequisite)|(?:doit|doivent|exig\\w+|obligatoire|requis\\w*)[^.]{0,60}citoyen(?:neté|ne|s)?\\s+canadien(?:ne)?s?\\b(?!\\s*(?:ou|/|,|et)\\s*(?:la\\s+)?résiden))"
+    },
+    {
+      "id": "ca-pr",
+      "label": "Canadian citizen or permanent resident",
+      "rank": 2,
+      "in": [
+        "ca"
+      ],
+      "kind": "resident",
+      "pattern": "^(?!.*(?:(?:legally\\s+)?(?:entitled|eligible|authori[sz]ed)\\s+to\\s+work|eligibility\\s+to\\s+work|work\\s+permit|\\bvisa\\b|permis\\s+de\\s+travail|given\\s+priority|priority\\s+will|priorité)).*(?:Canadian\\s+citizens?(?:hip)?\\s*(?:/|,|or|and|&)\\s*(?:(?:a\\s+|Canadian\\s+)?permanent\\s+residen(?:t|ts|ce|cy)|PRs?\\b|landed)|permanent\\s+residen(?:t|ts|ce|cy)\\s+(?:of|in)\\s+Canada|Canadian\\s+permanent\\s+residen(?:t|ts|ce|cy)|permanent\\s+residen(?:t|ts|ce|cy)\\s+or\\s+citizen(?:ship)?|(?:doit|doivent|exig\\w+|obligatoire|requis\\w*)[^.]{0,80}résiden(?:t|te|ts|tes|ce)\\s+permanente?s?)"
+    },
+    {
+      "id": "ca-workrights",
+      "label": "Right to work in Canada",
+      "rank": 1,
+      "in": [
+        "ca"
+      ],
+      "kind": "rights",
+      "pattern": "(?:legally\\s+)?(?:entitled|eligible|authori[sz]ed|permitted|able)\\s+to\\s+work\\s+in\\s+(?:Canada|that\\s+location|the\\s+country)|(?:eligibility|authori[sz]ation|right)\\s+to\\s+work\\s+in\\s+Canada|work\\s+permit|permis\\s+de\\s+travail|autorisé(?:e)?s?\\s+à\\s+travailler\\s+au\\s+Canada|(?:not|unable\\s+to|cannot|does\\s+not)\\s+(?:offer|provide|sponsor)[^.]{0,30}(?:sponsorship|visas?)|no\\s+(?:visa\\s+)?sponsorship|sponsorship\\s+is\\s+not\\s+(?:available|provided|offered)"
     }
   ],
   "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless. Each rule has a `kind` (citizen, resident or rights), which is how the Insights view groups them without knowing any country's rules by name, and may have `in`, the countries it applies to.",
   "genericCert": {
     "id": "generic",
     "label": "Certification wanted, none named",
-    "pattern": "(?:relevant|industry|professional|recognised|recognized|appropriate|privacy|security|cyber\\w*|technical)\\s+certificat|certificat\\w*\\s+(?:is|are|would be)\\s+(?:desirable|preferred|advantageous|highly regarded|well regarded|an advantage)|certificat\\w*\\s+such as|hold\\w*\\s+(?:a\\s+)?relevant\\s+certificat"
+    "pattern": "(?:relevant|industry|professional|recognised|recognized|appropriate|privacy|security|cyber\\w*|technical)\\s+certificat|certificat\\w*\\s+(?:is|are|would be)\\s+(?:desirable|preferred|advantageous|highly regarded|well regarded|an advantage)|certificat\\w*\\s+such as|hold\\w*\\s+(?:a\\s+)?relevant\\s+certificat|(?:Có|Ưu tiên)[^.]{0,40}chứng chỉ (?:về|chuyên môn|bảo mật|quốc tế|ATTT|an toàn|an ninh)|chứng chỉ[^.]{0,80}(?:là (?:một )?lợi thế|là điểm cộng)|certifications?[^.]{0,60}(?:un atout|sera considéré|est souhaitable|constitue un atout)|(?:détenir|posséder)[^.]{0,30}certifications?"
   },
   "$comment_genericCert": ""
 }

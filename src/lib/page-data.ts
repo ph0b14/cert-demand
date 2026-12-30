@@ -51,6 +51,12 @@ const SOURCE: Record<string, string> = {
   jobstreet: 'JobStreet',
   careersgov: 'Careers@Gov',
   jobnet: 'JobNet',
+  vietnamworks: 'VietnamWorks',
+  topcv: 'TopCV',
+  careerlink: 'CareerLink',
+  jobsgovtnz: 'jobs.govt.nz',
+  jobbank: 'Job Bank',
+  careerbeacon: 'CareerBeacon',
 }
 /** A role's name where there is room for a word or two: the bar of roles on a phone. */
 const SHORT: Record<string, string> = {

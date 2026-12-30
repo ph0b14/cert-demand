@@ -3714,7 +3714,8 @@
     "frameworks": [
       "pci",
       "mas-trm",
-      "rmit"
+      "rmit",
+      "sbv"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -4550,7 +4551,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "giac-any"
+      "giac-any",
+      "servicenow-cis"
     ],
     "reviewCerts": [],
     "clearance": null,

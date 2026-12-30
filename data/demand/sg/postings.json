@@ -1756,7 +1756,8 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "pdpa"
+      "pdpa",
+      "pipeda"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -36267,7 +36268,8 @@
     "frameworks": [
       "apra",
       "pdpa",
-      "mas-trm"
+      "mas-trm",
+      "vn-pdp"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -36812,7 +36814,9 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [],
+    "frameworks": [
+      "sbv"
+    ],
     "genericCert": true,
     "dictionary": 3,
     "role": "grc-analyst"
@@ -36916,7 +36920,8 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "pci"
+      "pci",
+      "sbv"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -40693,7 +40698,8 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "pdpa"
+      "pdpa",
+      "pipeda"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -49855,7 +49861,8 @@
     "frameworks": [
       "attack",
       "pdpa",
-      "mas-trm"
+      "mas-trm",
+      "vn-pdp"
     ],
     "genericCert": false,
     "dictionary": 3,

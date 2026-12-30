@@ -2346,7 +2346,9 @@
       "ism",
       "pspf",
       "soci",
-      "iso27001"
+      "iso27001",
+      "nzism",
+      "psr"
     ],
     "capturedAt": "2026-12-26",
     "extractor": 2,
@@ -2838,7 +2840,8 @@
       "e8",
       "ism",
       "soci",
-      "apra"
+      "apra",
+      "nzism"
     ],
     "capturedAt": "2026-12-26",
     "extractor": 2,
@@ -9157,7 +9160,9 @@
       "ism",
       "pspf",
       "soci",
-      "iso27001"
+      "iso27001",
+      "nzism",
+      "psr"
     ],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -12358,7 +12363,9 @@
     "postedAgo": null,
     "bodyChars": 7971,
     "role": "sec-eng",
-    "certs": [],
+    "certs": [
+      "asis-psp"
+    ],
     "clearance": "nv1",
     "residency": "citizen",
     "frameworks": [
@@ -15693,7 +15700,8 @@
       "e8",
       "ism",
       "soci",
-      "apra"
+      "apra",
+      "nzism"
     ],
     "genericCert": false,
     "capturedAt": "2026-12-29",
@@ -19457,7 +19465,8 @@
     "clearance": "unspecified",
     "residency": "pr",
     "frameworks": [
-      "nist"
+      "nist",
+      "nzism"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -38846,7 +38855,8 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iso27001"
+      "iso27001",
+      "smb1001"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -49588,7 +49598,9 @@
     "bodyChars": 5253,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [],
+    "certs": [
+      "servicenow-cis"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -52073,7 +52085,9 @@
     "bodyChars": 4553,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [],
+    "certs": [
+      "asis-psp"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -52153,7 +52167,9 @@
     "bodyChars": 6481,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [],
+    "certs": [
+      "asis-psp"
+    ],
     "reviewCerts": [],
     "clearance": "nv1",
     "residency": null,
@@ -55795,7 +55811,9 @@
     "bodyChars": 5301,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [],
+    "certs": [
+      "servicenow-cis"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -57800,7 +57818,8 @@
       "e8",
       "ism",
       "soci",
-      "apra"
+      "apra",
+      "nzism"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -70615,7 +70634,8 @@
       "e8",
       "iso27001",
       "nist",
-      "attack"
+      "attack",
+      "smb1001"
     ],
     "genericCert": false,
     "dictionary": 3,

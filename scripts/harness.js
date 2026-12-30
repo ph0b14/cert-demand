@@ -37,7 +37,7 @@
   // for; set localStorage.phk_country to 'mm' or 'th' on sites both share.
   const country =
     localStorage.getItem('phk_country') ||
-    (jobsdb ? 'th' : jobnet ? 'mm' : jobstreet ? (host.startsWith('my.') ? 'my' : 'sg') : 'au')
+    (jobsdb ? 'th' : jobnet ? 'mm' : jobstreet ? (host.startsWith('my.') ? 'my' : 'sg') : /vietnamworks|itviec|topcv|careerlink\.vn|topdev/.test(host) ? 'vn' : /\.co\.nz$|\.govt\.nz$|^nz\./.test(host) ? 'nz' : 'au')
 
   const body =
     (given.body && document.querySelector(given.body)) ||
@@ -107,8 +107,60 @@
     'bayan baru': 'Penang', 'batu kawan': 'Penang', nilai: 'Negeri Sembilan',
     'bukit raja': 'Selangor', petaling: 'Selangor', muar: 'Johor', 'kl eco city': 'Kuala Lumpur',
   }
+  // Vietnam's cities and provinces, written with or without tone marks. The
+  // key is the name with marks and spaces removed; the value is how it is
+  // stored. Districts of the two big cities are recorded as the city.
+  const VN_PLACE = {
+    hanoi: 'Hanoi', hochiminh: 'Ho Chi Minh City', hochiminhcity: 'Ho Chi Minh City', hcmc: 'Ho Chi Minh City',
+    hcm: 'Ho Chi Minh City', tphcm: 'Ho Chi Minh City', saigon: 'Ho Chi Minh City', thuduc: 'Ho Chi Minh City',
+    danang: 'Da Nang', haiphong: 'Hai Phong', cantho: 'Can Tho', binhduong: 'Binh Duong', dongnai: 'Dong Nai',
+    bacninh: 'Bac Ninh', hue: 'Hue', thuathienhue: 'Hue', quangninh: 'Quang Ninh', khanhhoa: 'Khanh Hoa',
+    nhatrang: 'Khanh Hoa', bariavungtau: 'Ba Ria - Vung Tau', vungtau: 'Ba Ria - Vung Tau', longan: 'Long An',
+    hungyen: 'Hung Yen', haiduong: 'Hai Duong', vinhphuc: 'Vinh Phuc', thainguyen: 'Thai Nguyen',
+    bacgiang: 'Bac Giang', nghean: 'Nghe An', thanhhoa: 'Thanh Hoa', quangnam: 'Quang Nam', binhdinh: 'Binh Dinh',
+    quynhon: 'Binh Dinh', lamdong: 'Lam Dong', dalat: 'Lam Dong', hanam: 'Ha Nam', namdinh: 'Nam Dinh',
+    tayninh: 'Tay Ninh', daklak: 'Dak Lak', kiengiang: 'Kien Giang', phuquoc: 'Kien Giang',
+  }
+  const vnKey = (x) =>
+    x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^a-z]/gi, '').toLowerCase()
+  const STATE_VN =
+    /(H[àa] ?N[ộo]i|H[ồo] ?Ch[íi] ?Minh(?: City)?|TP\.? ?HCM|HCMC|\bHCM\b|S[àa]i ?G[òo]n|Th[ủu] Đ[ứu]c|Thu Duc|Đ[àa] ?N[ẵa]ng|Da ?Nang|H[ảa]i ?Ph[òo]ng|C[ầa]n ?Th[ơo]|B[ìi]nh ?D[ưu][ơo]ng|Đ[ồo]ng ?Nai|Dong ?Nai|B[ắa]c ?Ninh|Th[ừu]a Thi[êe]n Hu[ếe]|(?<![A-Za-z])Hu[ếe](?![A-Za-zÀ-ỹ])|Qu[ảa]ng ?Ninh|Kh[áa]nh ?H[òo]a|Nha ?Trang|B[àa] R[ịi]a|V[ũu]ng ?T[àa]u|Long ?An|H[ưu]ng ?Y[êe]n|H[ảa]i ?D[ưu][ơo]ng|V[ĩi]nh ?Ph[úu]c|Th[áa]i ?Nguy[êe]n|B[ắa]c ?Giang|Ngh[ệe] ?An|Thanh ?H[óo]a|Qu[ảa]ng ?Nam|B[ìi]nh ?Đ[ịi]nh|Binh ?Dinh|Quy ?Nh[ơo]n|L[âa]m ?Đ[ồo]ng|Lam ?Dong|Đ[àa] ?L[ạa]t|Da ?Lat|H[àa] ?Nam|Nam ?Đ[ịi]nh|Nam ?Dinh|T[âa]y ?Ninh|Đ[ắa]k ?L[ắa]k|Dak ?Lak|Ki[êe]n ?Giang|Ph[úu] ?Qu[ốo]c)/i
+  // New Zealand's regions, and the cities and towns adverts name instead.
+  const NZ_PLACE = {
+    auckland: 'Auckland', 'north shore': 'Auckland', manukau: 'Auckland', albany: 'Auckland', takapuna: 'Auckland',
+    penrose: 'Auckland', 'east tamaki': 'Auckland', 'mount wellington': 'Auckland',
+    wellington: 'Wellington', 'lower hutt': 'Wellington', 'upper hutt': 'Wellington', porirua: 'Wellington',
+    petone: 'Wellington', kapiti: 'Wellington', masterton: 'Wellington', wairarapa: 'Wellington', canterbury: 'Canterbury', christchurch: 'Canterbury',
+    waikato: 'Waikato', hamilton: 'Waikato', 'bay of plenty': 'Bay of Plenty', tauranga: 'Bay of Plenty',
+    rotorua: 'Bay of Plenty', otago: 'Otago', dunedin: 'Otago', queenstown: 'Otago',
+    manawatu: 'Manawatū-Whanganui', 'manawatū': 'Manawatū-Whanganui', 'palmerston north': 'Manawatū-Whanganui',
+    whanganui: 'Manawatū-Whanganui', "hawke's bay": "Hawke's Bay", 'hawkes bay': "Hawke's Bay", napier: "Hawke's Bay",
+    hastings: "Hawke's Bay", taranaki: 'Taranaki', 'new plymouth': 'Taranaki', northland: 'Northland',
+    whangarei: 'Northland', 'whangārei': 'Northland', southland: 'Southland', invercargill: 'Southland',
+    nelson: 'Nelson', tasman: 'Tasman', marlborough: 'Marlborough', blenheim: 'Marlborough', gisborne: 'Gisborne',
+    'west coast': 'West Coast',
+  }
+  const STATE_NZ =
+    /\b(Auckland|North Shore|Manukau|Albany|Takapuna|Penrose|East Tamaki|Mount Wellington|Wellington|Lower Hutt|Upper Hutt|Porirua|Petone|Kapiti|Masterton|Wairarapa|Canterbury|Christchurch|Waikato|Hamilton|Bay of Plenty|Tauranga|Rotorua|Otago|Dunedin|Queenstown|Manawat[uū]|Palmerston North|Whanganui|Hawke['’]?s Bay|Napier|Hastings|Taranaki|New Plymouth|Northland|Whang[aā]rei|Southland|Invercargill|Nelson|Tasman|Marlborough|Blenheim|Gisborne|West Coast)\b/i
+  // Canada's provinces and territories, stored by name. An advert may give the
+  // two-letter code after a comma or in brackets ("Toronto, ON", "Ottawa (ON)"),
+  // the name, or only a city.
+  const CA_CODE = { ON: 'Ontario', QC: 'Quebec', BC: 'British Columbia', AB: 'Alberta', MB: 'Manitoba', SK: 'Saskatchewan', NS: 'Nova Scotia', NB: 'New Brunswick', NL: 'Newfoundland and Labrador', PE: 'Prince Edward Island', PEI: 'Prince Edward Island', YT: 'Yukon', NT: 'Northwest Territories', NU: 'Nunavut' }
+  const CA_NAME = { ontario: 'Ontario', quebec: 'Quebec', 'québec': 'Quebec', 'british columbia': 'British Columbia', 'colombie-britannique': 'British Columbia', alberta: 'Alberta', manitoba: 'Manitoba', saskatchewan: 'Saskatchewan', 'nova scotia': 'Nova Scotia', 'nouvelle-écosse': 'Nova Scotia', 'new brunswick': 'New Brunswick', 'nouveau-brunswick': 'New Brunswick', 'newfoundland and labrador': 'Newfoundland and Labrador', newfoundland: 'Newfoundland and Labrador', 'prince edward island': 'Prince Edward Island', yukon: 'Yukon', 'northwest territories': 'Northwest Territories', nunavut: 'Nunavut' }
+  const CA_CITY = { toronto: 'Ontario', 'greater toronto area': 'Ontario', ottawa: 'Ontario', mississauga: 'Ontario', markham: 'Ontario', waterloo: 'Ontario', kitchener: 'Ontario', brampton: 'Ontario', oakville: 'Ontario', vaughan: 'Ontario', kanata: 'Ontario', 'north york': 'Ontario', scarborough: 'Ontario', etobicoke: 'Ontario', burlington: 'Ontario', guelph: 'Ontario', montreal: 'Quebec', 'montréal': 'Quebec', laval: 'Quebec', gatineau: 'Quebec', longueuil: 'Quebec', sherbrooke: 'Quebec', 'quebec city': 'Quebec', vancouver: 'British Columbia', burnaby: 'British Columbia', kelowna: 'British Columbia', calgary: 'Alberta', edmonton: 'Alberta', winnipeg: 'Manitoba', regina: 'Saskatchewan', saskatoon: 'Saskatchewan', halifax: 'Nova Scotia', fredericton: 'New Brunswick', moncton: 'New Brunswick', "st. john's": 'Newfoundland and Labrador', charlottetown: 'Prince Edward Island', whitehorse: 'Yukon', yellowknife: 'Northwest Territories' }
+  const CA_RE = new RegExp('(?:,\\s*|\\()(' + Object.keys(CA_CODE).join('|') + ')\\b|\\b(' + [...Object.keys(CA_NAME), ...Object.keys(CA_CITY)].map((k) => k.replace('.', '\\.')).join('|') + ')\\b', 'gi')
+  /** The last province a piece of text names, or null. Codes are case-sensitive: "on" is a word. */
+  const caPlace = (t) => {
+    let out = null
+    for (const m of t.matchAll(CA_RE)) {
+      if (m[1]) { if (m[1] === m[1].toUpperCase()) out = CA_CODE[m[1]] }
+      else out = CA_NAME[m[2].toLowerCase()] || CA_CITY[m[2].toLowerCase()] || out
+    }
+    return out
+  }
+  const BADGES = /\s\((?:On-site|Hybrid|Remote)\)|\sPosted\s|\sViewed\b|\sReposted\s|\s\d+ (?:connections?|school|company)|\sActively|\sPromoted|\sBe an early|\sYou’d be/
   const STATE =
-    country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : country === 'my' ? STATE_MY : STATE_AU
+    country === 'ca' ? /(?!)/ : country === 'nz' ? STATE_NZ : country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : country === 'my' ? STATE_MY : country === 'vn' ? STATE_VN : STATE_AU
   // A reader that fetched the advert instead of opening it passes the place
   // in `loc`: the page on screen is then a list of results, not the advert.
   const loc = given.loc !== undefined
@@ -119,12 +171,33 @@
       ? (ld.match(/"addressRegion"\s*:\s*"([^"]*)"/) || [])[1] || ''
       : document.querySelector('.job-details-jobs-unified-top-card__primary-description-container')
           ?.innerText || ''
-  let state = (loc.match(STATE) ||
+  // New Zealand, when a reader passes the place: a LinkedIn card runs title,
+  // employer, place, then badges, and an employer's name can hold a town
+  // ("Hamilton Jet", in Christchurch). The last place named before the badges
+  // is the advert's. A card that names none ("New Zealand (Remote)") has no
+  // region, and the advert's text is not searched for one.
+  const nzGiven = country === 'nz' && given.loc
+  const nzLoc = nzGiven
+    ? [...loc
+        .split(/\s\((?:On-site|Hybrid|Remote)\)|\sPosted\s|\sViewed\b|\sReposted\s|\s\d+ (?:connections?|school|company)|\sActively|\sPromoted|\sBe an early/)[0]
+        .matchAll(new RegExp(STATE.source, 'gi'))].pop() || [null]
+    : null
+  let state = (nzLoc ||
+    loc.match(STATE) ||
     text.slice(0, 400).match(STATE) ||
     // The place is in the page's heading, outside the advert's own text. Not
     // for Australia: its state codes (SA, WA, NT, ACT) are ordinary words.
     (country !== 'au' && given.loc === undefined && (document.body.innerText || '').slice(0, 1500).match(STATE)) || [null])[0]
   if (state && /^nay ?pyi ?taw$|^naypyidaw$/i.test(state)) state = 'Nay Pyi Taw'
+  // Canada: from the place a reader passed, cut at a result card's badges; or
+  // from the page's own place line. The advert's text is not searched.
+  if (country === 'ca') state = caPlace(given.loc !== undefined ? String(given.loc).split(BADGES)[0] : loc)
+  if (state && country === 'nz') state = NZ_PLACE[state.toLowerCase().replace('’', "'")] || null
+  if (state && country === 'vn') {
+    let k = vnKey(state)
+    if (k.startsWith('baria')) k = 'bariavungtau'
+    state = VN_PLACE[k] || null
+  }
   if (state && country === 'my') {
     const k = state.toLowerCase()
     // Written as the advert may have cased it; stored one way.
@@ -155,7 +228,7 @@
   // mid-advert, and a Thai line naming CISSP must not be dropped before the
   // extractor ever sees it.
   const CRED =
-    /certif|credential|qualificat|accredit|endorse|licen[cs]e|clearance|citizen|Singaporean|work pass|employment pass|permanent resident|right to work|Malaysians?\s+(?:only|citizen|national|and|or|\/|&)|(?:open|only|restricted|limited)\s+to\s+(?:Malaysian|local)|locals?\s+only|local\s+candidates?|warganegara|pemastautin|work\s+(?:permit|visa)|\bvisa\b|sponsorship|expatriate|ใบรับรอง|ประกาศนียบัตร|คุณสมบัติ|ประสบการณ์|ปริญญา|สัญชาติไทย|ใบอนุญาตทำงาน|ความรู้|လက်မှတ်|အရည်အချင်း|ဘွဲ့|အတွေ့အကြုံ|နိုင်ငံသား/i
+    /certif|credential|qualificat|accredit|endorse|licen[cs]e|clearance|citizen|Singaporean|work pass|employment pass|permanent resident|right to work|Malaysians?\s+(?:only|citizen|national|and|or|\/|&)|(?:open|only|restricted|limited)\s+to\s+(?:Malaysian|local)|locals?\s+only|local\s+candidates?|warganegara|pemastautin|work\s+(?:permit|visa)|\bvisa\b|sponsorship|expatriate|accréditation|habilitation|cote de sécurité|cote de fiabilité|citoyen|résident|permis de travail|bilingu|legally entitled|eligible to work|authorized to work|reliability status|controlled goods|chứng chỉ|chứng nhận|bằng cấp|giấy phép|quốc tịch|công dân|người nước ngoài|ngoại ngữ|kinh nghiệm|tốt nghiệp|trình độ|ưu tiên|ใบรับรอง|ประกาศนียบัตร|คุณสมบัติ|ประสบการณ์|ปริญญา|สัญชาติไทย|ใบอนุญาตทำงาน|ความรู้|လက်မှတ်|အရည်အချင်း|ဘွဲ့|အတွေ့အကြုံ|နိုင်ငံသား/i
   const ACRONYM = /\b(?:[A-Z]{2,}[A-Za-z0-9|+\-]{0,10}|[A-Z]{2}[\s-]?\d{3})\b/
   // Names that are not all capitals. A bullet reading only "CompTIA Security+"
   // matches neither rule above, and was dropped before the extractor saw it.
@@ -219,7 +292,7 @@
     url:
       given.url ||
       (seek
-        ? (jobsdb ? 'https://th.jobsdb.com' : jobstreet ? 'https://' + host : 'https://au.seek.com') + location.pathname
+        ? (jobsdb ? 'https://th.jobsdb.com' : jobstreet || host.endsWith('.co.nz') || host.startsWith('nz.') ? 'https://' + host : 'https://au.seek.com') + location.pathname
         : jobnet
           ? 'https://www.jobnet.com.mm' + location.pathname
           : 'https://www.linkedin.com/jobs/view/' + id.replace('li-', '') + '/'),
@@ -238,7 +311,7 @@
           : '') || null,
     sentences: kept,
     capturedAt: new Date().toISOString().slice(0, 10),
-    harness: 10,
+    harness: 13,
   }
   // The pay line was looked for on this visit, whether or not the advert prints one.
   if (seek || 'salary' in given) row.payChecked = row.capturedAt

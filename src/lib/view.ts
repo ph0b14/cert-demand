@@ -140,7 +140,12 @@ export function coverage(c: any, heldIdx: Set<number>) {
     } else for (const i of cs) gain.set(i, (gain.get(i) ?? 0) + 1)
     byRole.set(ri, e)
   }
-  return { matched, total: c.ads.length as number, byRole, next: [...gain].sort((a, b) => b[1] - a[1]) }
+  // Of two certifications that would open the same number of ads, the harder one leads.
+  const lvl = (i: number) => D.certs[i].level ?? -1
+  const next = [...gain].sort(
+    (a, b) => b[1] - a[1] || lvl(b[0]) - lvl(a[0]) || String(D.certs[a[0]].name).localeCompare(String(D.certs[b[0]].name)),
+  )
+  return { matched, total: c.ads.length as number, byRole, next }
 }
 
 /** Arrow keys move between the buttons of a tab list or segmented control. */
@@ -519,7 +524,12 @@ export function levelOne(xs: number[], all: number[], where: string) {
 
 /** "A$120k", "S$6.5k": an amount short enough to sit on an axis. */
 export const money = (v: number, symbol: string) =>
-  symbol + (v >= 1000 ? `${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k` : String(Math.round(v)))
+  symbol +
+  (v >= 1e6
+    ? `${+(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)}M`
+    : v >= 1000
+      ? `${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k`
+      : String(Math.round(v)))
 /** Round axis values that cover lo to hi in about five steps. */
 function axisTicks(lo: number, hi: number) {
   const raw = (hi - lo || hi || 1) / 5

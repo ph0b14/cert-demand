@@ -201,7 +201,9 @@ export function extract(row, cc) {
     unknownCerts: [...unknown.values()],
     clearance: pick('clearance')?.id ?? null,
     residency: pick('residency')?.id ?? null,
-    frameworks: lists.frameworks.filter((f) => S.some((s) => f.re.test(s))).map((f) => f.id),
+    // A framework rule may be limited to some countries (`in`), as the others are: "PSR" is New Zealand's
+    // protective security requirements there and a payments regulation in Singapore.
+    frameworks: lists.frameworks.filter((f) => (!f.in || !cc || f.in.includes(cc)) && S.some((s) => f.re.test(s))).map((f) => f.id),
     genericCert: genericHit ? quote(genericHit, genericRe) : null,
     dictionary: DICT.version,
   }

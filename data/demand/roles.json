@@ -205,9 +205,63 @@
     },
     {
       "id": "nz",
+      "pay": { "period": "year", "symbol": "NZ$", "min": 30000, "max": 600000, "not": "USD|US\\$|AUD|A\\$|AU\\$|GBP|EUR|[£€]" },
       "label": "New Zealand",
       "demonym": "New Zealand",
-      "status": "planned"
+      "zones": ["Pacific/Auckland", "Pacific/Chatham"],
+      "status": "live",
+      "board": {
+        "label": "SEEK “cyber security”",
+        "listed": 282,
+        "on": "2026-12-30",
+        "note": "Keyword search total on nz.seek.com. Most results are not security practice, so every title is judged before an advert is read.",
+        "scans": [
+          {
+            "page": "SEEK New Zealand, 8 role searches",
+            "titles": 508,
+            "practitioner": 70
+          },
+          {
+            "page": "jobs.govt.nz, 5 keyword searches",
+            "titles": 75,
+            "practitioner": 5
+          }
+        ],
+        "scanNote": "Every title was judged before any advert was opened, and SEEK was read at one advert every 10 seconds. LinkedIn New Zealand was walked for “cyber security” and 5 further searches until they stopped returning new titles; 98 adverts were read there. Read in the last days of December, when few new adverts are posted."
+      },
+      "areas": "regions",
+      "frameworkNote": "The NZISM is the Government’s information security manual and the PSR its protective security requirements; HISO 10029 is the health sector’s security framework. The Privacy Act 2020 is New Zealand’s privacy law.",
+      "note": "New Zealand is a small market: 104 adverts, half in Auckland and a third in Wellington. Counted here: LinkedIn, SEEK and the government’s jobs.govt.nz, which closes in February 2027. Trade Me Jobs and Indeed are not used because of their terms, and Jora New Zealand has closed. Only a third of adverts name a certification. Government and defence work asks for a security clearance."
+    },
+    {
+      "id": "ca",
+      "pay": { "period": "year", "symbol": "C$", "min": 30000, "max": 800000, "not": "USD|US\\$|GBP|EUR|[£€]" },
+      "label": "Canada",
+      "demonym": "Canadian",
+      "zones": ["America/Toronto", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/St_Johns", "America/Regina", "America/Montreal", "America/Moncton", "America/Whitehorse", "America/Yellowknife", "America/Iqaluit"],
+      "status": "live",
+      "board": {
+        "label": "CareerBeacon “cyber security”",
+        "listed": 269,
+        "on": "2026-12-30",
+        "note": "Keyword search total on careerbeacon.com. LinkedIn stops listing at 1,000 for the same words, and Job Bank listed 32 under “cybersecurity”. Every title is judged before an advert is read.",
+        "scans": [
+          {
+            "page": "CareerBeacon, 17 result pages of 4 searches in English and French",
+            "titles": 309,
+            "practitioner": 144
+          },
+          {
+            "page": "Job Bank, 6 searches",
+            "titles": 45,
+            "practitioner": 37
+          }
+        ],
+        "scanNote": "Every title was judged before any advert was opened, in English and French. CareerBeacon and Job Bank were read at one advert every 12 seconds. LinkedIn Canada was walked to its 1,000-result ceiling for “cyber security”, then for audit and governance, identity and access, and offensive security; 1,626 adverts were read there, and the same job advertised in several cities is counted once."
+      },
+      "areas": "provinces",
+      "frameworkNote": "PIPEDA is the federal privacy law and Law 25 Quebec’s; OSFI B-13 is the banking regulator’s technology and cyber risk guideline; ITSG-33 is the Government of Canada’s security control catalogue, and Protected B its sensitivity level for most departmental data.",
+      "note": "Counted here: LinkedIn, CareerBeacon and the federal Job Bank. Indeed is not used, and Eluta’s robots file closes its search pages. About one advert in twelve is written in French. LinkedIn’s result cards print pay under provincial pay-transparency rules, so Canada has more pay lines than any other country here. Government and defence work asks for Reliability Status or a Secret clearance, which in practice needs years of residence in Canada."
     },
     {
       "id": "gb",
@@ -252,7 +306,7 @@
     },
     {
       "id": "my",
-      "pay": { "period": "month", "symbol": "RM", "min": 1500, "max": 80000, "not": "USD|US\\$|SGD|S\\$|AUD|GBP|EUR|[£€]" },
+      "pay": { "period": "month", "symbol": "RM", "min": 1500, "max": 80000, "dots": true, "not": "USD|US\\$|SGD|S\\$|AUD|GBP|EUR|[£€]" },
       "label": "Malaysia",
       "demonym": "Malaysian",
       "zones": ["Asia/Kuala_Lumpur", "Asia/Kuching"],
@@ -274,6 +328,41 @@
       "areas": "states",
       "frameworkNote": "BNM RMiT is Bank Negara Malaysia’s Risk Management in Technology policy for financial institutions; PDPA here is Malaysia’s Personal Data Protection Act 2010; the Cyber Security Act 2024 is the law covering national critical information infrastructure.",
       "note": "Counted here: LinkedIn and JobStreet. Indeed, Foundit and Maukerja are not used, because their terms rule out automated reading. Most adverts are in Kuala Lumpur and Selangor, and seven say they are open to Malaysian citizens only."
+    },
+    {
+      "id": "vn",
+      "pay": { "period": "month", "symbol": "₫", "min": 3000000, "max": 400000000, "dots": true, "not": "USD|US\\$|\\$|SGD|EUR|JPY|[£€¥]" },
+      "label": "Vietnam",
+      "demonym": "Vietnamese",
+      "zones": ["Asia/Ho_Chi_Minh", "Asia/Saigon"],
+      "status": "live",
+      "board": {
+        "label": "TopCV “cyber security”",
+        "listed": 58,
+        "on": "2026-12-30",
+        "note": "Keyword search total on topcv.vn. The same day VietnamWorks listed 60 for “bảo mật” and 18 for “cyber security”, and CareerLink 133 for “security”, most of them guards and shop staff. Every title is judged before an advert is read.",
+        "scans": [
+          {
+            "page": "TopCV, every result of 11 searches",
+            "titles": 178,
+            "practitioner": 83
+          },
+          {
+            "page": "VietnamWorks, every result of 13 searches",
+            "titles": 226,
+            "practitioner": 54
+          },
+          {
+            "page": "CareerLink, 9 searches",
+            "titles": 360,
+            "practitioner": 18
+          }
+        ],
+        "scanNote": "Every title was judged before any advert was opened, in English and Vietnamese, and each board was read at one advert every 12 seconds. LinkedIn Vietnam was walked for “cyber security” and 7 further searches until they stopped returning new titles; 216 adverts were read there."
+      },
+      "areas": "provinces",
+      "frameworkNote": "The Cybersecurity Law, the personal data protection law (Decree 13/2023, then the 2025 Law) and the State Bank of Vietnam’s circulars are what Vietnamese adverts name. “Cấp độ” is the national scheme that grades an information system’s security level from 1 to 5.",
+      "note": "About four in ten Vietnamese adverts are written wholly or partly in Vietnamese; certification names stay in Latin script in both. Counted here: LinkedIn, TopCV, VietnamWorks and CareerLink. ITviec, CareerViet and Indeed are not used because of their terms. No counted advert states a nationality rule. Most adverts say pay is negotiable; a few quote US dollars, which are not converted."
     },
     {
       "id": "us",

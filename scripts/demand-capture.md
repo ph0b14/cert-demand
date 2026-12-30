@@ -375,14 +375,184 @@ first advert. On 2026-12-30:
   Incident Responder (CCIR)", "GWAB" and "CCSM".
 - **Pay.** Monthly, in RM; the rule drops figures in other currencies (a few
   JobStreet adverts for Malaysian jobs quote SGD) and anything under RM 1,500,
-  which is an intern allowance. Two adverts write thousands with a dot
-  ("RM 4.000") and are not read as pay. Only JobStreet prints pay, so only
+  which is an intern allowance. A few adverts write thousands with a dot
+  ("RM 4.000"); the pay rule's `dots` flag reads those as thousands. Only JobStreet prints pay, so only
   Security Engineer and SOC Analyst have enough figures for a chart, and the
   Insights page shows no role comparison yet.
 - **Titles.** "Security" in a Malaysian title is very often guarding: 14 of
   the 31 titles dropped after reading the advert were guards, CCTV or site
   security. "Securities Operations" is finance. Four real security jobs were
   rescued from the gate, one of them a misspelt "Penetrating Testing Intern".
+
+### Vietnam
+
+First hunt 2026-12-30: 371 adverts read, 292 counted. Four sources: LinkedIn
+(`geoId=104195383`, 216 read), TopCV (83), VietnamWorks (54) and CareerLink
+(18).
+
+| board | how to search | notes |
+|---|---|---|
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=104195383` | one pool of about 210 security adverts; every search after the first returns the same ones |
+| TopCV | `topcv.vn/tim-viec-lam-<words-with-hyphens>`, then `?page=2` | the most precise board; adverts also sit under `/brand/<x>/tuyen-dung/<slug>-j<id>.html` |
+| VietnamWorks | `vietnamworks.com/viec-lam?q=<words>&page=N` | 50 a page; a page past the last shows suggestions, not results |
+| CareerLink | `careerlink.vn/vieclam/list?keyword_use=A&keyword=<words>&page=N` | loose search: 360 titles for 18 security jobs |
+
+**Sites not read, and why** (terms and robots files read on 2026-12-30):
+
+- **CareerViet**: the terms forbid any "engine, software, tool, agent" or
+  "intelligent agents" navigating or searching the site.
+- **ITviec**: the terms say site content may not be taken, copied or
+  downloaded without written consent, beyond what is necessary. Left out; the
+  owner can decide otherwise.
+- **Indeed**: as everywhere, the terms forbid automated access.
+- **TopCV** has no clause on automated reading and its robots file allows job
+  pages. It answers 403 to anything that is not a browser, so it is read only
+  in the owner's browser, and reading stops if a check appears.
+- **CareerLink**'s robots file bars Anthropic's training crawlers by name and
+  says in a comment that user-directed agents follow the shared rules, which
+  allow job pages. **VietnamWorks**' terms mention only mass account
+  registration. Say all of this in the report.
+
+**The reader.** TopCV, VietnamWorks and CareerLink all carry a schema.org
+JobPosting block on the advert page, so one script reads all three:
+`scripts/scan-ld.js`, stored as `phk_ld` (`__ldList()`, `__ldCands()`,
+`__ldRead(paceMs)`). It takes the advert's text from that block, cuts it at
+the benefits heading ("Quyền lợi") because "we pay for your certification
+exams" is not a requirement, and passes employer, place and the printed pay
+line to the capture script. The LinkedIn walker now lives in
+`scripts/walk-linkedin.js`.
+
+**What Vietnam needed that the others did not.**
+
+- **Vietnamese titles.** The role classifier, the title gates and the level
+  reader all learned Vietnamese on this hunt: "bảo mật", "an ninh mạng",
+  "an toàn thông tin" (ATTT) name the field; "kiểm thử xâm nhập" is
+  penetration testing, "giám sát an toàn thông tin" is SOC, "xử lý sự cố" is
+  incident response; "chuyên viên cao cấp" (CVCC) and "chuyên gia" are senior,
+  "trưởng phòng" and "giám đốc" management, "thực tập sinh" and "fresher"
+  junior. Before that the classifier dropped 41 real security jobs as naming
+  no security field. "Tư vấn giải pháp" and "tư vấn kỹ thuật" are presales;
+  "bảo vệ", "bảo an" and a bare "nhân viên an ninh" are guards.
+- **Places.** `areas: "provinces"`. Names are stored without tone marks
+  ("Hanoi", "Ho Chi Minh City", "Da Nang"). LinkedIn often prints only a
+  district or ward: the common districts of the two big cities are mapped to
+  their city when the rows are saved, and an unknown ward stays unplaced.
+- **Pay.** Monthly, in dong. "20tr", "20 triệu" and "20.000.000" all mean
+  twenty million; `payOf` learned "tr"/"triệu" and dot-separated thousands
+  (`dots` on the pay rule). Most adverts say "Thương lượng" or "Thoả thuận"
+  (negotiable). Lines in US dollars are kept as worded and not counted: there
+  is no honest fixed rate to convert them with. `money()` now writes millions
+  as "₫20M".
+- **Regulations.** Four framework rules: the Cybersecurity Law, the personal
+  data protection law (Decree 13/2023 and the 2025 Law), the system security
+  level scheme ("cấp độ"), and the State Bank of Vietnam's rules (NHNN/SBV).
+- **Nationality.** A rule for "Vietnamese nationals only" exists; no counted
+  advert states one.
+- **"A certification is wanted, none named"** learned the Vietnamese forms:
+  "Có chứng chỉ về bảo mật", "chứng chỉ ... là lợi thế".
+- **Left uncounted**: "CSSP" (probably CISSP or CCSP; the advert does not say
+  which). OffSec's SOC-200 course is counted as OSDA.
+- **Titles read and dropped**: 19, among them guards and site security, QA
+  engineers testing security products, presales, and one Workday job that is
+  in Canada. Two jobs were rescued from the gate.
+
+### New Zealand
+
+First hunt 2026-12-30: 173 adverts read, 104 counted. Three sources: LinkedIn
+(`geoId=105490917`, 98 read), SEEK (70) and jobs.govt.nz (5). More than half
+of SEEK's adverts are also on LinkedIn: 53 duplicates.
+
+- **SEEK New Zealand is `nz.seek.com`** (`www.seek.co.nz` redirects there).
+  Same platform and same reader as Australia (`scripts/scan-seek.js`), same
+  robots file: `*/job/` is disallowed for all agents, so it is read in the
+  owner's browser at one advert every 10 seconds, and the report says so.
+- **jobs.govt.nz** carries a JobPosting block, so `scripts/scan-ld.js` reads
+  it. Its results turn pages with a form button, not a link. It stops taking
+  new vacancies on 1 February 2027 and closes on 1 March 2027; after that,
+  government jobs are on each agency's own careers site.
+- **Not read**: Trade Me Jobs (terms: "You may not use a robot, spider,
+  scraper or other unauthorised automated means to access the Site") and
+  Indeed. Jora New Zealand has closed: every page answers 410.
+- **Regions.** `areas: "regions"`. Towns map to their region (`NZ_PLACE`):
+  Christchurch is Canterbury, Hamilton is Waikato, Lower Hutt and Masterton
+  are Wellington. On a LinkedIn card the last place named before the badges is
+  the advert's, because an employer's name can hold a town; a card that says
+  only "New Zealand (Remote)" has no region.
+- **Citizenship and work rights.** Three rules, all `in: nz`. Most adverts
+  that say anything say "the right to work in New Zealand" or "a valid work
+  visa", which is the rights rule. A sentence that lists citizens and
+  residents and then adds "or a valid visa" is a rights rule too, not a
+  residency one: the residency and citizenship patterns stand down when the
+  rest of the sentence offers a visa or the right to work. "Visa sponsorship
+  is not available" counts as rights.
+- **Clearance.** Top Secret, Secret and Confidential are New Zealand's levels;
+  an advert that says only "security clearance" is level unstated.
+- **Frameworks**: NZISM, PSR, the Privacy Act 2020, HISO, SMB1001.
+- **Pay** is yearly in NZ dollars. Contract rates written "$120-$130p/h" are
+  read as hourly.
+- **Titles read and dropped**: 10 (a lawyer, building and hospital security,
+  AI-training piecework, presales). One rescued: a chief information security
+  officer whose title says "General Manager, Sector Advisory (CISO)".
+- "OWSE" is counted as OSWE: the advert lists it after OSCP, OSCE and GXPN.
+
+### Canada
+
+First hunt 2026-12-30: 1,806 adverts read, 1,188 counted. Three sources:
+LinkedIn (`geoId=101174742`, 1,626 read), CareerBeacon (144) and Job Bank (36).
+LinkedIn posts the same job once per city, so duplicates are heavy: 567.
+
+| board | how to search | notes |
+|---|---|---|
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=101174742` | stops at 1,000 results a search; narrower searches (audit and GRC, identity, offensive) reach the rest. Raise `window.__dry` to 6 or 10: the first pages of every search repeat |
+| CareerBeacon | `careerbeacon.com/en/jobs?q=<words>&page=N`, French at `/fr/offres?q=` | 25 a page, 20 pages at most; cards are not links, each carries `data-posting_url`; its own adverts are `/job/<n>/`, carried ones `/job-<feed>/<n>/`, French `/emplois…` |
+| Job Bank | `jobbank.gc.ca/jobsearch/jobsearch?searchstring=<word>` | titles are occupation names ("systems security analyst"), so search "cybersecurity", "information security", "systems security"; "cyber security" returns nothing |
+
+- **Terms** (read 2026-12-30). **Job Bank**'s robots file asks only for a
+  five-second crawl delay, and its terms cover accounts, not reading.
+  **CareerBeacon** publishes `/llms.txt`, allows user-directed agents in its
+  robots file, and forbids using the site to train AI models or harvesting
+  personal information. **Eluta**'s robots file disallows `/search/`.
+  **Indeed** is not used. Workopolis, Monster, Talent.com and Jobillico answer
+  403 to anything but a browser and were not opened.
+- **CareerBeacon shows a sign-up pop-up and a terms banner.** Neither is
+  accepted. The pop-up traps keyboard focus, which makes a copy grab the page
+  instead of the rows: close it with its own close button before copying, and
+  check `document.activeElement` is the text box.
+- **Provinces.** `areas: "provinces"`, stored by name. A place may be a code
+  after a comma or in brackets ("Toronto, ON", "Ottawa (ON)"), a name, or a
+  city; the last one before a LinkedIn card's badges wins ("Bank of Montreal,
+  Calgary, Alberta" is Alberta). "Canada (Remote)" has no province: 15% of
+  counted adverts.
+- **French.** The classifier, level reader and title gates learned French:
+  "sécurité", "conseiller", "gestion des identités", "tests d'intrusion",
+  "directeur", "gestionnaire", "stagiaire". "Chef d'équipe" is a team lead:
+  the exclusion list had "chef" as a cook, which dropped a Hitachi incident
+  response lead.
+- **Pay.** Yearly, in Canadian dollars. LinkedIn's result cards print it
+  ("154.4K CAD/yr - 193K CAD/yr"), and the walker now passes that line on as
+  the pay line. CareerBeacon's comes from its JobPosting block; Job Bank's is
+  mostly hourly. Lines in US dollars are not counted.
+- **Citizenship.** Three rules, `in: ca`. Most adverts that say anything say
+  "legally eligible to work in Canada" (rights). A sentence that offers a work
+  permit or a visa, or only gives citizens priority, is not a citizenship rule;
+  the citizen rule needs "must", "required" or "mandatory" beside it.
+- **Clearance.** Reliability Status, Secret (Level II) and Top Secret
+  (Level III). An advert saying only "security clearance" is level unstated.
+- **Frameworks**: ITSG-33, PIPEDA, Quebec's Law 25, OSFI B-13, Protected B /
+  PBMM, PHIPA, the Controlled Goods Program, CPCSC.
+- **Certifications**: CWNA, CWSP, CWNE, CBAP, CTPRP, CTPRA, CCSFP, SAFe SPC
+  and ASIS PSP were added. "PEN-200" is counted as OSCP; "CRSIC" and "CIRISC"
+  as CRISC; "PNCSA" as PCNSA. Left uncounted: "CSSP", "CCISP", "CIM", "CRM".
+- **Titles read and dropped**: 12 (product managers, a lawyer, an instructor,
+  fraud analytics, construction site security, a job at a US air station).
+  Two rescued. "Workday Security Analyst" is filed under identity and access.
+- **LinkedIn's browser storage fills up.** Past about 1,000 rows, clear the
+  rows that are already on disk from `phk_rows` after each save. A batch that
+  holds only the new rows merges safely: nothing is marked gone unless a row
+  in the batch itself came back empty.
+- **Job Bank descriptions carried from other boards arrive with their tags
+  escaped.** The reader decodes them a second time; eight adverts were
+  re-read after this was found.
 
 ## After every hunt
 

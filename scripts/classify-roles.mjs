@@ -27,6 +27,13 @@ export const EXCLUDE = re(
   'security vetting', 'security & surveillance', 'medical & security assist',
   'incident response.{0,16}crew', 'account executive', 'bids & proposals', 'marketplace lead',
   'lecturer', 'course coordinator', 'teacher', 'trainer', 'tutor', 'student',
+  // Vietnamese: sales and presales ("kinh doanh", "tư vấn giải pháp", "tư vấn
+  // kỹ thuật"), lecturers, and guards ("bảo vệ", "bảo an", and "nhân viên an
+  // ninh" unless it goes on to say network or information security).
+  'kinh doanh', 'tư vấn giải pháp', 'tư vấn kỹ thuật', 'giảng viên', 'bảo vệ', 'bảo an',
+  'nhân viên an ninh(?! mạng| thông tin| bảo mật)',
+  // French (Canada): guards, sales and trainers.
+  'agente? de sécurité', 'gardien', 'représentant', 'ventes', 'formateur', 'enseignant',
   'sales', 'pre[- ]?sale', 'account manager', 'business development', 'recruitment consultant',
   'talent acquisition', '^service delivery|service delivery (manager|lead|analyst)', 'help ?desk', 'service desk',
   'electronic security', 'security technician', 'security guard', 'patrol',
@@ -37,7 +44,8 @@ export const EXCLUDE = re(
   'receptionist', 'nurse', 'midwife', 'clinician', 'psycholog', 'physiothera',
   'firefighter', 'paramedic', 'hr manager', 'human resources', 'payroll',
   'accountant', 'bookkeeper', 'marketing', 'social media', 'copywriter',
-  'chef', 'barista', 'cleaner', 'driver', 'warehouse', 'retail assistant',
+  // A cook, not the French "chef d'équipe" (team lead) or "chef de la sécurité".
+  "\\bchef\\b(?! d[e'’])", 'barista', 'cleaner', 'driver', 'warehouse', 'retail assistant',
   // SEEK's deep pages drift into general IT, project delivery and defence
   // engineering, because "cyber security" appears somewhere in the ad body.
   'servicenow', 'technologyone', 'underwriter', 'it administrator',
@@ -156,7 +164,7 @@ export const physicalOnly = (r) => {
 export const RULES = [
   // --- Offensive, ahead of anything saying "analyst" or "engineer"
   [re('penetration test', 'penetration (and|&|/) ?vulnerab', 'penetration & vulnerab', 'pen test', 'pentest', 'offensive secur', 'offensive engineer', 'ethical hack',
-      'security analyst\\s*[-–|]\\s*offensive'), 'pentest-role'],
+      'security analyst\\s*[-–|]\\s*offensive', 'kiểm thử xâm nhập', 'kiểm thử (an toàn|bảo mật)', 'đánh giá,? kiểm thử an toàn', "tests? d.intrusion"), 'pentest-role'],
   [re('red team', 'adversary simulation', 'purple team'), 'redteam'],
   [re('application security', 'appsec', 'product security', 'secure code', 'bug bounty'), 'appsec-role'],
 
@@ -167,7 +175,7 @@ export const RULES = [
   [re('threat hunt'), 'hunter'],
   [re('digital forensic', '\\bdfir\\b', 'forensic (analyst|investigator|officer)',
       'lead investigator', 'cyber.*investigator'), 'forensics'],
-  [re('incident respon', 'incident manager', 'incident commander', 'incident responder', 'cyber incident'), 'incident-response'],
+  [re('incident respon', 'incident manager', 'incident commander', 'incident responder', 'cyber incident', 'xử lý sự cố', 'ứng cứu sự cố', 'réponse aux incidents', 'gestion des incidents'), 'incident-response'],
   [re('threat detection engineer'), 'detection'],
   [re('vulnerability assess'), 'vuln-mgmt'],
   // "Intelligence Analyst" and "Investigations Analyst - Threats" are threat
@@ -188,7 +196,7 @@ export const RULES = [
   // practitioner job -- so it is excluded from the director pattern.
   [(t) =>
     !/associate director/i.test(t) &&
-    /chief information security|\bciso\b|chief security officer|head of ((cyber|information|it) ?)?security|information security manager|security manager\b|\bdirector\b.*security|manager digital technology/i.test(t),
+    /chief information security|\bciso\b|chief security officer|head of ((cyber|information|it) ?)?security|information security manager|security manager\b|\bdirector\b.*security|manager digital technology|(?:trưởng (?:trung tâm|phòng|bộ phận|ban|khối)|giám đốc)[^,]{0,40}(?:an ninh|an toàn thông tin|bảo mật|attt)|(?:directeur|directrice|chef|vice-président)[^,]{0,40}(?:sécurité|cybersécurité)/i.test(t),
    'leadership'],
 
   // AI security, ahead of architect: "Applied AI Architect, Cybersecurity" is
@@ -211,8 +219,11 @@ export const RULES = [
    'ot-role'],
 
   // --- Platform
-  [re('architect'), 'architect'],
-  [re('identity', '\\biam\\b', 'entra id', 'access management', 'privileged access'), 'iam'],
+  [re('architect', 'kiến trúc'), 'architect'],
+  [re('identity', '\\biam\\b', 'entra id', 'access management', 'privileged access', 'gestion des identités', 'identités et (des )?accès'), 'iam'],
+  // "Workday Security Analyst" configures who may see and do what in the HR
+  // system: access management, not monitoring.
+  [re('workday'), 'iam'],
   [re('devsecops', 'platform security', 'pipeline security'), 'devsecops'],
   [re('cloud', '\\baws\\b', 'azure', '\\bgcp\\b', 'kubernetes',
       'infrastructure (&|and) security', 'security.*infrastructure'), 'cloud-eng'],
@@ -227,9 +238,9 @@ export const RULES = [
    * the scheme. Generic assurance work falls through to GRC below.
    */
   [re('\\birap\\b', 'information security registered assessor'), 'irap'],
-  [re('privacy', 'freedom of information', 'data protection'), 'privacy'],
-  [re('\\b(it)?grc\\b', 'governance', 'compliance', 'audit'), 'grc-analyst'],
-  [re('\\brisk(\\b|_)'), 'risk'],
+  [re('privacy', 'freedom of information', 'data protection', 'dữ liệu cá nhân', 'bảo vệ dữ liệu', 'vie privée', 'renseignements personnels', 'protection des données'), 'privacy'],
+  [re('\\b(it)?grc\\b', 'governance', 'compliance', 'audit', 'tuân thủ', 'kiểm toán', 'gouvernance', 'conformité', 'vérificat'), 'grc-analyst'],
+  [re('\\brisk(\\b|_)', 'rủi ro', 'risques?\\b'), 'risk'],
 
   // AI security ahead of architect and detection: in "Applied AI Architect,
   // Cybersecurity" and "AI Intrusion Detection Engineer" the AI is the
@@ -239,9 +250,12 @@ export const RULES = [
   // --- Generic last
   [re('\\bsoc\\b', 'security operation', 'monitoring', 'defence analyst', 'defense analyst',
       'security analyst', 'cyber ?security analyst', 'cybersecurity analyst', 'analyst', 'security analysis',
-      'นักวิเคราะห์.{0,4}ความ(มั่นคง)?ปลอดภัย'), 'soc-role'],
-  [re('consultant', 'advisor', 'advisory'), 'consultant'],
-  [re('engineer', 'specialist', 'administrator', 'researcher', 'lead', 'manager', 'security'), 'sec-eng'],
+      'นักวิเคราะห์.{0,4}ความ(มั่นคง)?ปลอดภัย',
+      'giám sát an (toàn|ninh)', 'phân tích an ninh', 'phân tích bảo mật', 'điều hành an ninh'), 'soc-role'],
+  [re('consultant', 'advisor', 'advisory', 'tư vấn', 'conseill(er|ère)'), 'consultant'],
+  [re('engineer', 'specialist', 'administrator', 'researcher', 'lead', 'manager', 'security',
+      'bảo mật', 'an ninh', 'an toàn thông tin', '\\battt\\b', 'kỹ sư', 'chuyên viên', 'chuyên gia',
+      'sécurité', 'ingénieur', 'spécialiste', 'administrateur'), 'sec-eng'],
 ]
 
 // Titles that mislead. A handful of ads carry a generic title while the body
@@ -298,6 +312,13 @@ const FIELD = re(
   '\\b(it|is|ict|information (systems?|technology)|technology)\\b.{0,12}(audit|risk|governance|compliance)',
   '(audit|risk|governance|compliance).{0,20}\\b(it|ict|technology|information)\\b',
   'ไซเบอร์', 'ความมั่นคงปลอดภัย', 'ความปลอดภัย(ของ)?(ข้อมูล|สารสนเทศ|ระบบ)',
+  // Vietnamese: "bảo mật" (security), "an ninh mạng" (cyber security), "an
+  // toàn thông tin" and its short form ATTT (information security).
+  'bảo mật', 'an ninh mạng', 'an ninh thông tin', 'an toàn thông tin', 'an toàn bảo mật', 'an ninh bảo mật',
+  '\\battt\\b', 'kiểm thử xâm nhập', 'mã độc', 'sự cố an (ninh|toàn)',
+  // French (Canada): "sécurité" and its compounds; "cybersécurité" already matches "cyber".
+  'sécurité', "tests? d.intrusion", 'gestion des identités', 'renseignements personnels', 'vie privée',
+  '(risques?|vérification|gouvernance|conformité).{0,24}\\b(ti|technologi\\w+|informatique)\\b',
 )
 const REVIEWED = JSON.parse(
   readFileSync(new URL('../data/demand/reviewed.json', import.meta.url), 'utf8'),
