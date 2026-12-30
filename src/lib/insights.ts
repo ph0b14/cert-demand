@@ -12,7 +12,7 @@
  */
 import patterns from '../../data/demand/patterns.json'
 import rolesData from '../../data/demand/roles.json'
-import { BY_COUNTRY, postings, type Posting } from './demand'
+import { BY_COUNTRY, certName, postings, roadmapLevel, type Posting } from './demand'
 import { JUNIOR, LEVELS, levelOf, median, payOf, type PayRule } from './level'
 
 /** What an advert says about who may apply, strictest first. */
@@ -111,14 +111,22 @@ export function countryInsights(country: string) {
     }
   }
   const ranked = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  /** Certifications: most named first, and of two named equally often, the harder one first. */
+  const rankedCerts = (m: Map<string, number>) =>
+    [...m].sort(
+      (a, b) =>
+        b[1] - a[1] ||
+        (roadmapLevel(b[0]) ?? -1) - (roadmapLevel(a[0]) ?? -1) ||
+        certName(a[0]).localeCompare(certName(b[0])),
+    )
   return {
     bars,
     byRole,
     /** Certifications named in adverts that state no rule, most named first. */
-    openCerts: ranked(openCerts).slice(0, 8),
+    openCerts: rankedCerts(openCerts).slice(0, 8),
     junior: { n: junior, hard: juniorHard, roles: ranked(juniorRoles).slice(0, 4) },
     levels: { all: levelAll, roles: levels },
-    levelCerts: LEVELS.map((_, i) => ({ withCert: levelWithCert[i], certs: ranked(levelCerts[i]).slice(0, 5) })),
+    levelCerts: LEVELS.map((_, i) => ({ withCert: levelWithCert[i], certs: rankedCerts(levelCerts[i]).slice(0, 5) })),
     /**
      * What the adverts that state pay add up to, per role: how many, the lowest
      * and highest figure, the middle low and middle high (the typical range)

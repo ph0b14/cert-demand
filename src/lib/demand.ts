@@ -258,12 +258,12 @@ export function axisMax(shares: number[]): number {
  * Demand first, because that is what the list is for. Ties are common once
  * the tail is reached — a dozen certifications named three times each — and
  * leaving those in whatever order the data happened to arrive makes the list
- * look arbitrary and shuffle between builds. So ties break on the issuing
- * body, which groups a vendor's certifications together, then on difficulty
- * with the hardest first, so the most demanding credential leads its group.
- * Unscored certifications sort last inside their group (-1 puts them after
- * everything with a score); the name is the final tiebreak, so the order is
- * fully determined and never shuffles between builds.
+ * look arbitrary and shuffle between builds. So ties break on difficulty,
+ * hardest first: of two certifications asked for equally often, the more
+ * demanding one leads. Certifications the roadmap does not score sort after
+ * the scored ones at the same count (-1 puts them last). The issuing body and
+ * then the name settle what is left, so the order is fully determined and
+ * never shuffles between builds.
  */
 export function byDemand<T extends { n: number; id: string }>(
   vendorOf: (id: string) => string,
@@ -272,8 +272,8 @@ export function byDemand<T extends { n: number; id: string }>(
 ) {
   return (a: T, b: T) =>
     b.n - a.n ||
-    vendorOf(a.id).localeCompare(vendorOf(b.id)) ||
     (levelOf(b.id) ?? -1) - (levelOf(a.id) ?? -1) ||
+    vendorOf(a.id).localeCompare(vendorOf(b.id)) ||
     nameOf(a.id).localeCompare(nameOf(b.id))
 }
 
