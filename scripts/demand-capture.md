@@ -497,40 +497,68 @@ of SEEK's adverts are also on LinkedIn: 53 duplicates.
 
 ### Canada
 
-First hunt 2026-12-30: 1,806 adverts read, 1,188 counted. Three sources:
-LinkedIn (`geoId=101174742`, 1,626 read), CareerBeacon (144) and Job Bank (36).
-LinkedIn posts the same job once per city, so duplicates are heavy: 567.
+First hunt 2026-12-30 and 31: 2,408 adverts read, 1,457 counted. Three sources:
+LinkedIn (`geoId=101174742`, 2,067 read), CareerBeacon (305) and Job Bank (36).
+LinkedIn posts the same job once per city, so duplicates are heavy: 738.
 
 | board | how to search | notes |
 |---|---|---|
-| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=101174742` | stops at 1,000 results a search; narrower searches (audit and GRC, identity, offensive) reach the rest. Raise `window.__dry` to 6 or 10: the first pages of every search repeat |
-| CareerBeacon | `careerbeacon.com/en/jobs?q=<words>&page=N`, French at `/fr/offres?q=` | 25 a page, 20 pages at most; cards are not links, each carries `data-posting_url`; its own adverts are `/job/<n>/`, carried ones `/job-<feed>/<n>/`, French `/emplois…` |
-| Job Bank | `jobbank.gc.ca/jobsearch/jobsearch?searchstring=<word>` | titles are occupation names ("systems security analyst"), so search "cybersecurity", "information security", "systems security"; "cyber security" returns nothing |
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=101174742` | stops at 1,000 results a search; role searches reach the rest. Raise `window.__dry` to 8 or 10: the first pages of every search repeat, and a search that stops in its first pages can be restarted with `&start=150` |
+| CareerBeacon | `careerbeacon.com/en/jobs?q=<words>&page=N`, French at `/fr/offres?q=` | 25 a page; cards are not links, each carries `data-posting_url`; its own adverts are `/job/<n>/`, carried ones `/job-<feed>/<n>/`, French `/emplois…` |
+| Job Bank | `jobbank.gc.ca/jobsearch/jobsearch?searchstring=<word>` | titles are occupation names ("systems security analyst"), so search "cybersecurity", "information security", "systems security"; "cyber", "cyber security" and "security analyst" return nothing |
 
 - **Terms** (read 2026-12-30). **Job Bank**'s robots file asks only for a
   five-second crawl delay, and its terms cover accounts, not reading.
   **CareerBeacon** publishes `/llms.txt`, allows user-directed agents in its
   robots file, and forbids using the site to train AI models or harvesting
-  personal information. **Eluta**'s robots file disallows `/search/`.
-  **Indeed** is not used. Workopolis, Monster, Talent.com and Jobillico answer
-  403 to anything but a browser and were not opened.
+  personal information. **Eluta**'s robots file disallows `/search/`, and
+  **Jobillico**'s disallows keyword searches and every result page after the
+  first. **Indeed** is not used. Workopolis, Monster and Talent.com answer 403
+  to anything but a browser and were not opened.
+- **GC Jobs** (the federal public service board) lists every posting on 26
+  pages; of 513 on 2026-12-31, four were security posts, and three of those
+  only point to the employer's own site (CMHC, the Bank of Canada), which
+  LinkedIn already carries. Not added. Its pages show an error box if a script
+  fetches anything in them: browse it by navigation only.
+- **LinkedIn runs dry.** After "cyber security" and eleven role searches, the
+  next ones (vulnerability management, threat intelligence, consulting,
+  identity tools, "jobs in Ottawa") returned 0 to 7 new adverts each. That is
+  the signal to stop. A French search returns the same adverts as the English.
+- **Quebec sits deep.** The first 1,000 results of an English search are
+  mostly Ontario; Quebec's adverts, many in French, came from the later pages
+  of the role searches and took the province from 19% to 25% of counted
+  adverts. Do not stop a Canadian hunt at the first search.
 - **CareerBeacon shows a sign-up pop-up and a terms banner.** Neither is
   accepted. The pop-up traps keyboard focus, which makes a copy grab the page
   instead of the rows: close it with its own close button before copying, and
-  check `document.activeElement` is the text box.
+  check `document.activeElement` is the text box. Its reader skips adverts
+  already in `phk_rows`, so that store is never cleared there; a batch is the
+  rows whose ids were not in it before the read.
+- **CareerBeacon's "security" is often a guard.** "Security Professional" is
+  Allied Universal's guard, "Security Site Manager" Paladin's, and integrators
+  hire "Security Systems Designers" for cameras and doors. The classifier
+  excludes these by title; five more were dropped by hand after reading.
 - **Provinces.** `areas: "provinces"`, stored by name. A place may be a code
   after a comma or in brackets ("Toronto, ON", "Ottawa (ON)"), a name, or a
   city; the last one before a LinkedIn card's badges wins ("Bank of Montreal,
-  Calgary, Alberta" is Alberta). "Canada (Remote)" has no province: 15% of
+  Calgary, Alberta" is Alberta). "Canada (Remote)" has no province: 13% of
   counted adverts.
 - **French.** The classifier, level reader and title gates learned French:
   "sécurité", "conseiller", "gestion des identités", "tests d'intrusion",
   "directeur", "gestionnaire", "stagiaire". "Chef d'équipe" is a team lead:
   the exclusion list had "chef" as a cook, which dropped a Hitachi incident
   response lead.
+- **French words that look like certifications.** JavaScript's `\b` does not
+  know accented letters, so "régime" (a pension plan) was read as GIME on 27
+  adverts: a match glued to an accented letter is now refused. "Sans"
+  (without) is not SANS, "carte OPUS" is a transit pass, not CARTE, "Cape
+  Town" is not CAPE and "CWEs" are weakness enumerations, not CWES. Those four
+  carry a guard (`requires`, or the new case-sensitive `cased`). After any
+  hunt in a new language, list the certifications matched only by a lowercase
+  word and read them.
 - **Pay.** Yearly, in Canadian dollars. LinkedIn's result cards print it
-  ("154.4K CAD/yr - 193K CAD/yr"), and the walker now passes that line on as
-  the pay line. CareerBeacon's comes from its JobPosting block; Job Bank's is
+  ("154.4K CAD/yr - 193K CAD/yr"), and the walker passes that line on as the
+  pay line. CareerBeacon's comes from its JobPosting block; Job Bank's is
   mostly hourly. Lines in US dollars are not counted.
 - **Citizenship.** Three rules, `in: ca`. Most adverts that say anything say
   "legally eligible to work in Canada" (rights). A sentence that offers a work
@@ -540,12 +568,19 @@ LinkedIn posts the same job once per city, so duplicates are heavy: 567.
   (Level III). An advert saying only "security clearance" is level unstated.
 - **Frameworks**: ITSG-33, PIPEDA, Quebec's Law 25, OSFI B-13, Protected B /
   PBMM, PHIPA, the Controlled Goods Program, CPCSC.
-- **Certifications**: CWNA, CWSP, CWNE, CBAP, CTPRP, CTPRA, CCSFP, SAFe SPC
-  and ASIS PSP were added. "PEN-200" is counted as OSCP; "CRSIC" and "CIRISC"
-  as CRISC; "PNCSA" as PCNSA. Left uncounted: "CSSP", "CCISP", "CIM", "CRM".
-- **Titles read and dropped**: 12 (product managers, a lawyer, an instructor,
-  fraud analytics, construction site security, a job at a US air station).
-  Two rescued. "Workday Security Analyst" is filed under identity and access.
+- **Certifications**: CWNA, CWSP, CWNE, CBAP, CTPRP, CTPRA, CCSFP, SAFe SPC,
+  ASIS PSP, Cisco CyberOps Associate, CIMP and SAP's security administrator
+  were added. "PEN-200" is counted as OSCP; "CRSIC" and "CIRISC" as CRISC;
+  "PNCSA" as PCNSA; "NSE/FCP" as Fortinet FCP. Left uncounted: "CSSP",
+  "CCISP", "CIM", "CRM".
+- **Titles.** Lawyers ("Privacy Counsel", "Avocat·e en cybersécurité") and
+  product managers are now excluded by title in every country; before, they
+  were dropped one at a time. 80 Canadian adverts were dropped after reading,
+  most of them general software engineering on an identity or security
+  product (Okta, Kong, AWS IAM Identity Center) or login features inside
+  another product; an IAM developer who implements ForgeRock or SailPoint for
+  an employer is kept. Four were rescued. "Workday Security Analyst" is filed
+  under identity and access.
 - **LinkedIn's browser storage fills up.** Past about 1,000 rows, clear the
   rows that are already on disk from `phk_rows` after each save. A batch that
   holds only the new rows merges safely: nothing is marked gone unless a row
@@ -553,6 +588,54 @@ LinkedIn posts the same job once per city, so duplicates are heavy: 567.
 - **Job Bank descriptions carried from other boards arrive with their tags
   escaped.** The reader decodes them a second time; eight adverts were
   re-read after this was found.
+
+## Auditing what was counted
+
+`python3 scripts/demand-audit.py <cc>` prints four lists to read by hand and
+changes nothing. Run it after every hunt, and on every country after a change
+to the dictionary or the title rules. It was written on 2026-12-31, after the
+Canadian hunt showed mistakes that had been sitting in the older countries.
+
+1. **Certifications matched only by an ordinary word.** French "régime" was
+   GIME, "Cape Town" CAPE, "CWEs" CWES.
+2. **Certifications with nothing about credentials around them.** Most are
+   bullet lines and fine. The rest were the real finds: CISA the US agency
+   (KEV, advisories, the Zero Trust Maturity Model), a firm calling itself
+   "CREST-accredited", "working with a QSA", IRAP the assessment programme,
+   "Nmap NSE scripts", the Canadian Centre for Cyber Security read as
+   CrowdStrike's CCCS, and a guard word, `EnCE`, that matched inside
+   "experience" because guards ignore case.
+3. **Counted titles that may not be security practice.** Read the advert
+   before dropping one, and write the reason in `reviewed.json`.
+4. **Excluded adverts naming two or more certifications.** These are the
+   rescues: "Vice President CISO", SingCERT's deputy director and an
+   "Information Technology Security Officer" were all being thrown away.
+
+Three guards exist for a certification pattern, all in
+`patterns.manual.json`: `requires` (the sentence must also match this),
+`cased` (the same, with capitals as written) and `in` (the acronym means this
+certification only in these countries). `in` is why CPA is CPA Australia's in
+Australia, CPA Canada's in Canada and "Several" elsewhere: an advert in
+Bangkok asking for a CPA was being credited to CPA Australia.
+
+What counts as security practice, as decided so far:
+
+- **Counted**: an in-house security or privacy engineering team, an IAM
+  developer implementing ForgeRock, SailPoint or Oracle for an employer,
+  vulnerability and malware research at an agency or a vendor, a managed SOC,
+  IT audit and technology risk.
+- **Not counted**: general software engineering on a vendor's security or
+  identity product; login and permission features built into another product;
+  product managers; lawyers; presales and partner enablement; vendor product
+  support by phone and ticket; university research and teaching posts; public
+  policy, partnerships and programme administration; fraud and KYC casework;
+  physical, site, personnel and industrial security.
+
+Citizenship labels get the same reading. A rule says who may apply. "Australian
+citizenship preferred" is not one, and "citizens, permanent residents or
+anyone with unrestricted work rights" is a work-rights line, not a
+citizens-only one: Australia's citizens-only count fell from 224 to 183 when
+the rule stopped taking any mention of "Australian citizen" as a requirement.
 
 ## After every hunt
 
@@ -894,3 +977,103 @@ stayed at 14.
   distributor's product manager, an alliances director, a network architect)
   and one rescued (a data security officer the guard rule had dropped). All
   are in `reviewed.json` with the reason.
+
+## The fourth run (2026-12-31): eight countries in one pass
+
+Every board of every country, sorted by date and walked back to what was
+held: 246 adverts read, 114 counted after duplicates and title review.
+
+| country | read | counted | where they came from |
+|---|---|---|---|
+| Australia | 66 | 23 | LinkedIn 47, SEEK 13, Jora 6 |
+| Singapore | 85 | 37 | JobStreet 43, LinkedIn 40, Careers@Gov 2 |
+| Canada | 40 | 24 | LinkedIn (the boards had been read the night before) |
+| Malaysia | 33 | 19 | LinkedIn 18, JobStreet 15 |
+| Thailand | 14 | 5 | LinkedIn 6, JobTopGun 4, JobsDB 2, JobThai 2 |
+| Vietnam | 7 | 6 | LinkedIn 5, VietnamWorks 2 |
+| Myanmar | 1 | 0 | LinkedIn; the one new advert was already held from JobNet |
+| New Zealand | 0 | 0 | 76 LinkedIn cards and two SEEK searches, all held |
+
+- **Two tabs at once.** LinkedIn's walker in one tab and a fetch-based reader
+  (SEEK, JobStreet, JobsDB, TopCV) in the other run side by side and halve the
+  time. Ask the result of a long batch again if the reply times out: the
+  batch still ran.
+- **LinkedIn**: `keywords=cyber security&sortBy=DD&f_TPR=r345600` (four days)
+  with `window.__dry = 4`. One search per country; set `phk_country` first.
+- **SEEK family**: `__list(4, 12)` on `/<words>-jobs?sortmode=ListedDate` for
+  five searches, `__cands(4)` out as a comma list of ids, `reports/sweep/held.py`
+  to drop the held ones, `__read(ids)` for the rest.
+- **Jora**: 250 cards in three days, 115 past a broad gate, 86 already held by
+  title and employer, 23 not security by title, 6 read. The cards print each
+  title twice; halve it before matching.
+- **Nothing new**: TopCV, CareerLink, CareerBeacon, Job Bank, jobs.govt.nz,
+  JobBKK and JobNet (reachable again). APSJobs is closed until 4 January.
+- **Saving a batch is one round trip**: put the rows in the text box, take the
+  screenshot, click, select all and copy in a single batch, then
+  `reports/sweep/save.sh <cc> <name>`.
+- **Titles dropped on reading**: 25, most of them physical security (a hotel,
+  an airport, a factory, a school alarm centre), four listings that recruit
+  people to write tasks for AI training, and two Internal Security Department
+  posts that are national security, not information security. The capture
+  keeps only requirement lines, so four adverts had to be opened again to see
+  what the job was.
+- **A title that names a clearance names no field.** "Database Administrator
+  (AU Citizen with Security Clearance)" was passing the title gate on the word
+  "security"; clearance words are now set aside before the test.
+- **Check the issuing body before adding a certification.** SCMC, a Singapore
+  management consulting credential, is certified by TÜV SÜD PSB; the first
+  guess from memory was a different body and would have been wrong.
+
+## The audit of 31 December 2026: is what the site says true?
+
+Every figure, sentence and label the site shows was checked, in five layers.
+Run the first two after any change to the data or the code.
+
+1. **The numbers.** `npx tsx scripts/demand-derived.ts && python3
+   scripts/demand-recount.py` recounts everything the site publishes without
+   using the site's code. It found one error: "N more ads ask for a
+   certification without naming one" counted adverts that also named one (34
+   shown where the answer was 3).
+2. **The matches.** `python3 scripts/demand-audit.py` (see "Auditing what was
+   counted"). The accented-letter guard now covers frameworks, clearances and
+   citizenship rules too: French "société" had been read as Australia's SOCI
+   Act on 13 Canadian adverts.
+3. **The words.** Each sentence the page writes was read against what the
+   counts can support. Changed: "only for people who hold a clearance" (most
+   Canadian adverts say "able to obtain"), "closed whatever your skills",
+   "ads do not say where the job is" (some name a place the site cannot map),
+   "employers" (the count includes recruiters, and one employer spelled three
+   ways was three), and the level sentence, whose rounded parts did not add up
+   to its headline.
+4. **The labels.**
+   - A clearance an advert only prefers ("NV1 advantageous") is no longer a
+     clearance it asks for: 20 Australian adverts.
+   - "Security Engineer" was the bucket for every title naming no narrower
+     field, and only half its adverts say engineer; "SOC Analyst" held every
+     analyst. They are now "Security Engineer / Generalist" and "SOC /
+     Security Analyst".
+   - A framework label must not claim more than its pattern: any mention of
+     APRA was shown as "APRA CPS 234", any OSFI as "OSFI B-13". SCADA is a
+     technology, not a framework, and was removed. "ISM" and "SOCI" are
+     Australian and are matched only there.
+   - Pay: LinkedIn marks Canadian dollars "CAD". A pay line there with a bare
+     "$" is a United States employer quoting US dollars; 36 were being counted
+     as Canadian dollars. The same rule now covers Australia, New Zealand and
+     Singapore.
+5. **The notes and the README.** Country notes in `roles.json` are no longer
+   shown on the site but are public: several were out of date ("Singapore is
+   the largest market"), overstated ("no overseas equivalent", "most
+   departmental data") or wrong ("Indeed is not used" beside eight Indeed
+   adverts). Avoid exact counts in a note; they drift with the next sweep.
+
+Checked and found sound: every count and share, the role given to each title
+(a sample of sixteen per role), the state or province (against any city named
+in the title), the level words, the duplicates, and the issuing body of all
+212 off-roadmap certifications (two looked up: EXIN's AICP and TÜV SÜD's
+SCMC).
+
+Pay is now shown for every role with at least one advert that states it, with
+a reminder above each chart that the figures come from job postings and small
+samples. The sentence that names the best and worst paid role still needs five
+adverts a role, because it is a claim and not a chart.
+

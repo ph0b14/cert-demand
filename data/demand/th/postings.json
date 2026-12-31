@@ -709,8 +709,7 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -2608,8 +2607,8 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "iiat-cpiat"
     ],
     "reviewCerts": [],
@@ -3767,9 +3766,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "soc-role",
@@ -4860,8 +4857,8 @@
       "isaca-cism",
       "isaca-cisa",
       "isaca-crisc",
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "bci-cbci",
       "dri-abcp",
       "dri-cbcp",
@@ -5962,9 +5959,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -6232,7 +6227,7 @@
     "dictionary": 3,
     "role": "sec-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobsdb-96641452",
@@ -8720,9 +8715,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -10037,9 +10030,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -10122,8 +10113,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10235,9 +10226,9 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
       "iia-cia",
-      "ca-anz"
+      "cpa-any",
+      "ca-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10306,8 +10297,8 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -10331,7 +10322,7 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
+      "cpa-any",
       "garp-frm",
       "prmia-prm"
     ],
@@ -10380,8 +10371,8 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10430,8 +10421,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10522,8 +10513,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10569,8 +10560,8 @@
     "certs": [
       "isaca-cisa",
       "isaca-crisc",
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "iia-crma"
     ],
     "reviewCerts": [],
@@ -10594,8 +10585,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "acams-cams"
     ],
     "reviewCerts": [],
@@ -10661,8 +10652,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10709,7 +10700,7 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia"
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10732,7 +10723,7 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia"
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10821,8 +10812,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10908,8 +10899,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -10995,8 +10986,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -11517,7 +11508,7 @@
     "dictionary": 3,
     "role": "sec-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobsdb-96548854",
@@ -11634,7 +11625,7 @@
     "dictionary": 3,
     "role": "sec-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobsdb-96386866",
@@ -11779,8 +11770,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "iia-crma"
     ],
     "reviewCerts": [],
@@ -12327,8 +12318,8 @@
     "capturedAt": "2026-12-25",
     "harness": 5,
     "certs": [
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "iia-crma"
     ],
     "reviewCerts": [],
@@ -13039,7 +13030,6 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -14249,8 +14239,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -15137,10 +15126,10 @@
     "url": "https://www.linkedin.com/jobs/view/4445092411/",
     "title": "Department Manager - Cyber Incident Management (Incident Response)",
     "employer": "Makro PRO",
-    "state": null,
+    "state": "Bangkok",
     "bodyChars": 5076,
-    "capturedAt": "2026-12-25",
-    "harness": 4,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
     "certs": [
       "giac-gcfa",
       "giac-gcia",
@@ -15156,6 +15145,7 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "incident-response",
+    "salary": null,
     "duplicateOf": "jobsdb-94968568"
   },
   {
@@ -15310,8 +15300,8 @@
     "harness": 4,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -15578,8 +15568,8 @@
     "capturedAt": "2026-12-25",
     "harness": 4,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -15878,8 +15868,8 @@
     "employer": "Makro PRO",
     "state": null,
     "bodyChars": 2856,
-    "capturedAt": "2026-12-25",
-    "harness": 4,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
@@ -15890,6 +15880,7 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "redteam",
+    "salary": null,
     "duplicateOf": "jobsdb-95977050"
   },
   {
@@ -16567,9 +16558,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "ism"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -20485,7 +20474,7 @@
     "dictionary": 3,
     "role": "sec-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobsdb-96634209",
@@ -21931,7 +21920,7 @@
     "dictionary": 3,
     "role": "sec-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobsdb-96349003",
@@ -23153,9 +23142,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -23647,7 +23634,7 @@
     "dictionary": 3,
     "role": "sec-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobsdb-96466630",
@@ -28065,9 +28052,9 @@
     "title": "Department Manager - Governance, Risk & Compliance (GRC)",
     "employer": "Makro PRO",
     "state": "Bangkok",
-    "bodyChars": 3726,
-    "capturedAt": "2026-12-25",
-    "harness": 5,
+    "bodyChars": 3737,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
@@ -28080,6 +28067,7 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "grc-analyst",
+    "salary": null,
     "duplicateOf": "jobsdb-94968569"
   },
   {
@@ -28340,8 +28328,8 @@
     "harness": 5,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -30495,7 +30483,6 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "scada",
       "pdpa"
     ],
     "genericCert": false,
@@ -31457,9 +31444,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "ot-role",
@@ -32362,7 +32347,9 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "privacy"
+    "role": "privacy",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "careers-secured-lead-incident-responder",
@@ -33107,9 +33094,9 @@
       "isaca-cism",
       "isaca-cisa",
       "isaca-cgeit",
-      "cpa-australia",
       "iia-cia",
-      "ca-anz"
+      "cpa-any",
+      "ca-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -33327,8 +33314,8 @@
     "capturedAt": "2026-12-26",
     "harness": 6,
     "certs": [
-      "cpa-australia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -33352,8 +33339,8 @@
     "capturedAt": "2026-12-26",
     "harness": 6,
     "certs": [
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -33458,9 +33445,7 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "grc-analyst",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "grc-analyst"
   },
   {
     "id": "jobtopgun-j352-176",
@@ -34311,5 +34296,243 @@
     "role": "risk",
     "excluded": true,
     "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4491582291",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4491582291/",
+    "title": "Data Center Security Operations Manager",
+    "employer": "Microsoft",
+    "state": "Bangkok",
+    "bodyChars": 6683,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "li-4506299979",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506299979/",
+    "title": "Digital Forensic Analyst",
+    "employer": "BMSP",
+    "state": "Bangkok",
+    "bodyChars": 2727,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [
+      "chfi",
+      "giac-gcfa",
+      "iacis-cfce"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "forensics"
+  },
+  {
+    "id": "li-4507510043",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507510043/",
+    "title": "Senior Aviation Security Advisor / Programme Coordinator (SASA/PC)",
+    "employer": "International Civil Aviation Organization",
+    "state": "Bangkok",
+    "bodyChars": 17280,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "consultant",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "jobsdb-96689327",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96689327",
+    "title": "IT Engineer (cryptographic software)",
+    "employer": "Atlas Manufacturing Co. Ltd.",
+    "state": "Ayutthaya",
+    "bodyChars": 1767,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobsdb-96704604",
+    "source": "jobsdb",
+    "url": "https://th.jobsdb.com/job/96704604",
+    "title": "Cyber Security Incident Management Specialist",
+    "employer": "Krungthai Card Public Company Limited",
+    "state": "Bangkok",
+    "bodyChars": 1667,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobthai-1870397",
+    "source": "jobthai",
+    "url": "https://www.jobthai.com/en/job/1870397",
+    "title": "Network & Security Support Engineer (On-site )",
+    "employer": "Information Service and Consultant Co., Ltd.",
+    "state": "Bangkok",
+    "bodyChars": 4118,
+    "capturedAt": "2026-12-31",
+    "harness": 5,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobthai-1665364",
+    "source": "jobthai",
+    "url": "https://www.jobthai.com/en/job/1665364",
+    "title": "NOC, Manage Service[Security,Cloud]",
+    "employer": "บริษัท ซิมโฟนี่ คอมมูนิเคชั่น จำกัด (มหาชน)",
+    "state": "Bangkok",
+    "bodyChars": 3139,
+    "capturedAt": "2026-12-31",
+    "harness": 5,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng"
+  },
+  {
+    "id": "jobtopgun-j19102-32",
+    "source": "jobtopgun",
+    "url": "https://www.jobtopgun.com/en/jobs/j19102-32",
+    "title": "English Security Operator",
+    "employer": "Securitas Security Guard (Thailand) Ltd.",
+    "state": "Chon Buri",
+    "bodyChars": 1758,
+    "capturedAt": "2026-12-31",
+    "harness": 5,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: CCTV monitoring for a guarding company; physical security"
+  },
+  {
+    "id": "jobtopgun-j19102-28",
+    "source": "jobtopgun",
+    "url": "https://www.jobtopgun.com/en/jobs/j19102-28",
+    "title": "Security Operations Center Officer",
+    "employer": "Securitas Security Guard (Thailand) Ltd.",
+    "state": "Chon Buri",
+    "bodyChars": 1932,
+    "capturedAt": "2026-12-31",
+    "harness": 5,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "soc-role",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "jobtopgun-j19102-29",
+    "source": "jobtopgun",
+    "url": "https://www.jobtopgun.com/en/jobs/j19102-29",
+    "title": "Security Site Manager (IT Infrastructure)",
+    "employer": "Securitas Security Guard (Thailand) Ltd.",
+    "state": "Chon Buri",
+    "bodyChars": 1873,
+    "capturedAt": "2026-12-31",
+    "harness": 5,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "jobtopgun-j254464-107",
+    "source": "jobtopgun",
+    "url": "https://www.jobtopgun.com/en/jobs/j254464-107",
+    "title": "It Auditor",
+    "employer": "Advanced Info Service PLC. (BP2)",
+    "state": "Bangkok",
+    "bodyChars": 3102,
+    "capturedAt": "2026-12-31",
+    "harness": 5,
+    "certs": [
+      "isaca-cisa",
+      "iia-cia",
+      "acfe-cfe"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst"
   }
 ]

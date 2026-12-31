@@ -54,6 +54,12 @@ export const EXCLUDE = re(
   'associate network engineer', 'verification & validation', 'combat systems',
   'human resources', 'defence engineering and technical',
   '^software engineer$', '^systems engineer$', 'technical support officer',
+  // Lawyers. "Privacy Counsel" and "Avocat·e en cybersécurité" advise on the
+  // law; a privacy officer or analyst, who runs the programme, is still counted.
+  '\\bcounsel\\b', 'lawyer', '\\bavocat', 'solicitor', 'paralegal',
+  // Product management: decides what a security product should do and sells
+  // the roadmap. Seventeen were dropped by hand before this was a rule.
+  'product manager', 'product owner', 'chef de produit',
   // Vendor product support, not security practice: CrowdStrike's "Sr.
   // Technical Support Engineer" troubleshoots the product for customers.
   'technical support engineer',
@@ -62,8 +68,15 @@ export const EXCLUDE = re(
   // security post: CISO, Information Security Officer, and Information
   // SYSTEM Security Officer, which the old lookbehinds missed because of
   // the word between.
-  '(?<!chief )(?<!information )(?<!system )(?<!systems )(?<!cyber )(?<!cyber)(?<!it )(?<!ict )(?<!protective )security officer',
+  '(?<!chief )(?<!information )(?<!technology )(?<!system )(?<!systems )(?<!cyber )(?<!cyber)(?<!it )(?<!ict )(?<!protective )security officer',
   'mobile patrol', 'close protection',
+  // Guarding and site security as Canadian boards title it: Allied Universal's
+  // guards are "Security Professionals", a hotel advertises "Security (919
+  // Douglas Street)", and integrators hire "Security Systems Designers" for
+  // cameras and door hardware.
+  'front desk', 'security site (?:manager|supervisor|lead)', 'site supervisor',
+  '^security professional', 'security service manager', 'security systems design',
+  'security field manager', 'security dispatch', '^security \\(',
   // Multi-role adverts and open expressions of interest name no single job,
   // so they cannot honestly be counted as one posting.
   'consultants, project managers', 'engineering and technical professionals',
@@ -308,7 +321,9 @@ const FIELD = re(
   'forensic', '\\bdfir\\b', 'malware', 'reverse engineer', 'incident respon', 'detection engineer',
   'detection (and|&) response', '\\bmdr\\b', 'falcon complete', '\\bapp ?sec', '\\bitgrc\\b', 'zero trust', 'entra id',
   '\\biam\\b', 'identity', 'privileged access', '\\bgrc\\b', '\\birap\\b',
-  'privacy', 'pdpa', 'data protection', '\\bdpo\\b', 'technology risk',
+  'privacy', 'pdpa', 'data protection', '\\bdpo\\b', 'technology risk', 'tech risk',
+  // "Vice President CISO" and "Senior PKI / PQC Engineer" name the field by its initials.
+  '\\bciso\\b', '\\bpki\\b',
   '\\b(it|is|ict|information (systems?|technology)|technology)\\b.{0,12}(audit|risk|governance|compliance)',
   '(audit|risk|governance|compliance).{0,20}\\b(it|ict|technology|information)\\b',
   'ไซเบอร์', 'ความมั่นคงปลอดภัย', 'ความปลอดภัย(ของ)?(ข้อมูล|สารสนเทศ|ระบบ)',
@@ -338,7 +353,9 @@ export function rejectReason(r) {
   if (EXCLUDE.test(r.title) && !CYBER_DELIVERY.test(r.title)) return 'title is not security practice'
   if (physicalOnly(r)) return 'physical security'
   if (nonCyberIntel(r)) return 'non-cyber intelligence'
-  if (!OVERRIDES[r.id] && !FIELD.test(r.title)) return 'title names no security field'
+  // "Database Administrator (AU Citizen with Security Clearance)" names a
+  // clearance, not a field: the clearance words are set aside before the test.
+  if (!OVERRIDES[r.id] && !FIELD.test(r.title.replace(/security[- ]clear\w*|secret clearance/gi, ' '))) return 'title names no security field'
   return null
 }
 

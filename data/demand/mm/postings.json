@@ -33,8 +33,8 @@
     "capturedAt": "2026-12-27",
     "harness": 7,
     "certs": [
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -529,5 +529,34 @@
     "genericCert": true,
     "dictionary": 3,
     "role": "pentest-role"
+  },
+  {
+    "id": "li-4505397527",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505397527/",
+    "title": "Security Operations Center Analyst Level 1",
+    "employer": "Linux Lab",
+    "state": "Yangon",
+    "bodyChars": 2342,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [
+      "btl1",
+      "comptia-cysa-plus",
+      "giac-gmon",
+      "osda"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role",
+    "duplicateOf": "li-4503143192"
   }
 ]

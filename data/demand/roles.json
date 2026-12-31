@@ -49,9 +49,9 @@
     },
     {
       "id": "soc-role",
-      "label": "SOC Analyst",
+      "label": "SOC / Security Analyst",
       "band": "defensive",
-      "blurb": "Triage and monitoring, L1 through L3."
+      "blurb": "SOC triage and monitoring, L1 through L3, and analyst titles that name no narrower field."
     },
     {
       "id": "detection",
@@ -91,9 +91,9 @@
     },
     {
       "id": "sec-eng",
-      "label": "Security Engineer",
+      "label": "Security Engineer / Generalist",
       "band": "platform",
-      "blurb": "The most common title. Very broad."
+      "blurb": "Engineers, and the specialists, administrators and managers whose title names no narrower field. About half the ads here say engineer."
     },
     {
       "id": "cloud-eng",
@@ -200,12 +200,12 @@
         "scanNote": "Every title on these result pages was read and judged before any advert was opened. The spread is what sets the plausible size of the real pool."
       },
       "areas": "states",
-      "pay": { "period": "year", "symbol": "A$", "min": 30000, "max": 800000, "not": "USD|US\\$|CA\\$|CAD|NZD|NZ\\$|SGD|GBP|EUR|[£€]" },
-      "frameworkNote": "Essential Eight, the ISM, the PSPF and the SOCI Act are Australian instruments with no overseas equivalent."
+      "pay": { "period": "year", "symbol": "A$", "min": 30000, "max": 800000, "not": "USD|US\\$|CA\\$|CAD|NZD|NZ\\$|SGD|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
+      "frameworkNote": "Essential Eight, the ISM, the PSPF and the SOCI Act are Australian government instruments; adverts in other countries rarely name them."
     },
     {
       "id": "nz",
-      "pay": { "period": "year", "symbol": "NZ$", "min": 30000, "max": 600000, "not": "USD|US\\$|AUD|A\\$|AU\\$|GBP|EUR|[£€]" },
+      "pay": { "period": "year", "symbol": "NZ$", "min": 30000, "max": 600000, "not": "USD|US\\$|AUD|A\\$|AU\\$|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
       "label": "New Zealand",
       "demonym": "New Zealand",
       "zones": ["Pacific/Auckland", "Pacific/Chatham"],
@@ -231,11 +231,11 @@
       },
       "areas": "regions",
       "frameworkNote": "The NZISM is the Government’s information security manual and the PSR its protective security requirements; HISO 10029 is the health sector’s security framework. The Privacy Act 2020 is New Zealand’s privacy law.",
-      "note": "New Zealand is a small market: 104 adverts, half in Auckland and a third in Wellington. Counted here: LinkedIn, SEEK and the government’s jobs.govt.nz, which closes in February 2027. Trade Me Jobs and Indeed are not used because of their terms, and Jora New Zealand has closed. Only a third of adverts name a certification. Government and defence work asks for a security clearance."
+      "note": "New Zealand is a small market: about a hundred adverts, half in Auckland and a third in Wellington. Counted here: LinkedIn, SEEK and the government’s jobs.govt.nz, which takes no new vacancies from 1 February 2027 and closes on 1 March 2027. Trade Me Jobs and Indeed are not used because of their terms, and Jora New Zealand has closed. About a third of adverts name a certification. The few adverts that ask for a security clearance are government and defence work."
     },
     {
       "id": "ca",
-      "pay": { "period": "year", "symbol": "C$", "min": 30000, "max": 800000, "not": "USD|US\\$|GBP|EUR|[£€]" },
+      "pay": { "period": "year", "symbol": "C$", "min": 30000, "max": 800000, "not": "USD|US\\$|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
       "label": "Canada",
       "demonym": "Canadian",
       "zones": ["America/Toronto", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/St_Johns", "America/Regina", "America/Montreal", "America/Moncton", "America/Whitehorse", "America/Yellowknife", "America/Iqaluit"],
@@ -247,21 +247,21 @@
         "note": "Keyword search total on careerbeacon.com. LinkedIn stops listing at 1,000 for the same words, and Job Bank listed 32 under “cybersecurity”. Every title is judged before an advert is read.",
         "scans": [
           {
-            "page": "CareerBeacon, 17 result pages of 4 searches in English and French",
-            "titles": 309,
-            "practitioner": 144
+            "page": "CareerBeacon, 74 result pages of 27 searches in English and French",
+            "titles": 908,
+            "practitioner": 305
           },
           {
-            "page": "Job Bank, 6 searches",
+            "page": "Job Bank, 12 searches",
             "titles": 45,
-            "practitioner": 37
+            "practitioner": 36
           }
         ],
-        "scanNote": "Every title was judged before any advert was opened, in English and French. CareerBeacon and Job Bank were read at one advert every 12 seconds. LinkedIn Canada was walked to its 1,000-result ceiling for “cyber security”, then for audit and governance, identity and access, and offensive security; 1,626 adverts were read there, and the same job advertised in several cities is counted once."
+        "scanNote": "Every title was judged before any advert was opened, in English and French. CareerBeacon and Job Bank were read at one advert every 12 seconds. LinkedIn Canada was walked to its 1,000-result ceiling for “cyber security”, then role by role (audit and governance, identity, offensive, cloud, architecture, SOC, privacy, network, application security, leadership, OT) until searches returned nothing new; more than 2,100 adverts were read there, and the same job advertised in several cities is counted once."
       },
       "areas": "provinces",
-      "frameworkNote": "PIPEDA is the federal privacy law and Law 25 Quebec’s; OSFI B-13 is the banking regulator’s technology and cyber risk guideline; ITSG-33 is the Government of Canada’s security control catalogue, and Protected B its sensitivity level for most departmental data.",
-      "note": "Counted here: LinkedIn, CareerBeacon and the federal Job Bank. Indeed is not used, and Eluta’s robots file closes its search pages. About one advert in twelve is written in French. LinkedIn’s result cards print pay under provincial pay-transparency rules, so Canada has more pay lines than any other country here. Government and defence work asks for Reliability Status or a Secret clearance, which in practice needs years of residence in Canada."
+      "frameworkNote": "PIPEDA is the federal privacy law for the private sector and Law 25 is Quebec’s; OSFI is the federal financial regulator, and its Guideline B-13 covers technology and cyber risk; ITSG-33 is the Government of Canada’s IT security risk management guidance, with its catalogue of security controls; Protected B is a Government of Canada sensitivity level for information whose compromise could cause serious injury.",
+      "note": "Counted here: LinkedIn, CareerBeacon and the federal Job Bank. Indeed is not used, and the robots files of Eluta and Jobillico close their search pages. About one advert in ten is written in French, and Quebec’s adverts sit deep in LinkedIn’s English results, so a shallow search undercounts the province. Many Canadian adverts print pay: British Columbia has required a wage or salary on public job postings since November 2023, and Ontario has required a pay figure or range from employers with 25 or more staff since January 2026. LinkedIn marks Canadian dollars as CAD; a pay line with a bare dollar sign there is a United States employer quoting US dollars, and is not counted. Government and defence work asks for Reliability Status or a Secret clearance; two adverts add that this needs five or ten years of verifiable residence in Canada."
     },
     {
       "id": "gb",
@@ -271,7 +271,7 @@
     },
     {
       "id": "sg",
-      "pay": { "period": "month", "symbol": "S$", "min": 1500, "max": 60000, "not": "USD|US\\$|AUD|A\\$|MYR|\\bRM ?\\d|GBP|EUR|[£€]" },
+      "pay": { "period": "month", "symbol": "S$", "min": 1500, "max": 60000, "not": "USD|US\\$|AUD|A\\$|MYR|\\bRM ?\\d|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
       "label": "Singapore",
       "demonym": "Singaporean",
       "zones": ["Asia/Singapore"],
@@ -301,8 +301,8 @@
         "scanNote": "Every title was judged before any advert was opened. JobStreet asked for a human check part-way through; once the site's owner had cleared it, the rest were read at one advert every 15 seconds."
       },
       "areas": "none",
-      "frameworkNote": "MAS TRM is the Monetary Authority of Singapore’s Technology Risk Management guidance; CCoP is the Cybersecurity Code of Practice for critical information infrastructure; IM8 is the government’s ICT instruction manual.",
-      "note": "Singapore is the largest market read so far. Counted here: LinkedIn, JobStreet, the government's Careers@Gov board, GovTech's own feed and employers' hiring feeds. MyCareersFuture and Indeed are not used. Government and defence adverts are the ones that say “Singaporeans only”."
+      "frameworkNote": "MAS TRM is the Monetary Authority of Singapore’s Technology Risk Management Guidelines; CCoP is the Cybersecurity Code of Practice for critical information infrastructure; IM8 is the government’s ICT instruction manual.",
+      "note": "Singapore is one of the largest markets read so far. Counted here: LinkedIn, JobStreet, the government's Careers@Gov board, GovTech's own feed and employers' hiring feeds. MyCareersFuture is not used, and Indeed was stopped after eight adverts, which are kept. Most adverts that say “Singaporeans only” are government and defence posts."
     },
     {
       "id": "my",
@@ -323,11 +323,11 @@
             "practitioner": 310
           }
         ],
-        "scanNote": "Every title was judged before any advert was opened, and JobStreet was read at one advert every 15 seconds. LinkedIn Malaysia was walked for “cyber security” and 10 further role searches until they stopped returning new titles; 445 adverts were read there."
+        "scanNote": "Every title was judged before any advert was opened, and JobStreet was read at one advert every 15 seconds. LinkedIn Malaysia was walked for “cyber security” and 10 further role searches until they stopped returning new titles; more than 450 adverts were read there."
       },
       "areas": "states",
       "frameworkNote": "BNM RMiT is Bank Negara Malaysia’s Risk Management in Technology policy for financial institutions; PDPA here is Malaysia’s Personal Data Protection Act 2010; the Cyber Security Act 2024 is the law covering national critical information infrastructure.",
-      "note": "Counted here: LinkedIn and JobStreet. Indeed, Foundit and Maukerja are not used, because their terms rule out automated reading. Most adverts are in Kuala Lumpur and Selangor, and seven say they are open to Malaysian citizens only."
+      "note": "Counted here: LinkedIn and JobStreet. Indeed, Foundit and Maukerja are not used, because their terms rule out automated reading. Most adverts are in Kuala Lumpur and Selangor, and a few say they are open to Malaysian citizens only."
     },
     {
       "id": "vn",
@@ -358,7 +358,7 @@
             "practitioner": 18
           }
         ],
-        "scanNote": "Every title was judged before any advert was opened, in English and Vietnamese, and each board was read at one advert every 12 seconds. LinkedIn Vietnam was walked for “cyber security” and 7 further searches until they stopped returning new titles; 216 adverts were read there."
+        "scanNote": "Every title was judged before any advert was opened, in English and Vietnamese, and each board was read at one advert every 12 seconds. LinkedIn Vietnam was walked for “cyber security” and 7 further searches until they stopped returning new titles; more than 200 adverts were read there."
       },
       "areas": "provinces",
       "frameworkNote": "The Cybersecurity Law, the personal data protection law (Decree 13/2023, then the 2025 Law) and the State Bank of Vietnam’s circulars are what Vietnamese adverts name. “Cấp độ” is the national scheme that grades an information system’s security level from 1 to 5.",
@@ -385,7 +385,7 @@
         "scans": [],
         "scanNote": ""
       },
-      "note": "About one Thai advert in five is written mostly in Thai; the rest are in English, and certification names stay in Latin script in both. None of the counted adverts asks for a security clearance, and five require Thai nationality.",
+      "note": "About three Thai adverts in ten are written wholly or partly in Thai; the rest are in English, and certification names stay in Latin script in both. None of the counted adverts asks for a security clearance, and a few require Thai nationality.",
       "areas": "provinces",
       "frameworkNote": "PDPA is Thailand’s Personal Data Protection Act."
     },
@@ -414,7 +414,7 @@
         ],
         "scanNote": "Every title was read and judged before any advert was opened."
       },
-      "note": "Myanmar’s security job market is small and much of it is advertised as pictures on Facebook, which are not read. Counted here: JobNet, LinkedIn and employers’ own hiring pages. One JobNet advert that closed in July 2026 is included, with its dates.",
+      "note": "Myanmar’s security job market is small, and some employers advertise only as pictures on Facebook, which are not read. Counted here: JobNet, LinkedIn and employers’ own hiring pages. One JobNet advert that closed in July 2026 is included, with its dates.",
       "areas": "regions"
     }
   ]

@@ -290,7 +290,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "risk"
+    "role": "risk",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "careers-okx-8233840003",
@@ -312,7 +314,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "risk",
-    "duplicateOf": "careers-okx-8200181003"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "careers-okx-7795714003",
@@ -1371,7 +1374,9 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "careers-govtech-4009645201",
@@ -1527,7 +1532,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: partnerships and engagement for a government cyber group; not security practice"
   },
   {
     "id": "careers-govtech-4009596201",
@@ -1549,8 +1556,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -1603,7 +1609,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "iam"
+    "role": "iam",
+    "excluded": true,
+    "excludedWhy": "read: builds login and permission features into a non-security product; product engineering, not security practice"
   },
   {
     "id": "careers-airwallex-57669e71",
@@ -1737,7 +1745,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "iam"
+    "role": "iam",
+    "excluded": true,
+    "excludedWhy": "read: builds login and permission features into a non-security product; product engineering, not security practice"
   },
   {
     "id": "careers-airwallex-fa6ae531",
@@ -2797,7 +2807,7 @@
     "dictionary": 3,
     "role": "leadership",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "read: customer-facing field CISO in a commercial team; represents the vendor to buyers, does not run security"
   },
   {
     "id": "jobstreet-96641995",
@@ -3718,7 +3728,6 @@
       "iso27001",
       "nist",
       "iec62443",
-      "scada",
       "ccop"
     ],
     "genericCert": false,
@@ -3924,8 +3933,7 @@
     "residency": null,
     "frameworks": [
       "attack",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -4157,7 +4165,9 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
-    "salary": null
+    "salary": null,
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobstreet-96592686",
@@ -4323,9 +4333,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "grc-analyst",
-    "excluded": true,
-    "excludedWhy": "title is not security practice"
+    "role": "grc-analyst"
   },
   {
     "id": "jobstreet-96590997",
@@ -4646,9 +4654,7 @@
     "bodyChars": 4227,
     "capturedAt": "2026-12-27",
     "harness": 8,
-    "certs": [
-      "cdpo"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -5625,7 +5631,9 @@
     "dictionary": 3,
     "role": "cloud-eng",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobstreet-96565016",
@@ -5758,8 +5766,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -6071,7 +6078,7 @@
     "dictionary": 3,
     "role": "cloud-eng",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "read: infrastructure operations with hardware and licence audits; PKI is a familiarity, not the job"
   },
   {
     "id": "jobstreet-96549368",
@@ -6609,8 +6616,7 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -7468,8 +7474,8 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -7606,7 +7612,7 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
+      "cpa-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -7651,8 +7657,8 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -7676,7 +7682,7 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
+      "cpa-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -8060,8 +8066,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -8171,7 +8176,6 @@
     "frameworks": [
       "iso27001",
       "iec62443",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -8220,7 +8224,9 @@
     "dictionary": 3,
     "role": "sec-eng",
     "salary": "World Class Benefits",
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: general software engineering on a product's abuse-detection systems; product engineering, not security practice"
   },
   {
     "id": "jobstreet-96467781",
@@ -8757,8 +8763,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -8890,9 +8896,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "ism"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -9437,8 +9441,8 @@
     "certs": [
       "isc2-cissp",
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -11147,7 +11151,9 @@
     "dictionary": 3,
     "role": "ai-role",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "jobstreet-96372037",
@@ -12322,9 +12328,7 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "grc-analyst",
-    "excluded": true,
-    "excludedWhy": "title is not security practice"
+    "role": "grc-analyst"
   },
   {
     "id": "jobstreet-96305894",
@@ -13201,7 +13205,6 @@
     "residency": null,
     "frameworks": [
       "iec62443",
-      "scada",
       "im8"
     ],
     "genericCert": true,
@@ -13342,8 +13345,8 @@
       "isc2-cissp",
       "isaca-cism",
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -13650,9 +13653,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title is not security practice"
+    "role": "sec-eng"
   },
   {
     "id": "careers-gov-18111138",
@@ -14397,7 +14398,9 @@
     "bodyChars": 5169,
     "capturedAt": "2026-12-27",
     "harness": 8,
-    "certs": [],
+    "certs": [
+      "cisco-cyberops-associate"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -14827,9 +14830,7 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "risk"
   },
   {
     "id": "careers-gov-18271108",
@@ -15092,7 +15093,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: coordinates youth cyber programmes and competitions; programme administration, not security practice"
   },
   {
     "id": "careers-gov-12760121",
@@ -18043,7 +18046,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "sg-pr",
+    "residency": null,
     "frameworks": [
       "iso27001"
     ],
@@ -18645,8 +18648,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "soc-role",
-    "duplicateOf": "jobstreet-96203948"
+    "role": "soc-role"
   },
   {
     "id": "li-4504668117",
@@ -19303,7 +19305,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: content moderation rules and anti-fraud operations, not information security"
   },
   {
     "id": "li-4432240098",
@@ -19323,7 +19327,7 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "soc-role",
-    "duplicateOf": "jobstreet-96203948"
+    "duplicateOf": "li-4495695414"
   },
   {
     "id": "li-4501390969",
@@ -19884,7 +19888,6 @@
     "harness": 8,
     "certs": [
       "isc2-cissp",
-      "isaca-cisa",
       "giac-gcih"
     ],
     "reviewCerts": [],
@@ -20801,9 +20804,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
     "role": "sec-eng"
@@ -20848,9 +20849,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "leadership",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "leadership"
   },
   {
     "id": "li-4497695451",
@@ -21142,7 +21141,7 @@
     "dictionary": 3,
     "role": "leadership",
     "excluded": true,
-    "excludedWhy": "title names no security field"
+    "excludedWhy": "copy of jobstreet-96642508, read: customer-facing field CISO in a commercial team; represents the vendor to buyers, does not run security"
   },
   {
     "id": "li-4471622393",
@@ -21454,7 +21453,6 @@
       "isc2-cissp",
       "isaca-cism",
       "isaca-cisa",
-      "pci-qsa",
       "isc2-ccsp"
     ],
     "reviewCerts": [],
@@ -21953,9 +21951,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng"
@@ -22725,8 +22721,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "attack",
-      "scada"
+      "attack"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -23535,7 +23530,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "pentest-role"
+    "role": "pentest-role",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "li-4503957257",
@@ -23998,7 +23995,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "ai-role"
+    "role": "ai-role",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "li-4495410897",
@@ -24318,9 +24317,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "li-4492906698",
@@ -25027,8 +25024,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -25277,8 +25273,7 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -25640,7 +25635,6 @@
     "residency": null,
     "frameworks": [
       "iec62443",
-      "scada",
       "im8"
     ],
     "genericCert": true,
@@ -26011,9 +26005,7 @@
     "bodyChars": 4363,
     "capturedAt": "2026-12-27",
     "harness": 8,
-    "certs": [
-      "fortinet-nse"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -26200,8 +26192,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -26223,7 +26214,6 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "soci",
       "pci"
     ],
     "genericCert": false,
@@ -26749,8 +26739,7 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -27290,8 +27279,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -27363,8 +27351,7 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -27390,7 +27377,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
-    "duplicateOf": "careers-govtech-4009915201"
+    "excluded": true,
+    "excludedWhy": "read: partnerships and engagement for a government cyber group; not security practice"
   },
   {
     "id": "li-4438706768",
@@ -28311,8 +28299,7 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "duplicateOf": "careers-gov-17892166"
   },
   {
     "id": "li-4495675183",
@@ -28335,8 +28322,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -28927,7 +28913,9 @@
     "bodyChars": 5145,
     "capturedAt": "2026-12-27",
     "harness": 8,
-    "certs": [],
+    "certs": [
+      "cisco-cyberops-associate"
+    ],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -30329,7 +30317,8 @@
     "genericCert": true,
     "dictionary": 3,
     "role": "sec-eng",
-    "duplicateOf": "careers-govtech-4004104201"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4058019580",
@@ -31910,8 +31899,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -32009,7 +31997,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "ai-role"
+    "role": "ai-role",
+    "excluded": true,
+    "excludedWhy": "read: partner enablement and presales for a vendor"
   },
   {
     "id": "li-4493770516",
@@ -32571,8 +32561,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -33974,9 +33963,7 @@
     "bodyChars": 16382,
     "capturedAt": "2026-12-27",
     "harness": 8,
-    "certs": [
-      "htb-cwes"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -34164,7 +34151,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "sg-pr",
+    "residency": null,
     "frameworks": [
       "iso27001",
       "pci",
@@ -34172,9 +34159,7 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "risk"
   },
   {
     "id": "li-4456583834",
@@ -34429,7 +34414,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4501695044",
@@ -34629,7 +34616,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "li-4499235004",
@@ -34648,7 +34637,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "li-4501102470",
@@ -34726,7 +34717,9 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4494998348",
@@ -35474,7 +35467,6 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "soci",
       "iso27001"
     ],
     "genericCert": true,
@@ -35925,9 +35917,7 @@
     ],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "pentest-role"
@@ -35974,7 +35964,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "redteam"
+    "role": "redteam",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4506131776",
@@ -36403,7 +36395,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "sg-pr",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -36665,8 +36657,8 @@
       "isc2-cissp",
       "isaca-cism",
       "isaca-cisa",
-      "cpa-australia",
-      "iia-cia"
+      "iia-cia",
+      "cpa-any"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -37696,9 +37688,7 @@
     "bodyChars": 4250,
     "capturedAt": "2026-12-27",
     "harness": 8,
-    "certs": [
-      "cdpo"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -37926,8 +37916,8 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -38128,9 +38118,9 @@
     "harness": 8,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
       "iia-cia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -38328,9 +38318,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "li-4500506130",
@@ -39672,8 +39660,8 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -39794,7 +39782,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "risk"
+    "role": "risk",
+    "excluded": true,
+    "excludedWhy": "read: public policy and regulatory advocacy, not security practice"
   },
   {
     "id": "li-4497120439",
@@ -39813,7 +39803,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "iam"
+    "role": "iam",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4495306054",
@@ -39832,7 +39824,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "iam"
+    "role": "iam",
+    "excluded": true,
+    "excludedWhy": "read: builds login and permission features into a non-security product; product engineering, not security practice"
   },
   {
     "id": "li-4497111502",
@@ -39852,7 +39846,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "iam",
-    "duplicateOf": "li-4497120439"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4495092459",
@@ -39872,7 +39867,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "iam",
-    "duplicateOf": "li-4495306054"
+    "excluded": true,
+    "excludedWhy": "read: builds login and permission features into a non-security product; product engineering, not security practice"
   },
   {
     "id": "li-4465672103",
@@ -39951,7 +39947,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "iam",
-    "duplicateOf": "careers-airwallex-65c33a72"
+    "excluded": true,
+    "excludedWhy": "read: builds login and permission features into a non-security product; product engineering, not security practice"
   },
   {
     "id": "li-4457488063",
@@ -40029,7 +40026,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "iam",
-    "duplicateOf": "careers-airwallex-0a383ae1"
+    "excluded": true,
+    "excludedWhy": "read: builds login and permission features into a non-security product; product engineering, not security practice"
   },
   {
     "id": "li-4501128242",
@@ -40493,7 +40491,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "risk",
-    "duplicateOf": "careers-okx-8200181003"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4480459734",
@@ -40612,7 +40611,7 @@
     "dictionary": 3,
     "role": "privacy",
     "excluded": true,
-    "excludedWhy": "copy of jobstreet-96488079, read: lawyer, not security practice"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4501818168",
@@ -40705,7 +40704,7 @@
     "dictionary": 3,
     "role": "privacy",
     "excluded": true,
-    "excludedWhy": "copy of careers-airwallex-fa6ae531, read: lawyer, not security practice"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4500125758",
@@ -40726,7 +40725,7 @@
     "dictionary": 3,
     "role": "privacy",
     "excluded": true,
-    "excludedWhy": "copy of careers-sitecore-5f795907, read: lawyer, not security practice"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4500703359",
@@ -41070,9 +41069,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "soci"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "devsecops"
@@ -41552,9 +41549,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "li-4496879099",
@@ -42256,9 +42251,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "risk"
   },
   {
     "id": "jobstreet-96317483",
@@ -42655,7 +42648,6 @@
     "frameworks": [
       "iso27001",
       "iec62443",
-      "scada",
       "cis"
     ],
     "genericCert": false,
@@ -42683,7 +42675,9 @@
     "dictionary": 3,
     "role": "pentest-role",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "jobstreet-96261540",
@@ -42949,8 +42943,7 @@
     "genericCert": true,
     "dictionary": 3,
     "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "duplicateOf": "li-4496295057"
   },
   {
     "id": "jobstreet-96252926",
@@ -43038,8 +43031,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -43853,7 +43845,9 @@
     "dictionary": 3,
     "role": "sec-eng",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "jobstreet-96098569",
@@ -43874,7 +43868,9 @@
     "dictionary": 3,
     "role": "sec-eng",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "jobstreet-96098283",
@@ -44713,7 +44709,7 @@
     "capturedAt": "2026-12-27",
     "harness": 8,
     "certs": [
-      "cpa-australia",
+      "cpa-any",
       "acca"
     ],
     "reviewCerts": [],
@@ -44766,7 +44762,9 @@
     "dictionary": 3,
     "role": "soc-role",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: client identity verification calls and fraud checks; KYC operations, not information security"
   },
   {
     "id": "jobstreet-95977411",
@@ -45250,7 +45248,9 @@
     "dictionary": 3,
     "role": "ai-role",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobstreet-95827116",
@@ -45549,7 +45549,7 @@
     "dictionary": 3,
     "role": "privacy",
     "excluded": true,
-    "excludedWhy": "copy of li-4480459734, read: lawyer, not security practice"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobstreet-95676980",
@@ -45726,7 +45726,9 @@
     "dictionary": 3,
     "role": "sec-eng",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: academic research post at a university"
   },
   {
     "id": "jobstreet-95660868",
@@ -46099,7 +46101,8 @@
     "role": "ai-role",
     "salary": null,
     "payChecked": "2026-12-29",
-    "duplicateOf": "li-4483664627"
+    "excluded": true,
+    "excludedWhy": "copy of li-4483664627, read: partner enablement and presales for a vendor"
   },
   {
     "id": "jobstreet-95530787",
@@ -46487,7 +46490,8 @@
     "role": "sec-eng",
     "salary": null,
     "payChecked": "2026-12-29",
-    "duplicateOf": "li-4480947231"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobstreet-95320304",
@@ -46798,7 +46802,8 @@
     "role": "sec-eng",
     "salary": null,
     "payChecked": "2026-12-29",
-    "duplicateOf": "li-4478315098"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jobstreet-95180359",
@@ -46986,9 +46991,7 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title is not security practice"
+    "role": "sec-eng"
   },
   {
     "id": "jobstreet-95042089",
@@ -47160,9 +47163,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "risk"
   },
   {
     "id": "jobstreet-94892479",
@@ -48690,9 +48691,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -49936,9 +49935,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
     "role": "appsec-role"
@@ -50426,7 +50423,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "sg-pr",
+    "residency": null,
     "frameworks": [
       "attack"
     ],
@@ -50510,7 +50507,7 @@
       "crest-crt"
     ],
     "clearance": null,
-    "residency": "sg-pr",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -51197,9 +51194,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "li-4504773948",
@@ -51378,5 +51373,2107 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng"
+  },
+  {
+    "id": "li-4506519002",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506519002/",
+    "title": "Cybersecurity Incident Responder (DFIR / Incident Response)",
+    "employer": "Ensign InfoSecurity",
+    "state": null,
+    "bodyChars": 5029,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "comptia-cysa-plus",
+      "comptia-security-plus",
+      "ecih",
+      "giac-gcfa",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "forensics"
+  },
+  {
+    "id": "li-4506502452",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506502452/",
+    "title": "Cybersecurity Researcher",
+    "employer": "CyberXCenter",
+    "state": null,
+    "bodyChars": 4568,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4505378192",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505378192/",
+    "title": "Forward Deployed Engineer, AI Security",
+    "employer": "CrowdStrike",
+    "state": null,
+    "bodyChars": 11902,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "ai-role"
+  },
+  {
+    "id": "li-4474247254",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474247254/",
+    "title": "Cybersecurity Consultant / Senior Cybersecurity Consultant (OPPO), NCIRC",
+    "employer": "Cyber Security Agency of Singapore (CSA)",
+    "state": null,
+    "bodyChars": 3578,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "consultant",
+    "duplicateOf": "jobstreet-94370989"
+  },
+  {
+    "id": "li-4505364052",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505364052/",
+    "title": "Head of Security Operations",
+    "employer": "Kerry Consulting",
+    "state": null,
+    "bodyChars": 2125,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "leadership",
+    "duplicateOf": "li-4497371461"
+  },
+  {
+    "id": "li-4506513848",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506513848/",
+    "title": "Cloud Security Engineer",
+    "employer": "TeamLease Digital Global",
+    "state": null,
+    "bodyChars": 1770,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "aws-security-specialty",
+      "isc2-ccsp",
+      "ms-az-500"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci",
+      "cis"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "cloud-eng"
+  },
+  {
+    "id": "li-4506524038",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506524038/",
+    "title": "Senior Director, Cyber Delivery",
+    "employer": "Singtel",
+    "state": null,
+    "bodyChars": 5357,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-crisc",
+      "iso27001-la",
+      "iso27001-li"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4466792329"
+  },
+  {
+    "id": "li-4505359217",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505359217/",
+    "title": "Cybersecurity Testing Specialist, Leading Technology Group",
+    "employer": "Kerry Consulting",
+    "state": null,
+    "bodyChars": 2735,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "eccouncil-case",
+      "giac-gweb",
+      "oscp",
+      "oswe"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "sg-citizen",
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4497374470"
+  },
+  {
+    "id": "li-4506519489",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506519489/",
+    "title": "Customer Security Director",
+    "employer": "Ericsson",
+    "state": null,
+    "bodyChars": 2096,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: customer-facing security lead for a vendor's executive engagements; does not run security"
+  },
+  {
+    "id": "li-4507350112",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507350112/",
+    "title": "AI Security Solutions Architect / Engineer",
+    "employer": "Dymon Asia Capital",
+    "state": null,
+    "bodyChars": 7034,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "iapp-aigp",
+      "isc2-ccsp",
+      "ms-az-500",
+      "ms-sc-100",
+      "ms-sc-300",
+      "ms-sc-401"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "nist",
+      "attack",
+      "mas-trm"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "ai-role"
+  },
+  {
+    "id": "li-4507029952",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507029952/",
+    "title": "Lead Security Architect",
+    "employer": "Singtel",
+    "state": null,
+    "bodyChars": 4812,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isc2-ccsp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "architect",
+    "duplicateOf": "li-4484813770"
+  },
+  {
+    "id": "li-4507330846",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507330846/",
+    "title": "Security Architecture Lead",
+    "employer": "Dymon Asia Capital",
+    "state": null,
+    "bodyChars": 6368,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "sabsa",
+      "isc2-ccsp",
+      "ms-az-500",
+      "ms-sc-100",
+      "ms-sc-300"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "nist",
+      "attack",
+      "mas-trm"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "architect"
+  },
+  {
+    "id": "li-4505324551",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505324551/",
+    "title": "Network Security Engineer",
+    "employer": "Epergne Solutions",
+    "state": null,
+    "bodyChars": 1567,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4507382112",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507382112/",
+    "title": "Security Engineer (Web Application Firewall / WAF)",
+    "employer": "Singtel",
+    "state": null,
+    "bodyChars": 3171,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "itil4-foundation"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4505359220",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505359220/",
+    "title": "Vulnerability Management Specialist, Multiple Headcounts",
+    "employer": "Kerry Consulting",
+    "state": null,
+    "bodyChars": 2279,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "vuln-mgmt",
+    "duplicateOf": "li-4497362766"
+  },
+  {
+    "id": "li-4507332684",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507332684/",
+    "title": "Program Management Lead, Cybersecurity and AI Governance",
+    "employer": "Dymon Asia Capital",
+    "state": null,
+    "bodyChars": 6259,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "iapp-aigp",
+      "pmi-pmp",
+      "prince2"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "nist",
+      "mas-trm"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst"
+  },
+  {
+    "id": "li-4506502586",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506502586/",
+    "title": "Cryptographic Researcher",
+    "employer": "PERSOL APAC",
+    "state": null,
+    "bodyChars": 2681,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4506295208",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506295208/",
+    "title": "Platform Operations Engineer (PKI and PAM)",
+    "employer": "DBiz.ai",
+    "state": null,
+    "bodyChars": 1441,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4505342824",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505342824/",
+    "title": "Security Engineering Manager, Financial Services",
+    "employer": "Kerry Consulting",
+    "state": null,
+    "bodyChars": 2142,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4497368525"
+  },
+  {
+    "id": "li-4505393250",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505393250/",
+    "title": "Presales Engineer - APAC Region",
+    "employer": "Fudo Security",
+    "state": null,
+    "bodyChars": 3915,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "cisco-ccna",
+      "comptia-security-plus",
+      "isc2-ccsp",
+      "oscp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "iec62443"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "li-4506272943",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506272943/",
+    "title": "Platform Operations Engineer (PKI and PAM)",
+    "employer": "PrimeStaff Management Services",
+    "state": null,
+    "bodyChars": 2284,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "ms-az-500",
+      "ms-sc-300"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4506515549",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506515549/",
+    "title": "Senior Engineer (PAM/PKI)",
+    "employer": "ScienTec Consulting Pte. Ltd.",
+    "state": null,
+    "bodyChars": 4031,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4474247257",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474247257/",
+    "title": "Senior / Cybersecurity Consultant (Cyber Exercise Planner), JORD",
+    "employer": "Cyber Security Agency of Singapore (CSA)",
+    "state": null,
+    "bodyChars": 3609,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "consultant",
+    "duplicateOf": "jobstreet-94346424"
+  },
+  {
+    "id": "li-4506271951",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506271951/",
+    "title": "Platform Operations Engineer (Identity and Access Management)",
+    "employer": "DBiz.ai",
+    "state": null,
+    "bodyChars": 2756,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "ms-az-500",
+      "ms-sc-300"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "iam"
+  },
+  {
+    "id": "li-4499873545",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499873545/",
+    "title": "Head of Product - Cyber Intelligence",
+    "employer": "Group-IB",
+    "state": null,
+    "bodyChars": 5344,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cti",
+    "duplicateOf": "careers-groupib-4909034101"
+  },
+  {
+    "id": "li-4505344827",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505344827/",
+    "title": "Forward Deployed Engineer (FDE)",
+    "employer": "Aleph (Formerly Red Alpha Cyber)",
+    "state": null,
+    "bodyChars": 5276,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "pdpa"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4499314097",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499314097/",
+    "title": "Manager, Security Systems, Engineering & Development",
+    "employer": "Changi Airport Group",
+    "state": null,
+    "bodyChars": 6665,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: airport CCTV, access control and perimeter systems; physical security"
+  },
+  {
+    "id": "li-4506536235",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506536235/",
+    "title": "Technology Governance, Risk & Control Specialist (IT GRC / Banking)",
+    "employer": "Smart IMS Inc.",
+    "state": null,
+    "bodyChars": 4461,
+    "salary": "156K SGD/yr",
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "isaca-crisc",
+      "isaca-cgeit"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst"
+  },
+  {
+    "id": "li-4474250236",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474250236/",
+    "title": "Assistant Manager / Manager, International Cyber Policy Office (1 Year Temp)",
+    "employer": "Cyber Security Agency of Singapore (CSA)",
+    "state": null,
+    "bodyChars": 2947,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jobstreet-94376253"
+  },
+  {
+    "id": "li-4474239635",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474239635/",
+    "title": "Manager (Cybersecurity Adoption & Partnership), Safer Cyberspace Division",
+    "employer": "Cyber Security Agency of Singapore (CSA)",
+    "state": null,
+    "bodyChars": 2819,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "sg-cyber-marks"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jobstreet-94890692"
+  },
+  {
+    "id": "li-4506834998",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506834998/",
+    "title": "Incident Responder, On call, UK Overnight Cover (Singapore)",
+    "employer": "Outbreach",
+    "state": null,
+    "bodyChars": 2403,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "incident-response"
+  },
+  {
+    "id": "li-4432782233",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4432782233/",
+    "title": "Intelligence Analyst",
+    "employer": "Internal Security Department",
+    "state": null,
+    "bodyChars": 2456,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "sg-citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cti",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4448106446",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4448106446/",
+    "title": "Product Specialist, Cyber & NSS",
+    "employer": "Singtel",
+    "state": null,
+    "bodyChars": 4708,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jobstreet-93706576"
+  },
+  {
+    "id": "li-4494786191",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4494786191/",
+    "title": "Senior Associate, Aviation Security",
+    "employer": "Changi Airport Group",
+    "state": null,
+    "bodyChars": 3318,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "li-4505358607",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505358607/",
+    "title": "DIGITAL FORENSICS ENGINEER (DFIR)",
+    "employer": "New York Global Consultants Inc. (NYGCI)",
+    "state": null,
+    "bodyChars": 1485,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "forensics"
+  },
+  {
+    "id": "li-4488228111",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4488228111/",
+    "title": "Security Assessment Analyst",
+    "employer": "Internal Security Department",
+    "state": null,
+    "bodyChars": 1904,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "sg-citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "soc-role",
+    "excluded": true,
+    "excludedWhy": "read: internal security threat assessment and policy; national security, not information security"
+  },
+  {
+    "id": "li-4446641061",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4446641061/",
+    "title": "Information Management Executive",
+    "employer": "Internal Security Department",
+    "state": null,
+    "bodyChars": 2195,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "sg-citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4505358317",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505358317/",
+    "title": "Forward Integration Engineer (FIE)",
+    "employer": "Aleph (Formerly Red Alpha Cyber)",
+    "state": null,
+    "bodyChars": 5067,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "pdpa"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4500239111",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4500239111/",
+    "title": "Poly Internship Mar 2027 to Feb 2028 - Cybersecurity Project Management Internship",
+    "employer": "Synapxe",
+    "state": null,
+    "bodyChars": 1824,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4475592251",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4475592251/",
+    "title": "Vulnerability Research on Mobile Devices (Internship Project)",
+    "employer": "Centre for Strategic Infocomm Technologies (CSIT)",
+    "state": null,
+    "bodyChars": 1958,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96594527",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96594527",
+    "title": "Security Team Leader",
+    "employer": "UOL Claymore Investment Pte Ltd",
+    "state": null,
+    "bodyChars": 2236,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: hotel security team leader; physical security"
+  },
+  {
+    "id": "jobstreet-96663958",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96663958",
+    "title": "Loss Prevention (Security) - Administrative Assistant",
+    "employer": "Marriott International",
+    "state": null,
+    "bodyChars": 3667,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "jobstreet-96690941",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96690941",
+    "title": "DevSecOps Engineer",
+    "employer": "Tech Aalto",
+    "state": null,
+    "bodyChars": 1474,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "devsecops",
+    "duplicateOf": "jobstreet-96125467"
+  },
+  {
+    "id": "jobstreet-96694295",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96694295",
+    "title": "Cybersecurity Solution & Transformation Project Lead (VP/AVP)",
+    "employer": "OCBC (Singapore)",
+    "state": null,
+    "bodyChars": 5103,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-crisc",
+      "pmi-pmp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "mas-trm"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4506897757"
+  },
+  {
+    "id": "jobstreet-96694926",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96694926",
+    "title": "Senior Security Research Engineer",
+    "employer": "SHOPEE SINGAPORE PRIVATE LIMITED",
+    "state": null,
+    "bodyChars": 3142,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4505878325"
+  },
+  {
+    "id": "jobstreet-96695409",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96695409",
+    "title": "Management Systems IT Auditor - ISO IT Audits",
+    "employer": "URS FAR EAST PTE LTD",
+    "state": null,
+    "bodyChars": 383,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "grc-analyst"
+  },
+  {
+    "id": "jobstreet-96695414",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96695414",
+    "title": "Mobile Threat Defense Lead",
+    "employer": "Synapxe",
+    "state": null,
+    "bodyChars": 4233,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96695484",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96695484",
+    "title": "Cybersecurity Engineer (Crowdstrike)",
+    "employer": "NCS Pte Ltd",
+    "state": null,
+    "bodyChars": 4563,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "cs-ccfa"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96696027",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96696027",
+    "title": "Principal Security Expert",
+    "employer": "DIGITAL TREASURES CENTER PTE. LTD.",
+    "state": null,
+    "bodyChars": 4886,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-crisc",
+      "iapp-cipp",
+      "isaca-cdpse",
+      "as-crte",
+      "aws-security-specialty",
+      "crest-cct-inf",
+      "crest-crt",
+      "giac-gxpn",
+      "ms-az-500",
+      "oscp",
+      "osed",
+      "osmr",
+      "oswe",
+      "tcm-pnpt",
+      "zps-crto"
+    ],
+    "reviewCerts": [
+      "crest-crt"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack",
+      "pdpa",
+      "mas-trm",
+      "vn-pdp"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jobstreet-96679365"
+  },
+  {
+    "id": "jobstreet-96696081",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96696081",
+    "title": "Associate Cyber Infrastructure Engineer (Network)",
+    "employer": "Ensign InfoSecurity (Singapore) Pte. Ltd.",
+    "state": null,
+    "bodyChars": 1275,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "cisco-ccnp",
+      "ms-mcse"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96699349",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96699349",
+    "title": "Cyber Security System Engineer",
+    "employer": "PERSOL",
+    "state": null,
+    "bodyChars": 3421,
+    "salary": "$6,000 – $7,000 per month",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96699526",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96699526",
+    "title": "Cybersecurity Platform Engineer",
+    "employer": "PERSOL",
+    "state": null,
+    "bodyChars": 2789,
+    "salary": "$5,000 – $6,500 per month",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96700574",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96700574",
+    "title": "Cybersecurity Analyst",
+    "employer": "James Cook University Pte Ltd",
+    "state": null,
+    "bodyChars": 4944,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "aws-security-specialty",
+      "ceh",
+      "comptia-security-plus",
+      "giac-gcih",
+      "giac-gsec"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "nist",
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role"
+  },
+  {
+    "id": "jobstreet-96701120",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96701120",
+    "title": "DevSecOps Engineer - A26523",
+    "employer": "Activate Interactive Pte Ltd",
+    "state": null,
+    "bodyChars": 7093,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "im8"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "devsecops",
+    "duplicateOf": "li-4507014967"
+  },
+  {
+    "id": "jobstreet-96701866",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96701866",
+    "title": "Hiring for IT Security -IT GRC, Cism,Cisa",
+    "employer": "Path Infotech Pte Ltd",
+    "state": null,
+    "bodyChars": 3420,
+    "salary": "$5,500 – $8,000 per month",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "isaca-crisc",
+      "isaca-cgeit"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci",
+      "cobit",
+      "ccop"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst"
+  },
+  {
+    "id": "jobstreet-96702760",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96702760",
+    "title": "Senior Supervisor, Security Operations",
+    "employer": "Seagate International Headquarters Pte. Ltd.",
+    "state": null,
+    "bodyChars": 4374,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "soc-role",
+    "excluded": true,
+    "excludedWhy": "read: site security operations, access control and CCTV at a factory; physical security"
+  },
+  {
+    "id": "jobstreet-96705450",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96705450",
+    "title": "[LPS] IT Security Manager - Cyber Governance",
+    "employer": "Lenovo PCCW Solutions",
+    "state": null,
+    "bodyChars": 4108,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "isaca-crisc",
+      "isc2-ccsp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "im8"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "leadership",
+    "duplicateOf": "jobstreet-96281919"
+  },
+  {
+    "id": "jobstreet-96705492",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96705492",
+    "title": "Senior Security Engineer",
+    "employer": "joomet",
+    "state": null,
+    "bodyChars": 1388,
+    "salary": "$6,000 – $9,000 per month (USD)",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "giac-gcfa",
+      "giac-gcfe",
+      "giac-gcih",
+      "giac-gnfa",
+      "oscp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96705528",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96705528",
+    "title": "IT Audit Associate (Risk and Compliance)",
+    "employer": "AGES Systems Gelderfarenit Pte Ltd",
+    "state": null,
+    "bodyChars": 2588,
+    "salary": "$4,000 – $6,000 per month",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "iso27001-la",
+      "iso27001-li",
+      "giac-gsna"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci",
+      "sg-cyber-marks"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst",
+    "duplicateOf": "jobstreet-96202846"
+  },
+  {
+    "id": "jobstreet-96705992",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96705992",
+    "title": "IT Executive (IAM / ID / Active Directory)",
+    "employer": "Good Job Creations (Singapore) Pte Ltd",
+    "state": null,
+    "bodyChars": 2512,
+    "salary": "$3,500 - $6,000 (Basic)",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "itil4-foundation"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "iam"
+  },
+  {
+    "id": "jobstreet-96706057",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96706057",
+    "title": "Cybersecurity Systems Engineer | Up to $6000 | Ang Mo Kio + Project Site #5252",
+    "employer": "PERSOL",
+    "state": null,
+    "bodyChars": 4492,
+    "salary": "$4,000 – $6,000 per month",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "giac-any",
+      "ceh",
+      "comptia-security-plus"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "iec62443",
+      "cis"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jobstreet-96204659"
+  },
+  {
+    "id": "jobstreet-96706645",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96706645",
+    "title": "Security Engineer (Web Application Firewall / WAF)",
+    "employer": "Singapore Telecommunications Limited",
+    "state": null,
+    "bodyChars": 3091,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "itil4-foundation"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4507382112"
+  },
+  {
+    "id": "jobstreet-96706668",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96706668",
+    "title": "Senior Engineer (PAM/PKI)",
+    "employer": "ScienTec Consulting Pte Ltd",
+    "state": null,
+    "bodyChars": 3995,
+    "salary": "SGD 5000 - 11000 per month, AWS",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4506515549"
+  },
+  {
+    "id": "jobstreet-96706670",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96706670",
+    "title": "Customer Security Director",
+    "employer": "Ericsson Telecommunications Pte. Ltd.",
+    "state": null,
+    "bodyChars": 2070,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "copy of li-4506519489, read: customer-facing security lead for a vendor's executive engagements; does not run security"
+  },
+  {
+    "id": "jobstreet-96707081",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96707081",
+    "title": "Cybersecurity & IT Engineer",
+    "employer": "SsangYong Engineering & Construction Co. Ltd",
+    "state": null,
+    "bodyChars": 3575,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "scmc",
+      "comptia-security-plus"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "sg-cyber-marks"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96707115",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96707115",
+    "title": "Senior Security Research Engineer",
+    "employer": "SHOPEE IP SINGAPORE PRIVATE LIMITED",
+    "state": null,
+    "bodyChars": 2435,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4505878325"
+  },
+  {
+    "id": "jobstreet-96707643",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96707643",
+    "title": "DevSecOps Engineer",
+    "employer": "STYL SOLUTIONS PTE. LTD.",
+    "state": null,
+    "bodyChars": 3690,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "cncf-cka"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "cis"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "devsecops"
+  },
+  {
+    "id": "jobstreet-96708110",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708110",
+    "title": "Cybersecurity Engineer / Consultant (up to $9,000 base + AWS + VB)",
+    "employer": "Tyson Jay Management",
+    "state": null,
+    "bodyChars": 1470,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "nist",
+      "attack",
+      "ccop"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng",
+    "duplicateOf": "jobstreet-96592781"
+  },
+  {
+    "id": "jobstreet-96708152",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708152",
+    "title": "Security Engineer – Agentic AI Security",
+    "employer": "Red Alpha Cybersecurity Pte. Ltd.",
+    "state": null,
+    "bodyChars": 1899,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "ai-role"
+  },
+  {
+    "id": "jobstreet-96708755",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708755",
+    "title": "Identity and Access Management (IAM) Engineer",
+    "employer": "Tech Aalto",
+    "state": null,
+    "bodyChars": 2194,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "ms-sc-300"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "iam"
+  },
+  {
+    "id": "jobstreet-96708802",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708802",
+    "title": "Cybersecurity Lead Consultant",
+    "employer": "Genesis Networks Pte Ltd",
+    "state": null,
+    "bodyChars": 6919,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "isaca-crisc",
+      "iso27001-la",
+      "iso42001-la",
+      "oscp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "nist",
+      "iec62443",
+      "pdpa",
+      "mas-trm",
+      "dptm"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "consultant"
+  },
+  {
+    "id": "jobstreet-96708863",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708863",
+    "title": "Cybersecurity Incident Responder (DFIR / Incident Response)",
+    "employer": "Ensign InfoSecurity (Singapore) Pte. Ltd.",
+    "state": null,
+    "bodyChars": 4838,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "comptia-cysa-plus",
+      "comptia-security-plus",
+      "ecih",
+      "giac-gcfa",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "forensics",
+    "duplicateOf": "li-4506519002"
+  },
+  {
+    "id": "jobstreet-96708963",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708963",
+    "title": "Senior Penetration Tester/Team Lead",
+    "employer": "FORTIEDGE PTE. LTD.",
+    "state": null,
+    "bodyChars": 3277,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "crest-any",
+      "crest-cct",
+      "crest-crt",
+      "oscp"
+    ],
+    "reviewCerts": [
+      "crest-crt"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "pentest-role"
+  },
+  {
+    "id": "jobstreet-96708967",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96708967",
+    "title": "Penetration Tester",
+    "employer": "FORTIEDGE PTE. LTD.",
+    "state": null,
+    "bodyChars": 1895,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "crest-any",
+      "crest-crt",
+      "oscp"
+    ],
+    "reviewCerts": [
+      "crest-crt"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "pentest-role"
+  },
+  {
+    "id": "jobstreet-96709039",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96709039",
+    "title": "Application Security Lead, GTO",
+    "employer": "United Overseas Bank Limited (UOB)",
+    "state": null,
+    "bodyChars": 5334,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "appsec-role"
+  },
+  {
+    "id": "jobstreet-96709977",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96709977",
+    "title": "Hiring for Project Analyst-IT Security",
+    "employer": "Path Infotech Pte Ltd",
+    "state": null,
+    "bodyChars": 1716,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "isaca-crisc",
+      "isaca-cgeit"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci",
+      "cobit"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role"
+  },
+  {
+    "id": "jobstreet-96710464",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710464",
+    "title": "Forward Deployed Engineer, AI Security",
+    "employer": "CrowdStrike Singapore Pte Ltd",
+    "state": null,
+    "bodyChars": 8546,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "ai-role",
+    "duplicateOf": "li-4505378192"
+  },
+  {
+    "id": "jobstreet-96710818",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710818",
+    "title": "Security Consultant (Contract)",
+    "employer": "Monetary Authority of Singapore (MAS)",
+    "state": null,
+    "bodyChars": 8664,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "pmi-pmp",
+      "prince2",
+      "comptia-security-plus",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "consultant",
+    "duplicateOf": "careers-gov-18147806"
+  },
+  {
+    "id": "jobstreet-96710851",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710851",
+    "title": "Software Engineer - App Security & SRE (Perm/ Contract)",
+    "employer": "Monetary Authority of Singapore (MAS)",
+    "state": null,
+    "bodyChars": 1702,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "careers-gov-17220673"
+  },
+  {
+    "id": "jobstreet-96710857",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710857",
+    "title": "Tech Risk Supervisor (Tech Risk Monitoring and Surveillance)",
+    "employer": "Monetary Authority of Singapore (MAS)",
+    "state": null,
+    "bodyChars": 2457,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "cobit",
+      "cis"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "risk",
+    "duplicateOf": "careers-gov-17892166"
+  },
+  {
+    "id": "jobstreet-96710858",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710858",
+    "title": "Technology Risk Specialist (Contract)",
+    "employer": "Monetary Authority of Singapore (MAS)",
+    "state": null,
+    "bodyChars": 2644,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isaca-crisc"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "risk",
+    "duplicateOf": "careers-gov-18271108"
+  },
+  {
+    "id": "jobstreet-96710860",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710860",
+    "title": "Assistant Cybersecurity Engineer, Surveillance & Security Operations (Contract)",
+    "employer": "Monetary Authority of Singapore (MAS)",
+    "state": null,
+    "bodyChars": 1956,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "soc-role",
+    "duplicateOf": "careers-gov-17443611"
+  },
+  {
+    "id": "jobstreet-96710864",
+    "source": "jobstreet",
+    "url": "https://sg.jobstreet.com/job/96710864",
+    "title": "Deputy Director, Second Line Technology and Cyber Risk Management (CCSO)",
+    "employer": "Monetary Authority of Singapore (MAS)",
+    "state": null,
+    "bodyChars": 2306,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "risk",
+    "duplicateOf": "careers-gov-18309784"
+  },
+  {
+    "id": "careers-gov-14739611",
+    "source": "careers",
+    "url": "https://jobs.careers.gov.sg/jobs/hrp/14739611/005056a3-d347-1fe2-80fd-c8fa1e7342c8",
+    "title": "Security Assessment Analyst",
+    "employer": "MHA - Internal Security Department (ISD)",
+    "state": null,
+    "bodyChars": 1895,
+    "capturedAt": "2026-12-31",
+    "harness": 8,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "sg-citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "soc-role",
+    "excluded": true,
+    "excludedWhy": "copy of li-4488228111, read: internal security threat assessment and policy; national security, not information security"
+  },
+  {
+    "id": "careers-gov-17910974",
+    "source": "careers",
+    "url": "https://jobs.careers.gov.sg/jobs/hrp/17910974/005056a3-d347-1fe2-80fd-e65a416f42c8",
+    "title": "Senior Security Policy Officer",
+    "employer": "MHA - Internal Security Department (ISD)",
+    "state": null,
+    "bodyChars": 1536,
+    "capturedAt": "2026-12-31",
+    "harness": 8,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "sg-citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: protective security policy at the Internal Security Department; national security, not information security"
   }
 ]

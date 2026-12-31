@@ -13,7 +13,7 @@
     "bodyChars": 2861,
     "role": "consultant",
     "certs": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "capturedAt": "2026-12-26",
@@ -256,8 +256,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "capturedAt": "2026-12-26",
     "extractor": 2,
@@ -286,7 +285,7 @@
       "portswigger-bscp"
     ],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "capturedAt": "2026-12-25",
     "extractor": 2,
@@ -2243,7 +2242,7 @@
     "certs": [
       "irap"
     ],
-    "clearance": "pv",
+    "clearance": "unspecified",
     "residency": null,
     "frameworks": [],
     "capturedAt": "2026-12-25",
@@ -2376,7 +2375,6 @@
       "isaca-cism",
       "isaca-crisc",
       "sabsa",
-      "irap",
       "aws-security-specialty",
       "ms-az-500"
     ],
@@ -2502,7 +2500,7 @@
     "role": "soc-role",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [
       "e8",
       "iso27001",
@@ -3249,7 +3247,7 @@
       "ms-sc-300"
     ],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "nist"
     ],
@@ -3451,8 +3449,7 @@
     "frameworks": [
       "e8",
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "capturedAt": "2026-12-26",
@@ -3509,7 +3506,7 @@
     "role": "soc-role",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "e8",
       "apra",
@@ -4399,8 +4396,8 @@
     "bodyChars": 1734,
     "role": "sec-eng",
     "certs": [],
-    "clearance": "nv2",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "ism"
@@ -4769,7 +4766,7 @@
     "role": "sec-eng",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": false,
     "capturedAt": "2026-12-26",
@@ -5283,8 +5280,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -5558,10 +5554,10 @@
     "residency": null,
     "frameworks": [],
     "genericCert": false,
-    "capturedAt": "2026-12-25",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 4,
+    "harness": 13,
     "reviewCerts": []
   },
   {
@@ -5876,7 +5872,7 @@
       "zps-crto"
     ],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -6360,10 +6356,10 @@
       "attack"
     ],
     "genericCert": false,
-    "capturedAt": "2026-12-25",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 4,
+    "harness": 13,
     "reviewCerts": []
   },
   {
@@ -6885,7 +6881,9 @@
     "extractor": 2,
     "dictionary": 3,
     "harness": 4,
-    "reviewCerts": []
+    "reviewCerts": [],
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4497395321",
@@ -6926,7 +6924,7 @@
     "role": "iam",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "capturedAt": "2026-12-26",
@@ -7132,10 +7130,10 @@
       "pci"
     ],
     "genericCert": true,
-    "capturedAt": "2026-12-25",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 4,
+    "harness": 13,
     "reviewCerts": [
       "cncf-cks"
     ]
@@ -7247,14 +7245,13 @@
       "giac-gicsp",
       "giac-grid"
     ],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -7310,14 +7307,13 @@
       "giac-gicsp",
       "giac-grid"
     ],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -7348,8 +7344,7 @@
     "residency": null,
     "frameworks": [
       "soci",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "capturedAt": "2026-12-25",
@@ -7380,14 +7375,13 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
-    "capturedAt": "2026-12-26",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 6,
+    "harness": 13,
     "reviewCerts": []
   },
   {
@@ -7418,10 +7412,10 @@
       "iec62443"
     ],
     "genericCert": true,
-    "capturedAt": "2026-12-25",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 4,
+    "harness": 13,
     "reviewCerts": []
   },
   {
@@ -7446,8 +7440,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -7530,10 +7523,10 @@
     "residency": null,
     "frameworks": [],
     "genericCert": false,
-    "capturedAt": "2026-12-26",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 6,
+    "harness": 13,
     "reviewCerts": []
   },
   {
@@ -8062,7 +8055,7 @@
       "isc2-ccsp"
     ],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -8291,7 +8284,7 @@
       "isaca-crisc",
       "isc2-ccsp"
     ],
-    "clearance": "nv1",
+    "clearance": "baseline",
     "residency": "citizen",
     "frameworks": [
       "ism",
@@ -8351,7 +8344,7 @@
     "role": "sec-eng",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "capturedAt": "2026-12-25",
@@ -8546,7 +8539,9 @@
     "extractor": 2,
     "dictionary": 3,
     "harness": 4,
-    "reviewCerts": []
+    "reviewCerts": [],
+    "excluded": true,
+    "excludedWhy": "read: customer-facing security lead for a vendor's executive engagements; does not run security"
   },
   {
     "id": "li-4494920210",
@@ -9240,8 +9235,7 @@
     "dictionary": 3,
     "harness": 4,
     "reviewCerts": [],
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "duplicateOf": "seek-96603091"
   },
   {
     "id": "seek-96540712",
@@ -9365,9 +9359,7 @@
     "postedAgo": null,
     "bodyChars": 3572,
     "role": "grc-analyst",
-    "certs": [
-      "ncsc-check"
-    ],
+    "certs": [],
     "clearance": "nv2",
     "residency": "citizen",
     "frameworks": [
@@ -10330,7 +10322,7 @@
     "role": "consultant",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "capturedAt": "2026-12-25",
@@ -10471,7 +10463,7 @@
       "togaf",
       "isc2-ccsp"
     ],
-    "clearance": "nv1",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -10775,7 +10767,7 @@
     "role": "soc-role",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "e8",
       "apra",
@@ -10997,7 +10989,6 @@
       "isaca-cism",
       "isaca-crisc",
       "sabsa",
-      "irap",
       "aws-security-specialty",
       "ms-az-500"
     ],
@@ -11065,9 +11056,7 @@
     "postedAgo": null,
     "bodyChars": 6988,
     "role": "grc-analyst",
-    "certs": [
-      "irap"
-    ],
+    "certs": [],
     "clearance": "pv",
     "residency": "citizen",
     "frameworks": [
@@ -11502,10 +11491,10 @@
       "iso27001"
     ],
     "genericCert": false,
-    "capturedAt": "2026-12-25",
+    "capturedAt": "2026-12-30",
     "extractor": 2,
     "dictionary": 3,
-    "harness": 4,
+    "harness": 13,
     "reviewCerts": []
   },
   {
@@ -11658,7 +11647,7 @@
     "role": "sec-eng",
     "certs": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": false,
     "capturedAt": "2026-12-25",
@@ -11683,9 +11672,7 @@
     "certs": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "capturedAt": "2026-12-25",
     "extractor": 2,
@@ -11718,8 +11705,7 @@
     "residency": null,
     "frameworks": [
       "soci",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "capturedAt": "2026-12-26",
@@ -12294,7 +12280,9 @@
     "extractor": 2,
     "dictionary": 3,
     "harness": 4,
-    "reviewCerts": []
+    "reviewCerts": [],
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4501114341",
@@ -13006,7 +12994,7 @@
     "bodyChars": 2510,
     "role": "sec-eng",
     "certs": [],
-    "clearance": "baseline",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -13712,7 +13700,7 @@
       "delinea-any"
     ],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -14200,8 +14188,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "capturedAt": "2026-12-25",
@@ -14391,9 +14378,7 @@
     "postedAgo": null,
     "bodyChars": 3572,
     "role": "grc-analyst",
-    "certs": [
-      "ncsc-check"
-    ],
+    "certs": [],
     "clearance": "nv2",
     "residency": "citizen",
     "frameworks": [
@@ -14607,7 +14592,7 @@
     "bodyChars": 4321,
     "role": "sec-eng",
     "certs": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [
       "e8",
@@ -14619,7 +14604,9 @@
     "dictionary": 3,
     "harness": 6,
     "reviewCerts": [],
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "seek-96273984",
@@ -14750,7 +14737,7 @@
       "giac-gcih"
     ],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "ism",
       "soci",
@@ -15521,7 +15508,9 @@
     "dictionary": 3,
     "harness": 4,
     "reviewCerts": [],
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
   },
   {
     "id": "seek-96647631",
@@ -16303,7 +16292,7 @@
       "giac-any"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": true,
@@ -16438,7 +16427,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "iso27001",
       "nist"
@@ -16543,7 +16532,7 @@
       "ms-ms-500"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -16860,7 +16849,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "ism",
@@ -17033,7 +17022,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -17221,7 +17210,7 @@
       "splunk-splunk-es-admin"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [
       "nist",
@@ -17251,7 +17240,7 @@
       "ms-sc-100"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -17293,7 +17282,7 @@
     "harness": 4,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -17318,7 +17307,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -18124,7 +18113,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "nist",
       "attack"
@@ -18178,7 +18167,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "nist",
       "attack"
@@ -18255,7 +18244,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -18516,7 +18505,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -19172,8 +19161,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -19195,7 +19183,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [
       "e8",
       "iso27001",
@@ -19298,8 +19286,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -19689,7 +19676,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "nist"
     ],
@@ -19868,7 +19855,7 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "attack"
@@ -20083,7 +20070,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "pr",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -20226,7 +20213,7 @@
     "harness": 4,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": false,
@@ -20291,9 +20278,7 @@
     "bodyChars": 7069,
     "capturedAt": "2026-12-26",
     "harness": 6,
-    "certs": [
-      "irap"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "pv",
     "residency": "citizen",
@@ -20365,7 +20350,7 @@
       "irap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": "baseline",
     "residency": null,
     "frameworks": [
       "ism",
@@ -21016,7 +21001,7 @@
       "crest-crt"
     ],
     "clearance": null,
-    "residency": null,
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -21152,7 +21137,7 @@
       "crest-crt"
     ],
     "clearance": null,
-    "residency": null,
+    "residency": "workrights",
     "frameworks": [
       "e8",
       "iso27001"
@@ -23429,9 +23414,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "ot-role",
@@ -23457,8 +23440,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -23485,14 +23467,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -23520,14 +23501,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -23550,9 +23530,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": "workrights",
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "ot-role",
@@ -23576,8 +23554,7 @@
     "frameworks": [
       "e8",
       "iso27001",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -23609,8 +23586,7 @@
       "pspf",
       "soci",
       "iso27001",
-      "nist",
-      "scada"
+      "nist"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -23632,9 +23608,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -23655,9 +23629,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
@@ -23678,9 +23650,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "ot-role",
@@ -23784,8 +23754,8 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "unspecified",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -24903,7 +24873,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "e8",
       "iso27001"
@@ -25044,11 +25014,9 @@
     "bodyChars": 1427,
     "capturedAt": "2026-12-26",
     "harness": 6,
-    "certs": [
-      "irap"
-    ],
+    "certs": [],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -25149,8 +25117,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -25259,7 +25227,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "pr",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -25302,7 +25270,7 @@
       "itil4-foundation"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "nv1",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -25648,7 +25616,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -25935,7 +25903,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "apra"
     ],
@@ -25958,7 +25926,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -26626,7 +26594,7 @@
       "irap"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "nv1",
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -26790,7 +26758,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "e8",
       "apra",
@@ -27031,7 +26999,7 @@
       "iso27001-la"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -27475,9 +27443,7 @@
     "bodyChars": 3965,
     "capturedAt": "2026-12-26",
     "harness": 6,
-    "certs": [
-      "isaca-cisa"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "unspecified",
     "residency": null,
@@ -28373,7 +28339,6 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "crest-any",
       "pmi-pmp",
       "prince2"
     ],
@@ -28429,7 +28394,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -28504,7 +28469,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -28907,7 +28872,7 @@
     ],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": null,
+    "residency": "workrights",
     "frameworks": [
       "attack"
     ],
@@ -29123,7 +29088,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -29156,7 +29121,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -29267,7 +29232,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -29366,7 +29331,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": null,
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -29554,9 +29519,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
     "role": "sec-eng",
@@ -29601,8 +29564,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -29738,7 +29700,7 @@
       "giac-gnfa"
     ],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [
       "attack"
@@ -29761,14 +29723,16 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
     "salary": "$97,492 - $140,000 a year",
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: cyber instructor at a customer site in Washington, DC; a training post, and not in Australia"
   },
   {
     "id": "jora-76cd68495253cecc740f254cf474a6ed",
@@ -30265,7 +30229,6 @@
       "isc2-cissp",
       "isaca-cism",
       "giac-any",
-      "irap",
       "ms-md-102",
       "ms-ms-102",
       "ms-ms-500"
@@ -30709,7 +30672,9 @@
     "dictionary": 3,
     "role": "sec-eng",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: business engagement and partnership roles in an ICT branch, several roles in one advert"
   },
   {
     "id": "jora-c39ff68b5038cd335dca423c868dd4ea",
@@ -30806,8 +30771,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -31101,9 +31065,7 @@
     "bodyChars": 3545,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [
-      "ncsc-check"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "nv2",
     "residency": "citizen",
@@ -31592,7 +31554,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": null,
+    "residency": "workrights",
     "frameworks": [
       "e8",
       "iso27001"
@@ -31908,8 +31870,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -31961,8 +31923,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -32398,7 +32360,9 @@
     "dictionary": 3,
     "role": "devsecops",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "jora-eb3a052504c6908e85a887a6992e195c",
@@ -32422,8 +32386,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -32735,7 +32698,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -32777,7 +32740,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -33709,7 +33672,6 @@
       "iso27001",
       "nist",
       "iec62443",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -34284,9 +34246,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
     "role": "risk",
@@ -34596,7 +34556,8 @@
     "role": "sec-eng",
     "salary": null,
     "payChecked": "2026-12-29",
-    "duplicateOf": "li-4503671769"
+    "excluded": true,
+    "excludedWhy": "read: customer-facing security lead for a vendor's executive engagements; does not run security"
   },
   {
     "id": "nsw-615266",
@@ -34611,7 +34572,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -34656,7 +34617,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [
       "e8",
       "iso27001"
@@ -34720,7 +34681,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [
       "e8",
       "iso27001"
@@ -34862,8 +34823,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -34959,8 +34919,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -35022,7 +34981,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -35239,8 +35198,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -35265,7 +35223,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -35299,7 +35257,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -35873,7 +35831,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -35893,7 +35851,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -35924,7 +35882,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -35959,7 +35917,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -35990,14 +35948,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -36021,7 +35978,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -36054,8 +36011,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -36081,14 +36038,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -36108,7 +36064,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -36344,9 +36300,7 @@
     "bodyChars": 7284,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [
-      "accessdata-ace"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "nv1",
     "residency": "citizen",
@@ -36470,7 +36424,6 @@
       "isaca-cism",
       "isaca-crisc",
       "sabsa",
-      "irap",
       "aws-security-specialty",
       "ms-az-500"
     ],
@@ -36747,7 +36700,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "indeed-a4d41c8d41c5dde3",
@@ -36983,8 +36938,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -37387,7 +37341,7 @@
       "oscp"
     ],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": true,
@@ -38701,8 +38655,7 @@
     "residency": null,
     "frameworks": [
       "soci",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -39501,7 +39454,7 @@
     ],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": null,
+    "residency": "workrights",
     "frameworks": [
       "attack"
     ],
@@ -39910,7 +39863,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -40067,7 +40020,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -40087,7 +40040,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -40331,9 +40284,7 @@
     "bodyChars": 4041,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [
-      "ncsc-check"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "nv2",
     "residency": "citizen",
@@ -40473,9 +40424,7 @@
     "bodyChars": 4032,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [
-      "ncsc-check"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "nv2",
     "residency": "citizen",
@@ -40825,7 +40774,7 @@
       "isaca-crisc"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [],
     "genericCert": true,
@@ -40868,7 +40817,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -40911,7 +40860,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -41401,7 +41350,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -43023,7 +42972,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -43131,9 +43080,7 @@
     "bodyChars": 3935,
     "capturedAt": "2026-12-25",
     "harness": 4,
-    "certs": [
-      "isaca-cisa"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "unspecified",
     "residency": null,
@@ -43256,7 +43203,7 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": "unspecified",
     "residency": null,
     "frameworks": [
       "e8",
@@ -43325,7 +43272,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -43470,7 +43417,7 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "baseline",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -43573,7 +43520,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "ism",
@@ -43899,7 +43846,6 @@
       "isaca-cism",
       "isaca-crisc",
       "sabsa",
-      "irap",
       "aws-security-specialty",
       "ms-az-500"
     ],
@@ -43957,7 +43903,6 @@
       "isaca-cism",
       "isaca-crisc",
       "sabsa",
-      "irap",
       "aws-security-specialty",
       "ms-az-500"
     ],
@@ -45616,8 +45561,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -45818,7 +45762,6 @@
     "harness": 6,
     "certs": [
       "isc2-cissp",
-      "isaca-cisa",
       "sabsa",
       "togaf",
       "isc2-issap"
@@ -46176,7 +46119,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "ism",
@@ -47304,7 +47247,7 @@
       "itil4-foundation"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "nv1",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -47337,7 +47280,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -48304,7 +48247,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -48418,7 +48361,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -50040,8 +49983,7 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "risk",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "duplicateOf": "indeed-28f058e69c8a5fb5"
   },
   {
     "id": "jora-25faf369debbcc39a5c0ed14c3525502",
@@ -50680,7 +50622,7 @@
     ],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "ism",
@@ -51393,7 +51335,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -51477,7 +51419,7 @@
     "harness": 4,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": false,
@@ -51636,7 +51578,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -51657,7 +51599,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -51678,7 +51620,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -52326,7 +52268,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -52435,7 +52377,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -52463,14 +52405,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -52629,7 +52570,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -52650,7 +52591,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -53859,7 +53800,7 @@
       "isaca-crisc"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -53916,7 +53857,7 @@
       "isaca-crisc"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [],
     "genericCert": true,
@@ -54111,7 +54052,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "pr",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -54219,7 +54160,9 @@
     "dictionary": 3,
     "role": "risk",
     "salary": null,
-    "payChecked": "2026-12-29"
+    "payChecked": "2026-12-29",
+    "excluded": true,
+    "excludedWhy": "read: leads a payments fraud and risk advisory practice; commercial leadership, not security practice"
   },
   {
     "id": "jora-997c03c50b505e325016c6687baa6715",
@@ -54742,8 +54685,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -54772,8 +54714,7 @@
     "residency": null,
     "frameworks": [
       "soci",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -55045,14 +54986,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -55114,14 +55054,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -55170,7 +55109,7 @@
       "irap"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "nv1",
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -55628,7 +55567,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -55773,7 +55712,7 @@
     "harness": 4,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -55794,7 +55733,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -55903,7 +55842,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -56219,8 +56158,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -56248,7 +56187,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -56297,7 +56236,7 @@
       "ms-sc-100"
     ],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": "unspecified",
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -56505,7 +56444,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -56835,7 +56774,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58277,7 +58216,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58297,7 +58236,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58317,7 +58256,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58337,7 +58276,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58357,7 +58296,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58377,7 +58316,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58397,7 +58336,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58423,14 +58362,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -58456,14 +58394,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -58489,14 +58426,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -58522,14 +58458,13 @@
       "giac-grid"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -58556,8 +58491,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58584,8 +58519,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -58609,7 +58544,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -58639,7 +58574,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -58669,7 +58604,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -58706,7 +58641,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58742,7 +58677,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58778,7 +58713,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58814,7 +58749,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58850,7 +58785,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58886,7 +58821,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58922,7 +58857,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58958,7 +58893,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -58994,7 +58929,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -59030,7 +58965,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -59066,7 +59001,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -59102,7 +59037,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "soci",
       "apra",
@@ -59135,7 +59070,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -59163,7 +59098,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -59191,7 +59126,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -59218,7 +59153,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -59245,7 +59180,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -59272,7 +59207,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -59588,7 +59523,7 @@
       "oscp"
     ],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": true,
@@ -59778,7 +59713,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "workrights",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -59878,8 +59813,7 @@
     "frameworks": [
       "soci",
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -60132,7 +60066,7 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "baseline",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "soci"
@@ -60669,7 +60603,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "iam",
-    "duplicateOf": "li-4500377357"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "careers-mq-25121",
@@ -60761,11 +60696,9 @@
     "bodyChars": 1426,
     "capturedAt": "2026-12-26",
     "harness": 6,
-    "certs": [
-      "irap"
-    ],
+    "certs": [],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -60793,7 +60726,6 @@
       "isaca-cism",
       "isaca-crisc",
       "sabsa",
-      "irap",
       "aws-security-specialty",
       "ms-az-500"
     ],
@@ -60835,8 +60767,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -60865,8 +60797,8 @@
       "isc2-issap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
-    "residency": "citizen",
+    "clearance": null,
+    "residency": null,
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -61099,7 +61031,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -61153,7 +61085,6 @@
     "certs": [
       "isc2-cissp",
       "isaca-cism",
-      "crest-any",
       "pmi-pmp",
       "prince2"
     ],
@@ -61230,7 +61161,7 @@
       "irap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": "baseline",
     "residency": null,
     "frameworks": [
       "ism",
@@ -61357,7 +61288,7 @@
     "harness": 6,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": "unspecified",
     "residency": null,
     "frameworks": [
       "e8",
@@ -61806,7 +61737,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -62313,7 +62244,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "nist",
       "attack"
@@ -63362,7 +63293,7 @@
     "state": "ACT",
     "certs": [],
     "reviewCerts": [],
-    "clearance": "pv",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -63698,7 +63629,6 @@
       "iso27001",
       "nist",
       "iec62443",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -63855,7 +63785,7 @@
       "iso27001-li"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": null,
     "frameworks": [
       "e8",
@@ -64858,7 +64788,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "privacy"
+    "role": "privacy",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4503639326",
@@ -64878,7 +64810,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "privacy",
-    "duplicateOf": "li-4503629711"
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4505159330",
@@ -64892,7 +64825,7 @@
     "state": "NSW",
     "certs": [],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [],
     "genericCert": false,
@@ -66145,8 +66078,7 @@
     "harness": 6,
     "state": "ACT",
     "certs": [
-      "isc2-cissp",
-      "irap"
+      "isc2-cissp"
     ],
     "reviewCerts": [],
     "clearance": "nv2",
@@ -66560,9 +66492,9 @@
     "url": "https://www.linkedin.com/jobs/view/4489673658/",
     "title": "IT Risk Manager",
     "employer": "HSBC",
-    "bodyChars": 4485,
-    "capturedAt": "2026-12-26",
-    "harness": 6,
+    "bodyChars": 4499,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
     "state": "NSW",
     "certs": [],
     "reviewCerts": [],
@@ -66571,7 +66503,8 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "risk"
+    "role": "risk",
+    "salary": null
   },
   {
     "id": "li-4503949493",
@@ -66681,7 +66614,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -66703,7 +66636,7 @@
     ],
     "reviewCerts": [],
     "clearance": "unspecified",
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "ism",
@@ -66856,9 +66789,7 @@
     "capturedAt": "2026-12-26",
     "harness": 6,
     "state": "VIC",
-    "certs": [
-      "accessdata-ace"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "nv1",
     "residency": "citizen",
@@ -67063,9 +66994,9 @@
     "url": "https://www.linkedin.com/jobs/view/4500218815/",
     "title": "Lead Identity Engineer (Auth0 Managed Services)",
     "employer": "Versent",
-    "bodyChars": 8683,
-    "capturedAt": "2026-12-26",
-    "harness": 6,
+    "bodyChars": 8697,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
     "state": "NSW",
     "certs": [],
     "reviewCerts": [],
@@ -67074,7 +67005,8 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "iam"
+    "role": "iam",
+    "salary": null
   },
   {
     "id": "li-4502088573",
@@ -67115,7 +67047,9 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "architect"
+    "role": "architect",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
   },
   {
     "id": "li-4501601281",
@@ -67445,7 +67379,7 @@
       "isaca-crisc"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -67473,7 +67407,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "e8",
       "soci",
@@ -69020,7 +68954,7 @@
     "harness": 7,
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": "unspecified",
     "residency": null,
     "frameworks": [
       "e8",
@@ -69128,7 +69062,7 @@
       "irap"
     ],
     "reviewCerts": [],
-    "clearance": "nv1",
+    "clearance": "baseline",
     "residency": null,
     "frameworks": [
       "ism",
@@ -69678,7 +69612,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "ism",
       "soci",
@@ -69730,7 +69664,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
@@ -69751,7 +69685,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
@@ -69799,7 +69733,7 @@
     "payChecked": "2026-12-29",
     "certs": [],
     "reviewCerts": [],
-    "clearance": "pv",
+    "clearance": null,
     "residency": "citizen",
     "frameworks": [
       "e8",
@@ -70176,9 +70110,7 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "seek-96688274",
@@ -70222,7 +70154,7 @@
       "oscp"
     ],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": true,
@@ -70512,7 +70444,7 @@
     ],
     "reviewCerts": [],
     "clearance": null,
-    "residency": "citizen",
+    "residency": "pr",
     "frameworks": [
       "iso27001",
       "nist"
@@ -70728,7 +70660,7 @@
       "oscp"
     ],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": true,
@@ -71121,8 +71053,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -71147,7 +71078,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "risk",
-    "duplicateOf": "jora-485c797f80800411a354febaa3af9bd9"
+    "excluded": true,
+    "excludedWhy": "copy of jora-485c797f80800411a354febaa3af9bd9, read: leads a payments fraud and risk advisory practice; commercial leadership, not security practice"
   },
   {
     "id": "li-4446716475",
@@ -72004,9 +71936,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "jora-5f4c24639b87b95636587d157752ef4c",
@@ -72136,9 +72066,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
     "role": "sec-eng"
@@ -72165,9 +72093,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "sec-eng"
   },
   {
     "id": "jora-d300bb872d116bb7f2e6be38623e9193",
@@ -72725,7 +72651,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "ai-role"
+    "role": "ai-role",
+    "excluded": true,
+    "excludedWhy": "read: two research internships in one advert, one of them speech AI"
   },
   {
     "id": "jora-effa682d9fb8f07ca0d6110298f9d0a7",
@@ -72972,7 +72900,7 @@
       "irap"
     ],
     "reviewCerts": [],
-    "clearance": "unspecified",
+    "clearance": null,
     "residency": null,
     "frameworks": [
       "e8",
@@ -73297,7 +73225,7 @@
     "payChecked": "2026-12-29",
     "certs": [],
     "reviewCerts": [],
-    "clearance": "nv2",
+    "clearance": null,
     "residency": null,
     "frameworks": [],
     "genericCert": false,
@@ -73364,7 +73292,7 @@
     "certs": [],
     "reviewCerts": [],
     "clearance": "pv",
-    "residency": "citizen",
+    "residency": null,
     "frameworks": [
       "attack"
     ],
@@ -73384,9 +73312,7 @@
     "capturedAt": "2026-12-29",
     "harness": 9,
     "payChecked": "2026-12-29",
-    "certs": [
-      "isaca-cisa"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": "nv1",
     "residency": "citizen",
@@ -73625,5 +73551,1419 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "consultant"
+  },
+  {
+    "id": "seek-96207023",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96207023",
+    "title": "Security Project Engineer",
+    "employer": "Johnson Controls, Inc.",
+    "state": "VIC",
+    "bodyChars": 4883,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "seek-96681309",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96681309",
+    "title": "High Profile Security Controller - Casual - SSIA Level 5 - Melbourne CBD",
+    "employer": "Securitas",
+    "state": "VIC",
+    "bodyChars": 7274,
+    "salary": "$39 - $45.77",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "seek-96684574",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96684574",
+    "title": "High Profile Security Controller - Casual - SSIA Level 5 - Sydney CBD",
+    "employer": "Securitas",
+    "state": "NSW",
+    "bodyChars": 7275,
+    "salary": "$39 - $45.77",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "seek-96697454",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96697454",
+    "title": "Security Scholarship Program - Darwin NT",
+    "employer": "Wilson",
+    "state": "NT",
+    "bodyChars": 3061,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "baseline",
+    "residency": "citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "seek-96697918",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96697918",
+    "title": "Cyber Security Graduate with OSCP",
+    "employer": "Coachwood Information Professionals P/L",
+    "state": "NSW",
+    "bodyChars": 1386,
+    "salary": "$65,000 – $75,000 plus Super",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "htb-cpts",
+      "oscp",
+      "portswigger-bscp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "pr",
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "seek-96698350",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96698350",
+    "title": "Just Got Your NSW Security License? Apply today!",
+    "employer": "MSS Security",
+    "state": "NSW",
+    "bodyChars": 2408,
+    "salary": "$39.84 p.h. Flat Rate + Super",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "nv2",
+    "residency": "citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "seek-96698922",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96698922",
+    "title": "Cyber Security Architect",
+    "employer": "Evolution Mining",
+    "state": "NSW",
+    "bodyChars": 4341,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "sabsa",
+      "togaf",
+      "isa-62443",
+      "giac-gicsp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iec62443"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "architect",
+    "duplicateOf": "jora-2081270efa32034d9d91dba8fa348571"
+  },
+  {
+    "id": "seek-96702112",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96702112",
+    "title": "Security Advisor",
+    "employer": "Department of Education Victoria",
+    "state": "VIC",
+    "bodyChars": 5024,
+    "salary": "$100,894 - $114,476 Plus superannuation",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "consultant",
+    "excluded": true,
+    "excludedWhy": "read: school alarm and CCTV operations centre and emergency response; physical security"
+  },
+  {
+    "id": "seek-96711295",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96711295",
+    "title": "Staff Application Security Engineer",
+    "employer": "Airwallex",
+    "state": "NSW",
+    "bodyChars": 6372,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "appsec-role",
+    "duplicateOf": "seek-96651229"
+  },
+  {
+    "id": "seek-96711454",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96711454",
+    "title": "Branch Manager – Technical Security",
+    "employer": "iDetect Group Pty Ltd",
+    "state": "VIC",
+    "bodyChars": 759,
+    "salary": "$100,000 per year + super + vehicle",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: branch manager at an electronic security installer; physical security"
+  },
+  {
+    "id": "seek-96663629",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96663629",
+    "title": "Manager, Forensic Accounting",
+    "employer": "Grant Thornton Australia",
+    "state": "VIC",
+    "bodyChars": 5793,
+    "salary": "Salary Continuance Insurance",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "cpa-australia",
+      "ca-anz"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: forensic accounting and restructuring"
+  },
+  {
+    "id": "seek-96697450",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96697450",
+    "title": "Veteran Employment - Security Roles on Defence Bases | No Experience Needed",
+    "employer": "Wilson",
+    "state": "NT",
+    "bodyChars": 3142,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "baseline",
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "seek-96698018",
+    "source": "seek",
+    "url": "https://au.seek.com/job/96698018",
+    "title": "Privacy and Compliance Officer",
+    "employer": "The Sexual Assault & Family Violence Centre",
+    "state": "VIC",
+    "bodyChars": 6009,
+    "salary": "$110,420 plus super and salary packaging",
+    "capturedAt": "2026-12-30",
+    "harness": 9,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "privacy"
+  },
+  {
+    "id": "li-4505301993",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505301993/",
+    "title": "Incident Response Manager",
+    "employer": "CyberClan",
+    "state": null,
+    "bodyChars": 7141,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "incident-response"
+  },
+  {
+    "id": "li-4505303918",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505303918/",
+    "title": "Incident Response Lead",
+    "employer": "CyberClan",
+    "state": null,
+    "bodyChars": 6807,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "incident-response"
+  },
+  {
+    "id": "li-4505369960",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505369960/",
+    "title": "AI Security Engineer",
+    "employer": "NEP Group, Inc.",
+    "state": null,
+    "bodyChars": 3452,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "ai-role"
+  },
+  {
+    "id": "li-4506254675",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506254675/",
+    "title": "Cyber Engineer / QRadar SIEM, SOAR, Security Operations & Cloud Security",
+    "employer": "Private Advertiser",
+    "state": null,
+    "bodyChars": 5262,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "aws-security-specialty",
+      "giac-gced",
+      "giac-gcia",
+      "giac-gcsa",
+      "giac-gsec"
+    ],
+    "reviewCerts": [],
+    "clearance": "nv1",
+    "residency": null,
+    "frameworks": [
+      "nist"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "cloud-eng"
+  },
+  {
+    "id": "li-4496132729",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4496132729/",
+    "title": "DFIR Analyst",
+    "employer": "CyberClan",
+    "state": null,
+    "bodyChars": 3266,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "giac-gcfe",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "forensics",
+    "duplicateOf": "jora-d71ecd87a2615ecb92ac701476c08945"
+  },
+  {
+    "id": "li-4491830603",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4491830603/",
+    "title": "CyberCX - Cloud Security Consultant",
+    "employer": "CyberCX, Part of Accenture",
+    "state": "ACT",
+    "bodyChars": 2125,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "cloud-eng",
+    "duplicateOf": "acn-R00359160_en"
+  },
+  {
+    "id": "li-4437357761",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4437357761/",
+    "title": "Cyber‑Security Engineer - Defence Systems",
+    "employer": "Electro Optic Systems",
+    "state": "ACT",
+    "bodyChars": 3285,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "nv1",
+    "residency": "citizen",
+    "frameworks": [
+      "ism",
+      "pspf",
+      "dspf"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jora-3a23431de77ebf951d8b8d2c20f97404"
+  },
+  {
+    "id": "li-4464150948",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4464150948/",
+    "title": "Staff Security Engineer (Product & Cloud)",
+    "employer": "UpGuard",
+    "state": "NSW",
+    "bodyChars": 6997,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng",
+    "duplicateOf": "li-4464162067"
+  },
+  {
+    "id": "li-4502037713",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4502037713/",
+    "title": "Cloud Engineer - Reliability & Security",
+    "employer": "Beyond Bank Australia",
+    "state": "WA",
+    "bodyChars": 7908,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "ms-az-104",
+      "ms-az-305",
+      "ms-az-400",
+      "hashicorp-terraform",
+      "ms-az-500"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "apra"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng",
+    "duplicateOf": "li-4502051206"
+  },
+  {
+    "id": "li-4506282548",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506282548/",
+    "title": "Cloud & AI Security Engineer",
+    "employer": "Velqyn",
+    "state": "WA",
+    "bodyChars": 3577,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "aws-security-specialty",
+      "isc2-ccsp",
+      "ms-az-500"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "ai-role"
+  },
+  {
+    "id": "li-4505311714",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505311714/",
+    "title": "Senior DFIR Aanlyst",
+    "employer": "CyberClan",
+    "state": null,
+    "bodyChars": 7534,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "giac-gcfe",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "forensics"
+  },
+  {
+    "id": "li-4464150946",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4464150946/",
+    "title": "Staff Security Engineer (Product & Cloud)",
+    "employer": "UpGuard",
+    "state": "QLD",
+    "bodyChars": 6997,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng",
+    "duplicateOf": "li-4464162067"
+  },
+  {
+    "id": "li-4506295763",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506295763/",
+    "title": "Consulting Engineer - Cybersecurity Advanced Technical Expert",
+    "employer": "TRT",
+    "state": "NSW",
+    "bodyChars": 2578,
+    "salary": "7,000 AUD/mo",
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "payChecked": "2026-12-30",
+    "certs": [
+      "isc2-cissp",
+      "crest-any",
+      "crest-cct",
+      "crest-cpsa",
+      "crest-crt",
+      "oscp",
+      "osep",
+      "oswe",
+      "tcm-pnpt"
+    ],
+    "reviewCerts": [
+      "crest-crt"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4497426854",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4497426854/",
+    "title": "Senior OT Cyber Security Assurance Engineer",
+    "employer": "Hitachi Rail",
+    "state": "QLD",
+    "bodyChars": 6297,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isa-62443",
+      "ara-riw"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "e8",
+      "ism",
+      "iso27001",
+      "nist",
+      "iec62443"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jora-ffaf76d70574aa4d721273e0c1337127"
+  },
+  {
+    "id": "li-4499307450",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499307450/",
+    "title": "Senior Cybersecurity Engineer",
+    "employer": "randstad digital australia",
+    "state": "NSW",
+    "bodyChars": 2553,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "comptia-security-plus"
+    ],
+    "reviewCerts": [],
+    "clearance": "baseline",
+    "residency": "citizen",
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4505080965",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505080965/",
+    "title": "Network Security Engineer",
+    "employer": "Orro Group",
+    "state": "QLD",
+    "bodyChars": 5396,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "cisco-ccnp",
+      "paloalto-pcnse",
+      "checkpoint-ccsa",
+      "checkpoint-ccse",
+      "cisco-ccnp-security"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "workrights",
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4505081871"
+  },
+  {
+    "id": "li-4496876355",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4496876355/",
+    "title": "DevOps Engineer - Endpoint Security / Zero-Trust Platform Operations Engineer (DACS), Fully Remote",
+    "employer": "Binance",
+    "state": "VIC",
+    "bodyChars": 5356,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "cncf-cka",
+      "aws-security-specialty"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "careers-binance-5059694101"
+  },
+  {
+    "id": "li-4499858194",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499858194/",
+    "title": "Analyst - Security & Risk Architecture",
+    "employer": "CBH Group",
+    "state": "WA",
+    "bodyChars": 3813,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "architect",
+    "duplicateOf": "seek-96359721"
+  },
+  {
+    "id": "li-4496880317",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4496880317/",
+    "title": "DevOps Engineer - Endpoint Security / Zero-Trust Platform Operations Engineer (DACS), Fully Remote",
+    "employer": "Binance",
+    "state": "NSW",
+    "bodyChars": 5356,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "cncf-cka",
+      "aws-security-specialty"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "careers-binance-5059694101"
+  },
+  {
+    "id": "li-4506239312",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506239312/",
+    "title": "Senior Penetration Tester",
+    "employer": "DXC Technology",
+    "state": "SA",
+    "bodyChars": 5155,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "oscp",
+      "osep",
+      "oswe"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "pentest-role",
+    "duplicateOf": "jora-7c9a5fcf0bc96f31c2f562a59fd5ad7e"
+  },
+  {
+    "id": "li-4490191002",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4490191002/",
+    "title": "Director, Cybersecurity Advisory & AI‑Enabled Delivery",
+    "employer": "Grant Thornton Australia",
+    "state": "NSW",
+    "bodyChars": 8448,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "sabsa",
+      "togaf"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "nist",
+      "attack",
+      "cis"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "leadership",
+    "duplicateOf": "seek-96663611"
+  },
+  {
+    "id": "li-4505346620",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505346620/",
+    "title": "Director - Cyber Practice",
+    "employer": "Scyne Advisory",
+    "state": "QLD",
+    "bodyChars": 6294,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa"
+    ],
+    "reviewCerts": [],
+    "clearance": "nv1",
+    "residency": "citizen",
+    "frameworks": [
+      "e8",
+      "ism",
+      "soci",
+      "iso27001",
+      "nist",
+      "iec62443"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "jora-a104b36d35fe4fd92f28cabe2c665bfb"
+  },
+  {
+    "id": "li-4482955341",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4482955341/",
+    "title": "CyberCX - NIS Consultant (Secure Infrastructure Engineer)",
+    "employer": "CyberCX, Part of Accenture",
+    "state": "NSW",
+    "bodyChars": 1802,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": "citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "consultant",
+    "duplicateOf": "acn-R00343479_en"
+  },
+  {
+    "id": "li-4474656942",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4474656942/",
+    "title": "CyberCX - Financial Services Security Lead",
+    "employer": "CyberCX, Part of Accenture",
+    "state": "NSW",
+    "bodyChars": 3527,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "soci",
+      "apra"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "acn-R00361156_en"
+  },
+  {
+    "id": "li-4489756357",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4489756357/",
+    "title": "Senior Presales Solution Architect - Canberra, Thales Cybersecurity",
+    "employer": "Thales",
+    "state": "ACT",
+    "bodyChars": 6035,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": "citizen",
+    "frameworks": [
+      "ism",
+      "pspf"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "architect",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "li-4499874134",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499874134/",
+    "title": "IT Systems Administrator - Secure Environments",
+    "employer": "L3Harris Technologies",
+    "state": "QLD",
+    "bodyChars": 5612,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "comptia-security-plus",
+      "isc2-sscp"
+    ],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": "citizen",
+    "frameworks": [
+      "ism",
+      "nist",
+      "cmmc"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4499814345",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499814345/",
+    "title": "Senior DevSecOps Engineer",
+    "employer": "Capgemini",
+    "state": "ACT",
+    "bodyChars": 6858,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "cncf-cka",
+      "hashicorp-any",
+      "aws-sa-any",
+      "cncf-cks"
+    ],
+    "reviewCerts": [
+      "cncf-cks"
+    ],
+    "clearance": "nv2",
+    "residency": null,
+    "frameworks": [
+      "e8",
+      "ism"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "devsecops"
+  },
+  {
+    "id": "li-4497056717",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4497056717/",
+    "title": "Cyber Security Architect – F5 DNS/GTM",
+    "employer": "Brave",
+    "state": "NSW",
+    "bodyChars": 3196,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "architect"
+  },
+  {
+    "id": "li-4489745854",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4489745854/",
+    "title": "Senior Presales Solution Architect - Thales Cybersecurity Services",
+    "employer": "Thales",
+    "state": "QLD",
+    "bodyChars": 6179,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": "citizen",
+    "frameworks": [
+      "ism",
+      "pspf"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "architect",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "li-4500211969",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4500211969/",
+    "title": "Identity Engineer (Auth0 Managed Services)",
+    "employer": "Versent",
+    "state": "NSW",
+    "bodyChars": 6670,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "iam"
+  },
+  {
+    "id": "li-4498679450",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4498679450/",
+    "title": "GRC & Advisory Consultant",
+    "employer": "DXC Technology",
+    "state": "NSW",
+    "bodyChars": 4928,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "iso27001-foundation",
+      "comptia-security-plus",
+      "isc2-cc"
+    ],
+    "reviewCerts": [
+      "isc2-cc"
+    ],
+    "clearance": null,
+    "residency": "citizen",
+    "frameworks": [
+      "e8",
+      "ism",
+      "pspf",
+      "iso27001",
+      "nist"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "grc-analyst",
+    "duplicateOf": "seek-96354774"
+  },
+  {
+    "id": "li-4499809855",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4499809855/",
+    "title": "Manager - Privacy - Quality Risk and Regulatory - 12 mnths FTC",
+    "employer": "Deloitte",
+    "state": "WA",
+    "bodyChars": 4918,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "privacy",
+    "duplicateOf": "careers-deloitte-1371377566"
+  },
+  {
+    "id": "li-4506298740",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506298740/",
+    "title": "Cybersecurity Researcher | Remote",
+    "employer": "Crossing Hurdles",
+    "state": null,
+    "bodyChars": 1324,
+    "salary": "$60/hr - $120/hr",
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: piecework writing tasks to train AI models, recruited through an agency; not a security job"
+  },
+  {
+    "id": "li-4506576338",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506576338/",
+    "title": "Cyber Security Analyst",
+    "employer": "Whizdom",
+    "state": "WA",
+    "bodyChars": 3267,
+    "salary": "60 AUD/hr - 90 AUD/hr",
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "soc-role",
+    "duplicateOf": "jora-495d6b030d57618bd9759be936bb140e"
+  },
+  {
+    "id": "li-4506230018",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506230018/",
+    "title": "Cryptographer | Remote",
+    "employer": "Crossing Hurdles",
+    "state": null,
+    "bodyChars": 936,
+    "salary": "$60/hr - $120/hr",
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "payChecked": "2026-12-30",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4504761548",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4504761548/",
+    "title": "Security Rep Sr - E3",
+    "employer": "Lockheed Martin",
+    "state": null,
+    "bodyChars": 4538,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": "citizen",
+    "frameworks": [
+      "pspf",
+      "dspf"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "copy of indeed-c55b270f43be603a, read: defence personnel security and vetting"
+  },
+  {
+    "id": "li-4489749551",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4489749551/",
+    "title": "Platform Migration Engineer- AU Citizen with Security Clearance",
+    "employer": "Accenture Australia",
+    "state": "VIC",
+    "bodyChars": 4462,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "nv1",
+    "residency": "citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "li-4490439748",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4490439748/",
+    "title": "Database Administrator (DBA) (AU Citizen with Security Clearance)",
+    "employer": "Accenture Australia",
+    "state": "ACT",
+    "bodyChars": 2275,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": "nv1",
+    "residency": "citizen",
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jora-a71127ee8d72edb0f91773127a81ea42",
+    "source": "jora",
+    "url": "https://au.jora.com/job/Network-Security-Engineer-a71127ee8d72edb0f91773127a81ea42",
+    "title": "Network Security Engineer",
+    "employer": "Orro Pty Ltd",
+    "state": "NSW",
+    "bodyChars": 5338,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "certs": [
+      "cisco-ccnp",
+      "paloalto-pcnse",
+      "checkpoint-ccsa",
+      "checkpoint-ccse",
+      "cisco-ccnp-security"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": "workrights",
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4505081871"
+  },
+  {
+    "id": "jora-b4af4da75f7fbf758940a2758ef131b4",
+    "source": "jora",
+    "url": "https://au.jora.com/job/Assurance-Lead-b4af4da75f7fbf758940a2758ef131b4",
+    "title": "Information Governance & AI Assurance Lead",
+    "employer": "Emanate Technology",
+    "state": "QLD",
+    "bodyChars": 2520,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "grc-analyst",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jora-07e802a4624aba0f503161ca20bd19dc",
+    "source": "jora",
+    "url": "https://au.jora.com/job/Manager-Risk-and-07e802a4624aba0f503161ca20bd19dc",
+    "title": "Manager, Risk and Resilience",
+    "employer": "Zerra DC",
+    "state": "VIC",
+    "bodyChars": 6167,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "certs": [
+      "isaca-crisc",
+      "bci-mbci",
+      "dri-cbcp"
+    ],
+    "reviewCerts": [],
+    "clearance": "unspecified",
+    "residency": null,
+    "frameworks": [
+      "pspf",
+      "soci"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "risk",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jora-73db3811e3e0e95c607ad8408e2fb55a",
+    "source": "jora",
+    "url": "https://au.jora.com/job/Professional-Lead-Security-73db3811e3e0e95c607ad8408e2fb55a",
+    "title": "Professional Lead Security Services",
+    "employer": "NSW Health",
+    "state": "NSW",
+    "bodyChars": 5424,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "jora-5efe0ae1864a84a94ce1165b583b811f",
+    "source": "jora",
+    "url": "https://au.jora.com/job/Manager-5efe0ae1864a84a94ce1165b583b811f",
+    "title": "Manager - Cyber Defence Strategy",
+    "employer": "GHD Group",
+    "state": "QLD",
+    "bodyChars": 5796,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "ms-az-500",
+      "ms-sc-100"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "e8",
+      "iso27001",
+      "nist",
+      "cmmc"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4443822189"
+  },
+  {
+    "id": "jora-5f97bdbd3f8680fef9c085d0fd88a136",
+    "source": "jora",
+    "url": "https://au.jora.com/job/Manager-5f97bdbd3f8680fef9c085d0fd88a136",
+    "title": "Manager - Cyber Defence Strategy",
+    "employer": "GHD Group",
+    "state": "VIC",
+    "bodyChars": 5723,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 9,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "ms-az-500",
+      "ms-sc-100"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "e8",
+      "iso27001",
+      "nist",
+      "cmmc"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4443822189"
   }
 ]

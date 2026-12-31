@@ -152,7 +152,9 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: vendor product support for customers by phone and ticket; troubleshoots the product, does not practise security"
   },
   {
     "id": "jobstreet-93178556",
@@ -1179,7 +1181,9 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: vendor product support for customers by phone and ticket; troubleshoots the product, does not practise security"
   },
   {
     "id": "jobstreet-95834904",
@@ -2181,8 +2185,7 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -2264,7 +2267,6 @@
       "iso27001",
       "nist",
       "iec62443",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -2391,7 +2393,6 @@
     "clearance": null,
     "residency": null,
     "frameworks": [
-      "ism",
       "cmmc"
     ],
     "genericCert": false,
@@ -3024,7 +3025,6 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -3452,7 +3452,6 @@
     "frameworks": [
       "iso27001",
       "nist",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -4034,7 +4033,6 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "scada",
       "pdpa"
     ],
     "genericCert": true,
@@ -5490,7 +5488,8 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "sec-eng",
-    "duplicateOf": "jobstreet-95766856"
+    "excluded": true,
+    "excludedWhy": "copy of jobstreet-95766856, read: vendor product support for customers by phone and ticket; troubleshoots the product, does not practise security"
   },
   {
     "id": "li-4486145870",
@@ -7321,7 +7320,6 @@
     "harness": 9,
     "payChecked": "2026-12-29",
     "certs": [
-      "pci-qsa",
       "giac-gpen",
       "oscp",
       "oswe",
@@ -7884,9 +7882,7 @@
     "capturedAt": "2026-12-29",
     "harness": 9,
     "payChecked": "2026-12-29",
-    "certs": [
-      "ms-ms-500"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -8719,9 +8715,7 @@
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
     "role": "cloud-eng"
@@ -9853,8 +9847,8 @@
     "capturedAt": "2026-12-29",
     "harness": 9,
     "certs": [
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "acfe-cfe",
       "acams-cams"
     ],
@@ -9883,9 +9877,9 @@
       "isaca-cisa",
       "isaca-cgeit",
       "iapp-cipp",
-      "cpa-australia",
       "iia-cia",
-      "ca-anz",
+      "cpa-any",
+      "ca-any",
       "dri-cbcp"
     ],
     "reviewCerts": [],
@@ -10384,7 +10378,6 @@
     "certs": [
       "isaca-cisa",
       "iso27001-la",
-      "crest-any",
       "pci-qsa"
     ],
     "reviewCerts": [],
@@ -10752,8 +10745,7 @@
       "iso27001-la",
       "itil4-foundation",
       "iso27001-li",
-      "isaca-cobit",
-      "cncf-kcsa"
+      "isaca-cobit"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -11193,9 +11185,7 @@
     ],
     "clearance": null,
     "residency": null,
-    "frameworks": [
-      "scada"
-    ],
+    "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
     "role": "ot-role"
@@ -13126,7 +13116,7 @@
     "dictionary": 3,
     "role": "iam",
     "excluded": true,
-    "excludedWhy": "copy of jobstreet-96253169, read: product owner for identity-verification products, not security practice"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4496322927",
@@ -13148,7 +13138,7 @@
     "dictionary": 3,
     "role": "iam",
     "excluded": true,
-    "excludedWhy": "copy of jobstreet-96253169, read: product owner for identity-verification products, not security practice"
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4497461653",
@@ -13603,7 +13593,9 @@
     ],
     "genericCert": false,
     "dictionary": 3,
-    "role": "privacy"
+    "role": "privacy",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
   },
   {
     "id": "li-4503662118",
@@ -14990,6 +14982,7 @@
     "certs": [
       "cisco-ccna",
       "fortinet-fcp",
+      "cisco-cyberops-associate",
       "comptia-security-plus",
       "csa",
       "giac-gcia",
@@ -16632,9 +16625,7 @@
     "capturedAt": "2026-12-29",
     "harness": 9,
     "payChecked": "2026-12-29",
-    "certs": [
-      "isaca-cisa"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -17061,9 +17052,7 @@
     "capturedAt": "2026-12-29",
     "harness": 9,
     "payChecked": "2026-12-29",
-    "certs": [
-      "giac-gcad"
-    ],
+    "certs": [],
     "reviewCerts": [],
     "clearance": null,
     "residency": null,
@@ -17464,7 +17453,6 @@
       "iso27001",
       "nist",
       "iec62443",
-      "scada",
       "cis"
     ],
     "genericCert": true,
@@ -17653,7 +17641,8 @@
       "isaca-cisa",
       "iso27001-la",
       "iso27001-li",
-      "giac-gsna"
+      "giac-gsna",
+      "iia-cia"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -17665,7 +17654,10 @@
     ],
     "genericCert": true,
     "dictionary": 3,
-    "role": "grc-analyst"
+    "role": "grc-analyst",
+    "certsFrom": {
+      "iia-cia": "jobstreet-96695299"
+    }
   },
   {
     "id": "jobstreet-96569840",
@@ -18598,8 +18590,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -19362,5 +19353,860 @@
     "genericCert": true,
     "dictionary": 3,
     "role": "sec-eng"
+  },
+  {
+    "id": "li-4507324300",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507324300/",
+    "title": "Cyber SOC Incident Response Specialist",
+    "employer": "Nestlé",
+    "state": "Kuala Lumpur",
+    "bodyChars": 5157,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "giac-gcfa",
+      "giac-gcfe",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "incident-response"
+  },
+  {
+    "id": "li-4506549167",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506549167/",
+    "title": "Cyber Security Engineer",
+    "employer": "Tech Mahindra",
+    "state": "Selangor",
+    "bodyChars": 1205,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "crest-any",
+      "comptia-cysa-plus",
+      "comptia-security-plus",
+      "comptia-securityx",
+      "csa-ccsk",
+      "ecih",
+      "giac-gsec",
+      "giac-gsoc",
+      "isc2-cc",
+      "isc2-sscp",
+      "osda",
+      "osir"
+    ],
+    "reviewCerts": [
+      "isc2-cc"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4506510883",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506510883/",
+    "title": "Cybersecurity Consultant",
+    "employer": "TNK",
+    "state": "Kuala Lumpur",
+    "bodyChars": 3881,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "nist",
+      "pdpa",
+      "rmit"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "consultant"
+  },
+  {
+    "id": "li-4507533534",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507533534/",
+    "title": "Security Engineer",
+    "employer": "Ekco",
+    "state": "Kuala Lumpur",
+    "bodyChars": 5536,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "ms-az-104",
+      "cs-ccfa",
+      "ms-az-500",
+      "ms-sc-200"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "li-4487694428"
+  },
+  {
+    "id": "li-4506508015",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506508015/",
+    "title": "Senior Manager, Cyber Security",
+    "employer": "AIA Digital+",
+    "state": "Kuala Lumpur",
+    "bodyChars": 4200,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "giac-gpen",
+      "giac-gxpn",
+      "oscp",
+      "osed",
+      "osep",
+      "oswe",
+      "zps-crto"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4507360123",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507360123/",
+    "title": "SOC Manager",
+    "employer": "PwC",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2840,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "comptia-security-plus",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role"
+  },
+  {
+    "id": "li-4490199125",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4490199125/",
+    "title": "Security Manager",
+    "employer": "DayOne",
+    "state": null,
+    "bodyChars": 694,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "leadership",
+    "excluded": true,
+    "excludedWhy": "read: the advert states no duties or requirements; a data centre operator's site security manager"
+  },
+  {
+    "id": "li-4507358065",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507358065/",
+    "title": "SOC Manager",
+    "employer": "PwC Malaysia",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2828,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "comptia-security-plus",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role",
+    "duplicateOf": "li-4507360123"
+  },
+  {
+    "id": "li-4506232478",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506232478/",
+    "title": "Consulting Engineer - Cybersecurity Advanced Technical Expert",
+    "employer": "TRT",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2577,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "crest-any",
+      "crest-cct",
+      "crest-cpsa",
+      "crest-crt",
+      "oscp",
+      "osep",
+      "oswe",
+      "tcm-pnpt"
+    ],
+    "reviewCerts": [
+      "crest-crt"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4505880243",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505880243/",
+    "title": "Network Security Engineer",
+    "employer": "Dexian Asia Pacific",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2000,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4506275735",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506275735/",
+    "title": "Vulnerability Assessment Analyst",
+    "employer": "T7 Intelligent Resources",
+    "state": "Kuala Lumpur",
+    "bodyChars": 3579,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "ceh",
+      "giac-gwapt",
+      "oscp"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "rmit"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "vuln-mgmt"
+  },
+  {
+    "id": "li-4507354553",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4507354553/",
+    "title": "Senior Security Engineer | F5, Fortinet WAF, Palo Alto & FortiGate",
+    "employer": "Beyondsoft Malaysia",
+    "state": "Kuala Lumpur",
+    "bodyChars": 7830,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "f5-cts",
+      "f5-cse"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4505529920",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505529920/",
+    "title": "Network Security Engineer",
+    "employer": "Aivres",
+    "state": "Penang",
+    "bodyChars": 1649,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "cisco-ccna",
+      "cisco-ccnp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4500261664",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4500261664/",
+    "title": "Security Manager",
+    "employer": "DayOne",
+    "state": null,
+    "bodyChars": 3431,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "asis-psp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "leadership",
+    "excluded": true,
+    "excludedWhy": "read: the advert states no duties or requirements; a data centre operator's site security manager"
+  },
+  {
+    "id": "li-4506518545",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506518545/",
+    "title": "Manager - IT Risk and Compliance",
+    "employer": "Great Eastern",
+    "state": "Kuala Lumpur",
+    "bodyChars": 5921,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "isaca-crisc"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "rmit"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst"
+  },
+  {
+    "id": "li-4506269987",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506269987/",
+    "title": "Assistant Manager, Risk Management (ERM, IT Risk & BCM)",
+    "employer": "Tranglo",
+    "state": "Kuala Lumpur",
+    "bodyChars": 5827,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "risk"
+  },
+  {
+    "id": "li-4505573253",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505573253/",
+    "title": "Product Manager - Cybersecurity",
+    "employer": "RIAmetric",
+    "state": "Selangor",
+    "bodyChars": 4944,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "li-4402355927",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4402355927/",
+    "title": "Information Technology Intern (6-month)",
+    "employer": "Logicalis Asia Pacific",
+    "state": "Selangor",
+    "bodyChars": 6272,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title names no security field"
+  },
+  {
+    "id": "jobstreet-96664163",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96664163",
+    "title": "Site Security (Construction)",
+    "employer": "NAGA CONSTRUCTION SDN. BHD.",
+    "state": "Pahang",
+    "bodyChars": 1426,
+    "salary": "RM 1,800 – RM 2,200 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: physical, site or event security, not information security"
+  },
+  {
+    "id": "jobstreet-96694972",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96694972",
+    "title": "IT Security Executive (3 years Experience) Up to RM10k",
+    "employer": "techstreet",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2689,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "isaca-cisa",
+      "oscp"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "pdpa",
+      "mas-trm"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96695299",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96695299",
+    "title": "IT Audit Associate (Risk & Compliance)",
+    "employer": "AGES Systems Gelderfarenit",
+    "state": "Kuala Lumpur",
+    "bodyChars": 3047,
+    "salary": "RM 9,000 – RM 12,000 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "iso27001-la",
+      "iso27001-li",
+      "iia-cia",
+      "giac-gsna"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci",
+      "sg-cyber-marks"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "grc-analyst",
+    "duplicateOf": "jobstreet-96567152"
+  },
+  {
+    "id": "jobstreet-96695657",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96695657",
+    "title": "Senior Engineer – Cloud, Infrastructure & Security",
+    "employer": "StraDaVerse Sdn Bhd",
+    "state": "Selangor",
+    "bodyChars": 2433,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "cloud-eng"
+  },
+  {
+    "id": "jobstreet-96696216",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96696216",
+    "title": "SENIOR INVESTIGATION & FORENSICS SPECIALIST",
+    "employer": "CelcomDigi",
+    "state": "Selangor",
+    "bodyChars": 7462,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "acfe-cfe"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "physical security"
+  },
+  {
+    "id": "jobstreet-96700911",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96700911",
+    "title": "IT Operations Specialist (Vulnerability Management & ITSM)",
+    "employer": "UST Global (M) Sdn Bhd",
+    "state": "Selangor",
+    "bodyChars": 1351,
+    "salary": "RM 4,500 – RM 5,500 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "vuln-mgmt"
+  },
+  {
+    "id": "jobstreet-96702543",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96702543",
+    "title": "Assistant Marketing Communications Manager - Cybersecurity - Petaling Jaya",
+    "employer": "Arvion Services",
+    "state": "Selangor",
+    "bodyChars": 2778,
+    "salary": "RM 5,000 – RM 7,000 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "title is not security practice"
+  },
+  {
+    "id": "jobstreet-96703319",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96703319",
+    "title": "Senior DevSecOps Engineer (Kubernetes, Terraform, AI Gateway)",
+    "employer": "PowTech Solution (M) Sdn. Bhd",
+    "state": "Kuala Lumpur",
+    "bodyChars": 3037,
+    "salary": "RM 12,000 – RM 15,000 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "devsecops"
+  },
+  {
+    "id": "jobstreet-96703478",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96703478",
+    "title": "DevSecOps Engineer (CI/CD Security, AWS, Terraform)",
+    "employer": "PowTech Solution (M) Sdn. Bhd",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2544,
+    "salary": "RM 12,000 – RM 15,000 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "devsecops"
+  },
+  {
+    "id": "jobstreet-96704358",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96704358",
+    "title": "Senior Executive, IT Governance Analyst",
+    "employer": "WARISAN TC HOLDINGS BHD",
+    "state": "Kuala Lumpur",
+    "bodyChars": 3366,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "grc-analyst"
+  },
+  {
+    "id": "jobstreet-96705367",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96705367",
+    "title": "Senior Manager of IT Security",
+    "employer": "Raffcomm Sdn Bhd",
+    "state": "Kuala Lumpur",
+    "bodyChars": 5500,
+    "salary": "RM 10,000 – RM 11,000 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "iso27001-la",
+      "iso27001-li",
+      "ceh",
+      "isc2-ccsp"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pdpa",
+      "rmit"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "jobstreet-96705901",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96705901",
+    "title": "IT Security Manager",
+    "employer": "PAYDIBS SDN BHD",
+    "state": "Kuala Lumpur",
+    "bodyChars": 3266,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "giac-any",
+      "ceh",
+      "comptia-security-plus"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "pci"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "leadership",
+    "duplicateOf": "jobstreet-96484746"
+  },
+  {
+    "id": "jobstreet-96706500",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96706500",
+    "title": "SOC Manager",
+    "employer": "PwC Malaysia",
+    "state": "Kuala Lumpur",
+    "bodyChars": 2827,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "comptia-security-plus",
+      "giac-gcih"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "attack"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "soc-role",
+    "duplicateOf": "li-4507360123"
+  },
+  {
+    "id": "jobstreet-96706565",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96706565",
+    "title": "IT & Security Executive cum Customer Service",
+    "employer": "TMC Metal (Malaysia) Sdn Bhd",
+    "state": "Negeri Sembilan",
+    "bodyChars": 3044,
+    "salary": "RM 3,500 – RM 4,500 per month",
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: customer service, first-level IT support and physical site security"
+  },
+  {
+    "id": "jobstreet-96706886",
+    "source": "jobstreet",
+    "url": "https://my.jobstreet.com/job/96706886",
+    "title": "Head Of Product | Network & Cybersecurity | Based in Petaling Jaya",
+    "employer": "Arvion Services",
+    "state": "Selangor",
+    "bodyChars": 2875,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 10,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "excluded": true,
+    "excludedWhy": "read: presales or product management"
   }
 ]

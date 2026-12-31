@@ -147,6 +147,9 @@ const generated = certs.map((c) => {
     // A sentence-level guard set in the manual layer has to survive the
     // build, or the pattern runs unguarded and the acronym matches prose.
     ...(o.requires ? { requires: o.requires } : {}),
+    // `cased`: a case-sensitive test the sentence must also pass. Patterns run
+    // case-insensitively, so without it CAPE matches "Cape Town" and CWES matches "CWEs".
+    ...(o.cased ? { cased: o.cased } : {}),
     ...(o.note ?? d.note ? { note: o.note ?? d.note } : {}),
   }
 })

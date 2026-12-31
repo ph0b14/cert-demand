@@ -1288,6 +1288,550 @@
     "li-4484119311": {
       "keep": false,
       "why": "fraud analytics consultant, not security practice"
+    },
+    "li-4483069717": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4483084187": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4491942088": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4497340787": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4497360038": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4497360040": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4497359044": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4497359042": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4504198044": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4455797536": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4490132149": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4455782945": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4494695092": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4501082501": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4505996178": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4490122488": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4485214979": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4501039715": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4502788103": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4483053880": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4490471963": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4493452311": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4490812935": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4491656348": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4491693120": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4500864175": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4478019922": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4497315978": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4471521859": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471536343": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471529533": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471523711": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471526719": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471528558": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471526718": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471543059": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471543061": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4471532431": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-3976186209": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4493592628": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4493705141": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4493588789": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4482800634": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4482810153": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4484700511": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4480291093": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4476169586": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4500038277": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4462332187": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4434146107": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4468336001": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4506101338": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4431956497": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4477494471": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4477496339": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "careerbeacon-9-4204388": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4494070478": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4502426353": {
+      "keep": true,
+      "why": "reports to the CISO and runs information security governance, risk and compliance; asks for CISM, CISA and CRISC"
+    },
+    "li-4498761718": {
+      "keep": true,
+      "why": "runs IT risk management and IT audits at an insurer; asks for CISA and CRISC"
+    },
+    "careerbeacon-9-4156899": {
+      "keep": false,
+      "why": "alternate company security officer under the Contract Security Program; industrial and personnel security, not information security"
+    },
+    "careerbeacon-2-4190200": {
+      "keep": false,
+      "why": "alternate company security officer under the Contract Security Program; industrial and personnel security, not information security"
+    },
+    "careerbeacon-9-4206496": {
+      "keep": false,
+      "why": "estimates cameras, access control and low-voltage installations; physical security systems"
+    },
+    "careerbeacon-9-4209273": {
+      "keep": false,
+      "why": "estimates cameras, access control and low-voltage installations; physical security systems"
+    },
+    "careerbeacon-9-4149200": {
+      "keep": false,
+      "why": "designs access control and physical security systems for industrial sites"
+    },
+    "careerbeacon-55-4203196": {
+      "keep": false,
+      "why": "airport security programmes and transport security regulation; aviation security, not information security"
+    },
+    "careerbeacon-3-3789586": {
+      "keep": false,
+      "why": "manager at a guarding company"
+    },
+    "careerbeacon-22-4040522": {
+      "keep": false,
+      "why": "site security manager on a construction project under the Contract Security Program; physical and personnel security"
+    },
+    "careerbeacon-4-3837461": {
+      "keep": false,
+      "why": "operations manager at a guarding company"
+    },
+    "careerbeacon-9-4135033": {
+      "keep": false,
+      "why": "administers CCTV, turnstiles and site access on a construction project; physical security systems"
+    },
+    "careerbeacon-22-4110185": {
+      "keep": false,
+      "why": "site security coordinator under the Contract Security Program; personnel and physical security"
+    },
+    "careers-airwallex-65c33a72": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4426477608": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "careers-airwallex-0a383ae1": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4493402836": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4495306054": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4495092459": {
+      "keep": false,
+      "why": "builds login and permission features into a non-security product; product engineering, not security practice"
+    },
+    "li-4499235004": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "li-4445907918": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "jobstreet-95663616": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "jobstreet-96098569": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "jobstreet-96098574": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "jobstreet-96268945": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "li-4497899756": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "jobstreet-96375356": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "li-4465016777": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "jobstreet-95977794": {
+      "keep": false,
+      "why": "client identity verification calls and fraud checks; KYC operations, not information security"
+    },
+    "li-4481198980": {
+      "keep": false,
+      "why": "content moderation rules and anti-fraud operations, not information security"
+    },
+    "jobstreet-96468206": {
+      "keep": false,
+      "why": "general software engineering on a product's abuse-detection systems; product engineering, not security practice"
+    },
+    "li-4483664627": {
+      "keep": false,
+      "why": "partner enablement and presales for a vendor"
+    },
+    "careers-gov-18257787": {
+      "keep": false,
+      "why": "coordinates youth cyber programmes and competitions; programme administration, not security practice"
+    },
+    "li-4478593603": {
+      "keep": false,
+      "why": "public policy and regulatory advocacy, not security practice"
+    },
+    "careers-govtech-4009915201": {
+      "keep": false,
+      "why": "partnerships and engagement for a government cyber group; not security practice"
+    },
+    "li-4493734716": {
+      "keep": false,
+      "why": "partnerships and engagement for a government cyber group; not security practice"
+    },
+    "jobstreet-95766856": {
+      "keep": false,
+      "why": "vendor product support for customers by phone and ticket; troubleshoots the product, does not practise security"
+    },
+    "jobstreet-93114472": {
+      "keep": false,
+      "why": "vendor product support for customers by phone and ticket; troubleshoots the product, does not practise security"
+    },
+    "jora-2ed4b8b63f858cde8600f4417f27586f": {
+      "keep": false,
+      "why": "cyber instructor at a customer site in Washington, DC; a training post, and not in Australia"
+    },
+    "jora-8370940e6dbadea13878f9ab170b7272": {
+      "keep": false,
+      "why": "business engagement and partnership roles in an ICT branch, several roles in one advert"
+    },
+    "jora-cbd3a2b9894c51196b3bd4929ae9f360": {
+      "keep": false,
+      "why": "two research internships in one advert, one of them speech AI"
+    },
+    "jora-485c797f80800411a354febaa3af9bd9": {
+      "keep": false,
+      "why": "leads a payments fraud and risk advisory practice; commercial leadership, not security practice"
+    },
+    "jora-f7e4011eb8765c8c56ac6ebce408f2ec": {
+      "keep": true,
+      "why": "information security risk and IT compliance (PCI DSS, ISO 27001); asks for CISSP, CISA and CRISC"
+    },
+    "seek-96603229": {
+      "keep": true,
+      "why": "IT security compliance engineer working to ISO 27001, the ISM and the PSPF"
+    },
+    "jobstreet-96306047": {
+      "keep": true,
+      "why": "runs managed SOC service levels and leads GRC engagements for clients"
+    },
+    "jobstreet-96591219": {
+      "keep": true,
+      "why": "service delivery for a client's IT security systems, incident management and security compliance"
+    },
+    "li-4478244389": {
+      "keep": true,
+      "why": "Cyber Security Agency division that secures critical information infrastructure"
+    },
+    "li-4474254033": {
+      "keep": true,
+      "why": "leads cybersecurity risk assessment and security design review for government systems"
+    },
+    "li-4474894973": {
+      "keep": true,
+      "why": "deputy director of SingCERT, the national incident response team"
+    },
+    "jobstreet-96317499": {
+      "keep": true,
+      "why": "tests IT general controls and access management at a bank; asks for CISA and CRISC"
+    },
+    "li-4492566024": {
+      "keep": true,
+      "why": "leads the IT audit plan at a bank; asks for CISSP, CISM, CISA and CRISC"
+    },
+    "li-4503637427": {
+      "keep": true,
+      "why": "vulnerability management consultant; ServiceNow is the tool, not the job"
+    },
+    "jobstreet-96642508": {
+      "keep": false,
+      "why": "customer-facing field CISO in a commercial team; represents the vendor to buyers, does not run security"
+    },
+    "jobstreet-96554874": {
+      "keep": false,
+      "why": "infrastructure operations with hardware and licence audits; PKI is a familiarity, not the job"
+    },
+    "seek-96702112": {
+      "keep": false,
+      "why": "school alarm and CCTV operations centre and emergency response; physical security"
+    },
+    "seek-96711454": {
+      "keep": false,
+      "why": "branch manager at an electronic security installer; physical security"
+    },
+    "li-4506298740": {
+      "keep": false,
+      "why": "piecework writing tasks to train AI models, recruited through an agency; not a security job"
+    },
+    "li-4506296735": {
+      "keep": false,
+      "why": "piecework writing tasks to train AI models, recruited through an agency; not a security job"
+    },
+    "li-4507370735": {
+      "keep": false,
+      "why": "piecework writing tasks to train AI models, recruited through an agency; not a security job"
+    },
+    "li-4507385219": {
+      "keep": false,
+      "why": "piecework writing tasks to train AI models, recruited through an agency; not a security job"
+    },
+    "li-4505097361": {
+      "keep": false,
+      "why": "piecework writing tasks to train AI models, recruited through an agency; not a security job"
+    },
+    "seek-96663629": {
+      "keep": false,
+      "why": "forensic accounting and restructuring"
+    },
+    "li-4498657410": {
+      "keep": false,
+      "why": "customer success for a managed security provider; account management, not security practice"
+    },
+    "li-4506262383": {
+      "keep": false,
+      "why": "generative AI developer; DevSecOps is one skill named in the title"
+    },
+    "li-4506559415": {
+      "keep": false,
+      "why": "delivery practice and architecture governance transformation; not security practice"
+    },
+    "li-4503671769": {
+      "keep": false,
+      "why": "customer-facing security lead for a vendor's executive engagements; does not run security"
+    },
+    "indeed-6f73fda570a15e6a": {
+      "keep": false,
+      "why": "customer-facing security lead for a vendor's executive engagements; does not run security"
+    },
+    "li-4506519489": {
+      "keep": false,
+      "why": "customer-facing security lead for a vendor's executive engagements; does not run security"
+    },
+    "li-4499314097": {
+      "keep": false,
+      "why": "airport CCTV, access control and perimeter systems; physical security"
+    },
+    "jobstreet-96594527": {
+      "keep": false,
+      "why": "hotel security team leader; physical security"
+    },
+    "jobstreet-96702760": {
+      "keep": false,
+      "why": "site security operations, access control and CCTV at a factory; physical security"
+    },
+    "careers-gov-17910974": {
+      "keep": false,
+      "why": "protective security policy at the Internal Security Department; national security, not information security"
+    },
+    "li-4488228111": {
+      "keep": false,
+      "why": "internal security threat assessment and policy; national security, not information security"
+    },
+    "jobstreet-96706886": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "jobstreet-96706565": {
+      "keep": false,
+      "why": "customer service, first-level IT support and physical site security"
+    },
+    "li-4490199125": {
+      "keep": false,
+      "why": "the advert states no duties or requirements; a data centre operator's site security manager"
+    },
+    "li-4500261664": {
+      "keep": false,
+      "why": "the advert states no duties or requirements; a data centre operator's site security manager"
+    },
+    "jobstreet-96664163": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "jobtopgun-j19102-32": {
+      "keep": false,
+      "why": "CCTV monitoring for a guarding company; physical security"
     }
   },
   "sameJob": {

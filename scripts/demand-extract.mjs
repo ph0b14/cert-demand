@@ -86,11 +86,39 @@ const NOT_A_CERT = new Set(
 const CRED_CONTEXT =
   /certif|credential|qualificat|accredit|endorse|desirable|preferred|advantageous|highly regarded|well regarded|hold(?:s|ing)?\b|studying towards|working towards/i
 
+/**
+ * A match that is glued to an accented letter is the inside of a longer word.
+ *
+ * JavaScript's `\b` only knows ASCII letters, so it sees a word boundary
+ * between "é" and "g": French "régime" (a pension plan) was read as GIME, on
+ * sixteen Canadian adverts. Only non-ASCII neighbours are refused, so every
+ * pattern behaves exactly as before on unaccented text.
+ */
+const ACCENTED = /[^\x00-\x7F]/
+// Latin letters only: Thai has no spaces, so "มีCISSP" must still count.
+const LETTER = /\p{Script=Latin}/u
+const glued = (ch, edge) => !!ch && ACCENTED.test(ch) && LETTER.test(ch) && LETTER.test(edge)
+const standsAlone = (s, re) => {
+  if (!re.test(s)) return false
+  if (!ACCENTED.test(s)) return true
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g')
+  for (const m of s.matchAll(g)) {
+    if (!m[0]) continue
+    const end = m.index + m[0].length
+    if (glued(s[m.index - 1], m[0][0]) || glued(s[end], m[0][m[0].length - 1])) continue
+    return true
+  }
+  return false
+}
+
 const compiled = DICT.certifications.map((c) => ({
   ...c,
   re: new RegExp(c.pattern, 'i'),
   // `requires`: the sentence must ALSO match this, or the hit does not count.
   needs: c.requires ? new RegExp(c.requires, 'i') : null,
+  // `cased`: the sentence must ALSO match this with its capitals as written.
+  // French "sans" (without) is not SANS, and "Cape Town" is not CAPE.
+  cased: c.cased ? new RegExp(c.cased) : null,
 }))
 const lists = Object.fromEntries(
   ['clearance', 'residency', 'frameworks'].map((k) => [
@@ -129,7 +157,10 @@ export function extract(row, cc) {
   const claimed = []
 
   for (const c of compiled) {
-    const hit = S.find((s) => c.re.test(s) && (!c.needs || c.needs.test(s)))
+    // `in`: the acronym means this certification only in these countries. "CPA" is CPA
+    // Australia's in Australia and CPA Canada's in Canada.
+    if (c.in && cc && !c.in.includes(cc)) continue
+    const hit = S.find((s) => standsAlone(s, c.re) && (!c.needs || c.needs.test(s)) && (!c.cased || c.cased.test(s)))
     if (!hit) continue
     certs.push({ id: c.id, q: quote(hit, c.re), ...(c.review ? { review: true } : {}) })
     claimed.push(c.re)
@@ -177,11 +208,21 @@ export function extract(row, cc) {
     }
   }
 
+  /*
+   * A clearance an advert only prefers is not a clearance it asks for:
+   * "Existing NV1 is advantageous", "Baseline highly regarded", "While not
+   * required, ...". A sentence counts when it is not soft, or when it also
+   * says must, required or essential ("NV1 required, NV2 desirable").
+   */
+  const SOFT = /desirable|preferred|preferably|advantag|highly regarded|well regarded|will be regarded|nice to have|not (?:required|essential|necessary|mandatory)|\bideal|\bbonus\b|a plus\b|beneficial|un atout|souhaitable/i
+  const FIRM = /\bmust\b|\brequired\b|\brequirement|\bessential\b|\bmandatory\b|\bneed(?:s|ed)? to\b|obligatoire|exigé/i
+  const firm = (s) => !SOFT.test(s) || FIRM.test(s.replace(/not (?:required|essential|necessary|mandatory)|desirable but not essential/gi, ' '))
   const pick = (k) => {
-    const hits = lists[k].filter((x) => (!x.in || !cc || x.in.includes(cc)) && S.some((s) => x.re.test(s)))
+    const T = k === 'clearance' ? S.filter(firm) : S
+    const hits = lists[k].filter((x) => (!x.in || !cc || x.in.includes(cc)) && T.some((s) => standsAlone(s, x.re)))
     if (!hits.length) return null
     const best = hits.sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0))[0]
-    const s = S.find((s) => best.re.test(s))
+    const s = T.find((s) => standsAlone(s, best.re))
     return { id: best.id, q: quote(s, best.re) }
   }
 
@@ -203,7 +244,8 @@ export function extract(row, cc) {
     residency: pick('residency')?.id ?? null,
     // A framework rule may be limited to some countries (`in`), as the others are: "PSR" is New Zealand's
     // protective security requirements there and a payments regulation in Singapore.
-    frameworks: lists.frameworks.filter((f) => (!f.in || !cc || f.in.includes(cc)) && S.some((s) => f.re.test(s))).map((f) => f.id),
+    // The same accented-letter guard as certifications: "société" is not the SOCI Act.
+    frameworks: lists.frameworks.filter((f) => (!f.in || !cc || f.in.includes(cc)) && S.some((s) => standsAlone(s, f.re))).map((f) => f.id),
     genericCert: genericHit ? quote(genericHit, genericRe) : null,
     dictionary: DICT.version,
   }

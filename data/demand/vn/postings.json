@@ -278,8 +278,7 @@
     "residency": null,
     "frameworks": [
       "nist",
-      "iec62443",
-      "scada"
+      "iec62443"
     ],
     "genericCert": false,
     "dictionary": 3,
@@ -4315,9 +4314,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "vuln-mgmt",
-    "excluded": true,
-    "excludedWhy": "title is not security practice"
+    "role": "vuln-mgmt"
   },
   {
     "id": "li-4495126632",
@@ -9174,8 +9171,8 @@
     "harness": 11,
     "certs": [
       "isaca-cisa",
-      "cpa-australia",
       "iia-cia",
+      "cpa-any",
       "iia-crma",
       "acca",
       "acfe-cfe",
@@ -9531,5 +9528,205 @@
     "genericCert": false,
     "dictionary": 3,
     "role": "pentest-role"
+  },
+  {
+    "id": "li-4505373161",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505373161/",
+    "title": "CYBER SECURITY_ENG GOOD _WORKING DAYS: WEDNESDAY TO SUNDAY",
+    "employer": "Công ty Công Nghê VMO Holdings",
+    "state": null,
+    "bodyChars": 4938,
+    "salary": null,
+    "capturedAt": "2026-12-30",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "cisco-ccna",
+      "aws-security-specialty",
+      "ceh",
+      "oscp",
+      "oswe"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "pci"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4506521076",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506521076/",
+    "title": "Cyber Security Engineer",
+    "employer": "Shinhan Bank Vietnam",
+    "state": null,
+    "bodyChars": 1594,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [
+      "cisco-ccnp",
+      "ceh",
+      "cisco-ccnp-security",
+      "oscp"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci",
+      "vn-pdp",
+      "sbv"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "li-4506514341",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506514341/",
+    "title": "Bank Cyber Specialist (IT)",
+    "employer": "Source of Asia - SOA",
+    "state": "Ho Chi Minh City",
+    "bodyChars": 1621,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "comptia-security-plus"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "pci"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng",
+    "duplicateOf": "vnw-2147435"
+  },
+  {
+    "id": "li-4505346838",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4505346838/",
+    "title": "Information Security Manager",
+    "employer": "AVASO Technology Solutions",
+    "state": "Ho Chi Minh City",
+    "bodyChars": 7632,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "iso27001-la",
+      "iso27001-li"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001",
+      "nist"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "leadership"
+  },
+  {
+    "id": "li-4506295717",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/jobs/view/4506295717/",
+    "title": "DevSecOps/ Cyber Security - Pre Senior & Senior - Upto 50M - Hanoi",
+    "employer": "VMO",
+    "state": null,
+    "bodyChars": 4983,
+    "salary": null,
+    "capturedAt": "2026-12-31",
+    "harness": 13,
+    "certs": [
+      "isc2-cissp",
+      "cisco-ccna",
+      "aws-security-specialty",
+      "ceh",
+      "oscp",
+      "oswe"
+    ],
+    "reviewCerts": [
+      "ceh"
+    ],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "pci"
+    ],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "devsecops"
+  },
+  {
+    "id": "vnw-2147428",
+    "source": "vietnamworks",
+    "url": "https://www.vietnamworks.com/information-security-team-lead-2147428-jv",
+    "title": "Information Security Team Lead",
+    "employer": "Mizuho Bank, Ltd.",
+    "state": "Hanoi",
+    "bodyChars": 3539,
+    "salary": "Thương lượng",
+    "capturedAt": "2026-12-31",
+    "harness": 11,
+    "payChecked": "2026-12-31",
+    "certs": [
+      "isc2-cissp",
+      "isaca-cism",
+      "isaca-cisa",
+      "iso27001-la",
+      "iso27001-li"
+    ],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [
+      "iso27001"
+    ],
+    "genericCert": false,
+    "dictionary": 3,
+    "role": "sec-eng"
+  },
+  {
+    "id": "vnw-2147702",
+    "source": "vietnamworks",
+    "url": "https://www.vietnamworks.com/it-security-2147702-jv",
+    "title": "IT Security",
+    "employer": "Mizuho Bank, Ltd. - HCMC Branch",
+    "state": "Ho Chi Minh City",
+    "bodyChars": 1900,
+    "salary": "Thương lượng",
+    "capturedAt": "2026-12-31",
+    "harness": 11,
+    "payChecked": "2026-12-31",
+    "certs": [],
+    "reviewCerts": [],
+    "clearance": null,
+    "residency": null,
+    "frameworks": [],
+    "genericCert": true,
+    "dictionary": 3,
+    "role": "sec-eng"
   }
 ]
