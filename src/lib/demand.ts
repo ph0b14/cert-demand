@@ -57,6 +57,22 @@ for (const [path, mod] of Object.entries(files)) {
   BY_COUNTRY[cc] = (mod.default ?? []) as Posting[]
 }
 
+/**
+ * One key per advertiser. Boards print the same employer several ways ("PwC",
+ * "PwC Singapore", "Leidos Australia Pty Ltd"), which inflated the count of
+ * employers by a few percent: the legal suffix, the country and anything in
+ * brackets or after a comma are dropped before names are compared.
+ */
+export const employerKey = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/\(.*?\)|,.*$|\|.*$/g, ' ')
+    .replace(
+      /\b(pty|ltd|limited|inc|incorporated|llc|llp|plc|corp|corporation|co|company|group|holdings|sdn|bhd|pte|berhad|public|australia|canada|singapore|malaysia|thailand|vietnam|new zealand|asia pacific|apac|the|of|and)\b/g,
+      ' ',
+    )
+    .replace(/[\s.,&'’\-_/]+/g, '') || name.toLowerCase()
+
 export const ROLES = rolesData.roles
 export const BANDS = rolesData.bands
 /** Countries with at least one counted ad, A to Z. The rest stay off the site. */
@@ -186,10 +202,12 @@ export function roleStats(country: string, roleId: string): RoleStats {
   return {
     role: ROLE_BY_ID.get(roleId)!,
     n,
-    employers: new Set(rows.map((p) => p.employer)).size,
+    employers: new Set(rows.map((p) => employerKey(p.employer))).size,
     withCert: rows.filter((p) => p.certs.length).length,
     withClearance: rows.filter((p) => p.clearance).length,
-    genericCert: rows.filter((p) => p.genericCert).length,
+    // Adverts that ask for "a relevant certification" and name none. An advert that says
+    // "certifications such as CISSP" also trips the generic phrase, and is not one of these.
+    genericCert: rows.filter((p) => p.genericCert && !p.certs.length).length,
     unscanned: rows.filter((p) => !p.certs.length && p.genericCert === undefined).length,
     rows,
     certs,
@@ -303,7 +321,7 @@ export function countrySummary(country: string) {
       source: t.key,
       n: t.n,
     })),
-    employers: new Set(rows.map((p) => p.employer)).size,
+    employers: new Set(rows.map((p) => employerKey(p.employer))).size,
     withCert: rows.filter((p) => p.certs.length).length,
     withClearance: rows.filter((p) => p.clearance).length,
     withResidency: rows.filter((p) => p.residency).length,

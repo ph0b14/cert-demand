@@ -1620,3 +1620,8 @@ html[data-theme='dark'] :is(.dm-lv, .dm-lv__key) {
     display: none;
   }
 }
+
+/* The reminder above every pay chart: figures from adverts, small samples. */
+.dm-pay__note {
+  margin: 0 0 var(--ui-s3, 12px);
+}

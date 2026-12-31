@@ -274,27 +274,27 @@ const description = 'Which security certifications employers ask for, by role an
     function hero() {
       const c = C()
       const role = `<button type="button" class="ui-tok" data-pick="role" aria-haspopup="dialog" title="Find a role">${esc(roleById(st.role).label)}${ICON.chev}</button>`
-      $('#dm-kick').innerHTML = `Cert Demand <span class="dm-kicker-count">/</span> <em class="dm-kicker-count">${num(c.n)} job ads read</em>`
+      $('#dm-kick').innerHTML = `Cert Demand <span class="dm-kicker-count">/</span> <em class="dm-kicker-count">${num(c.n)} job ads counted</em>`
       let stats: [string, string, string][]
       let line: string
       if (st.view === 'role') {
         const r = c.roles[st.role]
         $('#dm-q').innerHTML = `${role} ads in ${place(c)} ask for`
         stats = [
-          ['Ads read', num(r.n), isThin(r.n) ? 'a small sample' : `${pct(r.n, c.n)} of all ads`],
+          ['Ads counted', num(r.n), isThin(r.n) ? 'a small sample' : `${pct(r.n, c.n)} of all ads`],
           ['Name a certification', pct(r.withCert, r.n), `${r.withCert} of ${r.n}`],
           c.withClearance
-            ? ['Need a clearance', pct(r.withClearance, r.n), `${r.withClearance} of ${r.n}`]
+            ? ['Ask for a clearance', pct(r.withClearance, r.n), `${r.withClearance} of ${r.n}`]
             : ['Certifications', String(r.certs.length), 'named at least once'],
-          ['Employers', num(r.employers), 'hiring for it'],
+          ['Advertisers', num(r.employers), 'employers and recruiters'],
         ]
         line = `<b>${num(r.n)}</b> ads. <b>${pct(r.withCert, r.n)}</b> name a certification.`
       } else if (st.view === 'all') {
         $('#dm-q').innerHTML = `Security job ads in ${place(c)} ask for`
         stats = [
-          ['Ads read', num(c.n), `${num(c.employers)} employers`],
+          ['Ads counted', num(c.n), `${num(c.employers)} advertisers`],
           ['Name a certification', pct(c.withCert, c.n), `${num(c.withCert)} of ${num(c.n)}`],
-          ['Certifications', String(c.certs.length), `from ${c.vendors.length} issuing bodies`],
+          ['Certifications', String(c.certs.length), `from ${c.vendors.filter((v) => v[0] !== 'Several').length} issuing bodies`],
           ['Most asked for', D.certs[c.certs[0].i].name, `${pct(c.certs[0].n, c.n)} of ads`],
         ]
         line = `<b>${num(c.n)}</b> ads. <b>${c.certs.length}</b> certifications named.`
@@ -303,14 +303,14 @@ const description = 'Which security certifications employers ask for, by role an
         const p = insightsParts(c, PAY_PREVIEW)
         $('#dm-q').innerHTML = `What security job ads in ${place(c)} tell you`
         stats = [
-          ['Ads read', num(c.n), `${num(c.employers)} employers`],
+          ['Ads counted', num(c.n), `${num(c.employers)} advertisers`],
           ['Most ads', p.topRole ? roleById(p.topRole.id).short : 'None', p.topRole ? `${pct(p.topRole.n, c.n)} of ads` : ''],
           ['Named most', p.topCert ?? 'None', p.topCert ? `${pct(p.topCertN, c.n)} of ads` : ''],
           ['No citizenship rule', pct(p.open, c.n), `${num(p.open)} of ${num(c.n)} ads`],
         ]
         line = p.topRole
           ? `Most ads are for <b>${esc(p.topRole.label)}</b>.${p.topCert ? ` <b>${esc(p.topCert)}</b> is named most.` : ''}`
-          : `<b>${num(c.n)}</b> ads read.`
+          : `<b>${num(c.n)}</b> ads counted.`
       } else {
         const cov = coverage(c, held.idx())
         const n = held.idx().size

@@ -13,7 +13,8 @@ Per role, per country: the certifications named, their issuing bodies, the
 frameworks mentioned, clearance and residency requirements, and where the work
 is. Every percentage is printed beside the sample size that produced it.
 
-Australia and Thailand are collected so far. A country appears on the site once it
+Eight countries are collected so far: Australia, New Zealand, Canada, Singapore,
+Malaysia, Vietnam, Thailand and Myanmar. A country appears on the site once it
 has counted ads; the picker's "Ask for it" link opens a short form to request another.
 
 ## The site
@@ -35,8 +36,11 @@ holds measure up; those marks stay in the visitor's browser.
 
 ## How the data is collected
 
-Hand-captured, not scraped at scale. Each advert is opened in a real browser,
-its credential-bearing sentences are stored, and matching happens offline
+Read one advert at a time in the owner's own signed-in browser, by small
+scripts that pause several seconds between adverts. A board is used only after
+its terms and robots file have been read, and boards that rule out automated
+reading (Indeed, Trade Me, Foundit and others) are left out. Each advert's
+credential-bearing sentences are stored privately, and matching happens offline
 afterwards. That ordering matters: because the sentences are kept, improving
 the dictionary re-derives every advert already collected instead of only
 future ones.
@@ -81,8 +85,9 @@ work offline. Run `npm run sync:certs` to pull a newer catalogue; it prints
 what changed, refuses a response that looks too small to be real, and keeps the
 existing cache rather than writing an empty one if the fetch fails.
 
-Most of what this site reports is **not** in the roadmap — CISSP, CISM, CISA and
-CRISC lead the table and none are technical certifications. Those live in
+Most of what this site reports is **not** in the roadmap, which covers hands-on
+technical certifications only: CISSP, CISM, CISA and CRISC lead the table and
+none of them is on it. Those live in
 `data/demand/patterns.manual.json`, which is the hand-written half of the
 dictionary. `data/demand/patterns.json` is generated; never edit it.
 

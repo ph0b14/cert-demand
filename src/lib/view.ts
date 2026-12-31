@@ -24,6 +24,19 @@ export const pct = (k: number, n: number) => {
   const p = (k / n) * 100
   return p < 1 ? '<1%' : `${Math.round(p)}%`
 }
+/** Whole percentages of the parts that add up to exactly 100 (largest remainder), so a sentence that lists them agrees with itself. */
+export const wholeShares = (parts: number[]) => {
+  const total = parts.reduce((t, v) => t + v, 0)
+  if (!total) return parts.map(() => 0)
+  const raw = parts.map((v) => (v / total) * 100)
+  const out = raw.map(Math.floor)
+  let left = 100 - out.reduce((t, v) => t + v, 0)
+  for (const i of raw.map((v, k) => [v - Math.floor(v), k]).sort((x, y) => y[0] - x[0]).map((x) => x[1])) {
+    if (left-- <= 0) break
+    out[i] += 1
+  }
+  return out
+}
 export const countryOf = (id: string) => D.countries.find((c: any) => c.id === id) ?? D.countries[0]
 export const roleById = (id: string) => D.roles.find((r: any) => r.id === id)
 export const tierOf = (ci: number) => {
@@ -297,18 +310,18 @@ export function roleSections(
       id: 'level',
       main: true,
       title: 'Level',
-      lead: `${pct(lv[2] + lv[3], r.n)} senior or above`,
+      lead: `${wholeShares(lv)[2] + wholeShares(lv)[3]}% senior or above`,
       body:
         levelOne(lv, c.ins.levels.all, c.inName ?? c.label) +
-        `<p class="ui-quiet dm-fine">Read from the job title alone. A title that names no level, or a spread of levels, counts as mid; any title with manager, head, director or chief counts as management.</p>`,
+        `<p class="ui-quiet dm-fine">Read from the job title alone. A title that names no level, or a spread of levels, counts as mid; any title with manager, head, director, chief, vice president, supervisor or team lead counts as management.</p>`,
     })
   const P = c.ins.pay
   const pr = P?.roles[roleId]
-  const payAds = o.payAds ?? 5
+  const payAds = o.payAds ?? 1
   if (pr && pr.n >= payAds) {
     // The role as a whole, then each level with enough of its own ads, highest first.
     const perLevel = (pr.levels as any[])
-      .map((x, i) => (x && x.n >= Math.min(payAds, 3) ? { l: LEVELS[i].label as string, ...x } : null))
+      .map((x, i) => (x && x.n >= 1 ? { l: LEVELS[i].label as string, ...x } : null))
       .filter(Boolean)
       .sort((x: any, y: any) => y.mid - x.mid) as PayRow[]
     out.push({
@@ -317,13 +330,11 @@ export function roleSections(
       title: 'Advertised pay',
       lead: `${money(pr.lo, P.symbol)}${pr.hi > pr.lo ? `–${money(pr.hi, P.symbol).slice(P.symbol.length)}` : ''}`,
       body:
-        (o.payAds !== undefined
-          ? `<p class="ui-note dm-ins__thin"><strong>Preview only.</strong> The usual minimum of 5 ads is switched off here.</p>`
-          : '') +
+        PAY_REMINDER +
         payRanges([{ l: 'All levels', ...pr }, ...(perLevel.length > 1 ? perLevel : [])], P.symbol, { lead: true, what: 'Level' }) +
-        `<p class="ui-quiet dm-fine">${num(pr.n)} of this role's ${num(r.n)} ads (${pct(pr.n, r.n)}) state ${
+        `<p class="ui-quiet dm-fine">${num(pr.n)} of this role's ${num(r.n)} ads (${pct(pr.n, r.n)}) ${pr.n === 1 ? 'states' : 'state'} ${
           P.period === 'year' ? 'a yearly salary' : 'a monthly salary'
-        }; the rest give no figure. Each figure is as the ad words it, so what it includes (a bonus, allowances, superannuation) varies.</p>`,
+        }; the rest give no figure. Each figure is as the ad words it, so what it includes (a bonus, allowances, pension or superannuation) varies.</p>`,
     })
   }
   if (r.bodies.length) {
@@ -454,6 +465,13 @@ export function roleOptions(c: any, q: string, current: string | null) {
       .join('') || '<p class="ui-quiet ui-gap">No role matches that.</p>'
   )
 }
+
+/**
+ * Said wherever pay is shown. Every role with a single advert that states pay
+ * is published, so the reader has to be told what the figures are.
+ */
+export const PAY_REMINDER =
+  '<p class="ui-note dm-pay__note"><strong>Read these as what job ads say, not what a role pays.</strong> The figures are collected from job postings, and the samples are small: some rows rest on one or two ads (the count is beside each), so they may not reflect the actual pay for a role.</p>'
 
 /* ---------- the two charts in Insights: level split, advertised pay ---------- */
 const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
@@ -623,7 +641,7 @@ const oneIn = (k: number, n: number) => {
 /** What each kind of rule is called on the page. */
 const BAR_LABEL: [string, string][] = [
   ['citizen', 'Citizens only'],
-  ['clearance', 'Security clearance needed'],
+  ['clearance', 'Security clearance asked for'],
   ['resident', 'Citizen or permanent resident'],
   ['rights', 'Existing work rights'],
   ['none', 'No rule stated'],
@@ -638,9 +656,11 @@ const BAR_LABEL: [string, string][] = [
  * per country, so the view keeps up with the data by itself.
  */
 export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number } = {}) {
-  /** A role's pay is drawn from this many ads or more, and the chart needs this many such roles. */
-  const payAds = opts.payAds ?? 5
-  const payRoles = opts.payRoles ?? 3
+  /** Every role with an advert that states pay is charted. */
+  const payAds = opts.payAds ?? 1
+  const payRoles = opts.payRoles ?? 1
+  /** The sentence naming the best and worst paid role is a claim, not a chart: it keeps a floor. */
+  const payClaim = 5
   const N: number = c.n
   const ins = c.ins
   const b = (s: unknown) => `<b>${esc(s)}</b>`
@@ -688,11 +708,14 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
     const by = big.filter((r) => r.id !== 'leadership').sort((x, y) => upOf(y.id) / y.n - upOf(x.id) / x.n)
     const hi = by[0]
     const lo = by[by.length - 1]
+    // The four shares are rounded so that they add up to 100, and the headline is the sum of the two it names.
+    const sh = wholeShares(lv)
+    const p100 = (v: number) => `${v}%`
     items.push({
-      title: `${pct(lv[2] + lv[3], N)} of ads are senior or management`,
+      title: `${p100(sh[2] + sh[3])} of ads are senior or management`,
       body:
-        `<p>${b(pct(lv[2], N))} of ads are titled senior, lead or principal and ${b(pct(lv[3], N))} manager, head or director. ` +
-        `${pct(lv[0], N)} are for people starting out. The other ${pct(lv[1], N)} name no level, or a spread of levels, and are counted as mid.` +
+        `<p>${b(p100(sh[2]))} of ads are titled senior, lead or principal and ${b(p100(sh[3]))} manager, head or director. ` +
+        `${p100(sh[0])} are for people starting out. The other ${p100(sh[1])} name no level, or a spread of levels, and are counted as mid.` +
         (by.length >= 2
           ? ` ${esc(hi.label)} ads sit highest (${pct(upOf(hi.id), hi.n)} senior or management) and ${esc(lo.label)} lowest (${pct(upOf(lo.id), lo.n)}).`
           : '') +
@@ -702,11 +725,11 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
   if (ins.pay) {
     const P = ins.pay
     const paid = roles
-      .filter((r) => (P.roles[r.id]?.n ?? 0) >= payAds)
+      .filter((r) => (P.roles[r.id]?.n ?? 0) >= payClaim)
       .map((r) => ({ ...r, pay: P.roles[r.id] }))
       .sort((x, y) => y.pay.mid - x.pay.mid)
     const stated = (Object.values(P.roles) as any[]).reduce((t2, r) => t2 + r.n, 0)
-    if (paid.length >= payRoles) {
+    if (paid.length >= 3) {
       const hi = paid[0]
       const lo = paid[paid.length - 1]
       const per = P.period === 'year' ? 'a year' : 'a month'
@@ -715,7 +738,7 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
       items.push({
         title: `${hi.label} ads advertise the highest pay`,
         body:
-          `<p>Only ${b(pct(stated, N))} of ads print a salary (${num(stated)} of ${num(N)}). Among roles with ${payAds} or more of those, ` +
+          `<p>Only ${b(pct(stated, N))} of ads print a salary (${num(stated)} of ${num(N)}). Among roles with ${payClaim} or more of those, ` +
           `${esc(hi.label)} is highest, typically ${b(span(hi))} ${per}, and ${esc(lo.label)} lowest at ${span(lo)}.</p>` +
           roleChips([hi, lo]),
       })
@@ -749,7 +772,7 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
         (s2 ? `${s3 ? ',' : ' and'} ${pct(s2[1], N)} in ${esc(s2[0])}` : '') +
         (s3 ? ` and ${pct(s3[1], N)} in ${esc(s3[0])}` : '') +
         '.' +
-        (located < N ? ` ${num(N - located)} ads do not say where the job is.` : '') +
+        (located < N ? ` ${num(N - located)} ${N - located === 1 ? 'ad is' : 'ads are'} not placed: remote, country-wide, or naming a place this site does not map.` : '') +
         '</p>',
     })
   }
@@ -777,10 +800,10 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
   const bars = BAR_LABEL.filter(([k]) => ins.bars[k] > 0).map(([k, l]) => ({ l, n: ins.bars[k] as number }))
   const lead =
     hard || ins.bars.rights
-      ? `<p>${b(num(hard))} of the ${num(N)} ads (${pct(hard, N)}) are only for citizens, permanent residents or people who hold a security clearance.` +
+      ? `<p>${b(num(hard))} of the ${num(N)} ads (${pct(hard, N)}) ask for citizenship, permanent residency or a security clearance (held, or one you must be able to obtain).` +
         (ins.bars.rights ? ` ${num(ins.bars.rights)} more ask for work rights you already hold.` : '') +
         ` The other ${b(num(open))} (${pct(open, N)}) state no rule.</p>`
-      : `<p>None of the ${num(N)} ads read states a citizenship, residency or clearance rule.</p>`
+      : `<p>None of the ${num(N)} ads counted states a citizenship, residency or clearance rule.</p>`
   const openness = big.filter((r) => r.n).map((r) => ({ ...r, share: r.hard / r.n }))
   const fewest = [...openness].sort((x, y) => x.share - y.share || y.n - x.n).slice(0, 3)
   const most = [...openness].filter((r) => r.hard > 0).sort((x, y) => y.share - x.share).slice(0, 3)
@@ -792,7 +815,7 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
           ${most.length ? `<div><dt>Roles with the most rules</dt><dd>${roleShare(most)}</dd></div>` : ''}
           <div><dt>Roles with the fewest</dt><dd>${roleShare(fewest)}</dd></div>
         </dl>
-        <p class="ui-quiet dm-ins__fine">Share of each role's ads that are closed to people without citizenship, residency or a clearance. Roles with 25 or more ads.</p>`
+        <p class="ui-quiet dm-ins__fine">Share of each role's ads that ask for citizenship, residency or a clearance. Roles with 25 or more ads.</p>`
       : ''
   const openCerts: [number, number][] = ins.openCerts.slice(0, 5)
   const certLine = openCerts.length
@@ -803,9 +826,9 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
   const todo: string[] = []
   if (hard / N >= 0.15)
     todo.push(
-      `Read the citizenship line before anything else: ${oneIn(hard, N)} is closed whatever your skills${most.length ? `, most often ${esc(most[0].label)}` : ''}.`,
+      `${oneIn(hard, N).replace(/^./, (ch) => ch.toUpperCase())} asks for citizenship, residency or a clearance${most.length ? `, most often ${esc(most[0].label)}` : ''}.`,
     )
-  else if (hard) todo.push(`Few ads carry a rule here (${pct(hard, N)}), so most of the market is at least open to an application.`)
+  else if (hard) todo.push(`Few ads state such a rule here (${pct(hard, N)}).`)
   const openRoles = roles.map((r) => ({ ...r, free: r.n - r.hard - (ins.byRole[r.id]?.[1] ?? 0) })).sort((x, y) => y.free - x.free).slice(0, 2)
   if (openRoles.length && openRoles[0].free)
     todo.push(`Most ads with no stated rule are for ${andList(openRoles.filter((r) => r.free).map((r) => `${esc(r.label)} (${num(r.free)})`))}.`)
@@ -815,13 +838,13 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
         (early.length ? `; at ${String(D.tiers[0].label).toLowerCase()} or ${String(D.tiers[1].label).toLowerCase()} level it is ${esc(name(early[0]))}` : '') +
         '.',
     )
-  if (j.n) todo.push(`${num(j.n)} graduate, intern, junior or level 1 ${j.n === 1 ? 'ad' : 'ads'}${j.hard ? `, ${num(j.hard)} of them closed by a citizenship or clearance rule` : ', none with a citizenship or clearance rule'}.`)
+  if (j.n) todo.push(`${num(j.n)} graduate, intern, junior or level 1 ${j.n === 1 ? 'ad' : 'ads'}${j.hard ? `, ${num(j.hard)} of them asking for citizenship, residency or a clearance` : ', none stating a citizenship, residency or clearance rule'}.`)
   const abroad =
     lead +
     (bars.length > 1 ? miniBars(bars, N, 1) : '') +
     byRule +
     certLine +
-    (todo.length ? `<p class="dm-ins__lbl">What to do with this</p><ul class="dm-ins__todo">${todo.map((t) => `<li>${t}</li>`).join('')}</ul>` : '') +
+    (todo.length ? `<p class="dm-ins__lbl">In short</p><ul class="dm-ins__todo">${todo.map((t) => `<li>${t}</li>`).join('')}</ul>` : '') +
     `<p class="ui-note dm-ins__note"><strong>No rule stated is not an offer to sponsor.</strong> It means the ad does not rule you out in writing. Visas and sponsorship are not in the ads: check them with the employer and the country's immigration authority.</p>`
 
   /* ---- the lists behind it ---- */
@@ -838,10 +861,10 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
     sections.push({
       title: 'Level by role',
       main: true,
-      lead: `${pct(lv[2] + lv[3], N)} senior or above`,
+      lead: `${wholeShares(lv)[2] + wholeShares(lv)[3]}% senior or above`,
       body:
         levelBars(rows) +
-        `<p class="ui-quiet dm-fine">Read from the job title alone. A title that names no level, or a spread of levels, counts as mid; any title with manager, head, director or chief counts as management.${
+        `<p class="ui-quiet dm-fine">Read from the job title alone. A title that names no level, or a spread of levels, counts as mid; any title with manager, head, director, chief, vice president, supervisor or team lead counts as management.${
           rows.length > 1 ? ' Roles with 25 or more ads; every role has its own split on its page.' : ''
         }</p>`,
     })
@@ -887,20 +910,18 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
         main: true,
         lead: `${rows[0].l}, ${money(rows[0].mid, P.symbol)}`,
         body:
-          (opts.payAds !== undefined
-            ? `<p class="ui-note dm-ins__thin"><strong>Preview only.</strong> The usual minimum of 5 ads a role is switched off here, so most rows are one or two ads.</p>`
-            : '') +
+          PAY_REMINDER +
           payRanges(rows, P.symbol) +
           (byLevel.length > 1 ? `<p class="dm-ins__lbl dm-pay__lbl">By level, all roles together</p>${payRanges(byLevel, P.symbol, { key: false, what: 'Level' })}` : '') +
           `<p class="ui-quiet dm-fine">${num(stated)} of the ${num(N)} ads (${pct(stated, N)}) state ${
             P.period === 'year' ? 'a yearly salary' : 'a monthly salary'
-          }; the rest give no figure. Roles with ${payAds} or more such ads, highest middle first. Each figure is as the ad words it, so what it includes (a bonus, allowances, superannuation) varies.${
+          }; the rest give no figure. Every role with at least one such ad is shown, highest middle first. Each figure is as the ad words it, so what it includes (a bonus, allowances, pension or superannuation) varies.${
             P.other ? ` ${num(P.other)} ${P.other === 1 ? 'ad quotes' : 'ads quote'} pay for another period (by the day or the hour, mostly) and ${P.other === 1 ? 'is' : 'are'} left out.` : ''
           }</p>` +
           // Contract work is quoted by the day: worth its own line once there is enough of it.
           (P.day && P.day.n >= payAds
             ? `<p class="dm-ins__lbl dm-pay__lbl">Contract day rates</p>
-               <p class="dm-pay__day"><b>${money(P.day.lo, P.symbol)}${P.day.hi > P.day.lo ? ` to ${money(P.day.hi, P.symbol)}` : ''}</b> a day is typical across the ${num(P.day.n)} ads that quote one, from ${money(P.day.min, P.symbol)} at the lowest to ${money(P.day.max, P.symbol)} at the highest.</p>`
+               <p class="dm-pay__day"><b>${money(P.day.lo, P.symbol)}${P.day.hi > P.day.lo ? ` to ${money(P.day.hi, P.symbol)}` : ''}</b> a day is typical across the ${num(P.day.n)} ${P.day.n === 1 ? 'ad that quotes' : 'ads that quote'} one, from ${money(P.day.min, P.symbol)} at the lowest to ${money(P.day.max, P.symbol)} at the highest.</p>`
             : ''),
       })
   }
