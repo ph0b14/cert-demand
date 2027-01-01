@@ -41,6 +41,7 @@ const SOURCE: Record<string, string> = {
   indeed: 'Indeed',
   accenture: 'CyberCX',
   careers: 'employer sites',
+  employer: 'employer sites',
   iworkfornsw: 'I work for NSW',
   apsjobs: 'APSJobs',
   salesforce: 'employer sites',

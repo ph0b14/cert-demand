@@ -13,8 +13,8 @@ Per role, per country: the certifications named, their issuing bodies, the
 frameworks mentioned, clearance and residency requirements, and where the work
 is. Every percentage is printed beside the sample size that produced it.
 
-Eight countries are collected so far: Australia, New Zealand, Canada, Singapore,
-Malaysia, Vietnam, Thailand and Myanmar. A country appears on the site once it
+Nine countries are collected so far: Australia, New Zealand, Canada, Singapore,
+Malaysia, Vietnam, Thailand, Myanmar and the United Arab Emirates. A country appears on the site once it
 has counted ads; the picker's "Ask for it" link opens a short form to request another.
 
 ## The site

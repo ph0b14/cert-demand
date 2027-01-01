@@ -741,15 +741,6 @@
 .ui-item[aria-selected='true'] > svg {
   visibility: visible;
 }
-.dm-csec {
-  margin: 12px 12px 4px;
-  font: 600 0.75rem/1.2 var(--lg-sans);
-  letter-spacing: 0.02em;
-  color: var(--ui-faint);
-}
-.dm-csec:first-child {
-  margin-top: 4px;
-}
 .dm-cnote {
   margin: 2px 2px 10px;
   padding: 10px 12px;

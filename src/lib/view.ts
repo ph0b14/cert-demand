@@ -805,12 +805,14 @@ export function insightsParts(c: any, opts: { payAds?: number; payRoles?: number
         ` The other ${b(num(open))} (${pct(open, N)}) state no rule.</p>`
       : `<p>None of the ${num(N)} ads counted states a citizenship, residency or clearance rule.</p>`
   const openness = big.filter((r) => r.n).map((r) => ({ ...r, share: r.hard / r.n }))
-  const fewest = [...openness].sort((x, y) => x.share - y.share || y.n - x.n).slice(0, 3)
-  const most = [...openness].filter((r) => r.hard > 0).sort((x, y) => y.share - x.share).slice(0, 3)
+  // With few roles large enough to compare, the two lists must not name the same role: half each, three at most.
+  const take = Math.min(3, Math.floor(openness.length / 2))
+  const fewest = [...openness].sort((x, y) => x.share - y.share || y.n - x.n).slice(0, take)
+  const most = [...openness].filter((r) => r.hard > 0).sort((x, y) => y.share - x.share).slice(0, take)
   const roleShare = (rs: typeof openness) => andList(rs.map((r) => `${esc(r.label)} (${pct(r.hard, r.n)})`))
   const byRule =
     // Only worth comparing roles when rules are common enough to differ between them.
-    hard / N >= 0.05 && openness.length >= 2 && most.length >= 2
+    hard / N >= 0.05 && openness.length >= 2 && most.length >= 1
       ? `<dl class="dm-ins__pairs">
           ${most.length ? `<div><dt>Roles with the most rules</dt><dd>${roleShare(most)}</dd></div>` : ''}
           <div><dt>Roles with the fewest</dt><dd>${roleShare(fewest)}</dd></div>

@@ -344,17 +344,15 @@ const description = 'Which security certifications employers ask for, by role an
         .sort((a: { label: string }, b: { label: string }) => a.label.localeCompare(b.label))
     function cpickBody() {
       const all = countryList()
-      // A short list is a plain menu. A long one gets a search field and the countries used lately on top.
+      // A short list is a plain menu. A long one gets a search field. Always one list, in one order.
       const long = all.length > 8
       $('#dm-cpick-tools').hidden = !long
       $('#dm-cpick').classList.toggle('ui-modal--tall', long)
       const q = long ? $<HTMLInputElement>('#dm-cpick-q').value.trim().toLowerCase() : ''
       const row = (c: (typeof all)[number]) =>
         `<button type="button" class="ui-item" role="option" aria-selected="${c.id === st.country}" data-country-opt="${esc(c.id)}">${ICON.tick}<span>${flagTag(c.id)}${esc(c.label)}</span><small><span>${num(c.n)} ads</span>${c.updated ? `<span class="dm-cdate">${fmtDate(c.updated).replace(/ \d{4}$/, '')}</span>` : ''}</small></button>`
-      const lately = long && !q ? recent().filter((id) => id !== st.country).map((id) => all.find((c) => c.id === id)!).filter(Boolean).slice(0, 3) : []
       const list = all.filter((c) => !q || c.label.toLowerCase().includes(q) || c.id === q)
       $('#dm-cpick-body').innerHTML =
-        (lately.length ? `<p class="dm-csec">Recent</p>${lately.map(row).join('')}<p class="dm-csec">All countries</p>` : '') +
         (list.length ? list.map(row).join('') : '<p class="ui-quiet" style="padding:10px 12px">No country matches that.</p>') +
         `<a class="dm-cask" href="${esc(D.addCountryUrl)}" target="_blank" rel="noopener">Don’t see your country? Ask for it</a>`
     }
@@ -484,7 +482,7 @@ const description = 'Which security certifications employers ask for, by role an
            ${certRows(st.showAll ? all : all.slice(0, 10), r.n, { max, open: st.open, detail: (i) => certAbout(c, i, st.role) })}
            <div class="dm-listfoot">
              ${r.certs.length > 10 ? `<button type="button" class="ui-pill ui-pill--sm" data-act="showall">${st.showAll ? 'Show the top 10' : `Show all ${r.certs.length}`}</button>` : ''}
-             ${r.generic ? `<span class="ui-quiet">${r.generic} more ads ask for a certification without naming one.</span>` : ''}
+             ${r.generic ? `<span class="ui-quiet">${r.generic} more ${r.generic === 1 ? 'ad asks' : 'ads ask'} for a certification without naming one.</span>` : ''}
            </div>`
         : `<p class="dm-none"><b>None of the ${r.n} ads names a certification.</b>${r.generic ? ` ${r.generic} ask for one without saying which.` : ''}</p>`
       const secs = roleSections(c, st.role, { allBodies: st.allBodies, openBodies: st.openBodies, ...(PAY_PREVIEW.payAds ? { payAds: PAY_PREVIEW.payAds } : {}) })
