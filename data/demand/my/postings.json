@@ -12925,7 +12925,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "consultant"
+    "role": "iam"
   },
   {
     "id": "li-4405349328",
@@ -17649,8 +17649,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "pci",
-      "sg-cyber-marks"
+      "pci"
     ],
     "genericCert": true,
     "dictionary": 3,
@@ -19902,8 +19901,7 @@
     "residency": null,
     "frameworks": [
       "iso27001",
-      "pci",
-      "sg-cyber-marks"
+      "pci"
     ],
     "genericCert": true,
     "dictionary": 3,

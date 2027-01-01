@@ -123,10 +123,43 @@ const compiled = DICT.certifications.map((c) => ({
 const lists = Object.fromEntries(
   ['clearance', 'residency', 'frameworks'].map((k) => [
     k,
-    (DICT[k] ?? []).map((x) => ({ ...x, re: new RegExp(x.pattern, 'i') })),
+    // `title`: a rule may also be met by the advert's title alone. In the
+    // United Arab Emirates a role kept for nationals says so there:
+    // "SOC Analyst (UAE National)", "Network Security Engineer (UAEN only)".
+    (DICT[k] ?? []).map((x) => ({ ...x, re: new RegExp(x.pattern, 'i'), titleRe: x.title ? new RegExp(x.title, 'i') : null })),
   ]),
 )
 const genericRe = new RegExp(DICT.genericCert.pattern, 'i')
+
+/*
+ * Pay stated in an advert's own text, for countries whose boards print no pay
+ * line. A country opts in with `pay.inText`, the marks of its currency
+ * ("AED|Dhs?\\.?|dirhams?"). Only the figure and its currency are kept,
+ * not the sentence: "AED 18000- 19000 per month", "13-15K AED". A company's
+ * size ("valued at over AED 284 billion") is not pay.
+ */
+const PAY_TEXT = Object.fromEntries(
+  JSON.parse(readFileSync(new URL('../data/demand/roles.json', import.meta.url), 'utf8'))
+    .countries.filter((c) => c.pay?.inText)
+    .map((c) => {
+      const cur = `(?:${c.pay.inText})`
+      const n = '\\d[\\d,.]*\\s*k?'
+      const range = `${n}(?:\\s*(?:-|–|to)\\s*(?:${cur}\\s*)?${n})?`
+      const per = '(?:\\s*(?:(?:per|a|/)\\s*(?:month|annum|year)|monthly|p\\.?m\\.?|p\\.?a\\.?)\\b)?'
+      return [c.id, new RegExp(`(?<![A-Za-z/])(?:${cur}\\s*${range}|${range}\\s*${cur}(?![A-Za-z]))${per}`, 'i')]
+    }),
+)
+const NOT_PAY = /billion|million|\bbn\b|\bmn\b|portfolio|revenue|valued|turnover|\bfund|budget|assets|contracts?\b|projects?\b|penalt|fine[sd]?\b|transaction|invest/i
+const textPay = (S, cc) => {
+  const re = PAY_TEXT[cc]
+  if (!re) return null
+  for (const s of S) {
+    if (s.length > 220 || NOT_PAY.test(s)) continue
+    const m = s.match(re)
+    if (m) return m[0].replace(/\s+/g, ' ').trim()
+  }
+  return null
+}
 
 /** A few words either side of the match, so a count can be checked. */
 const quote = (s, re) => {
@@ -219,11 +252,12 @@ export function extract(row, cc) {
   const firm = (s) => !SOFT.test(s) || FIRM.test(s.replace(/not (?:required|essential|necessary|mandatory)|desirable but not essential/gi, ' '))
   const pick = (k) => {
     const T = k === 'clearance' ? S.filter(firm) : S
-    const hits = lists[k].filter((x) => (!x.in || !cc || x.in.includes(cc)) && T.some((s) => standsAlone(s, x.re)))
+    const inTitle = (x) => !!x.titleRe && x.titleRe.test(row.title || '')
+    const hits = lists[k].filter((x) => (!x.in || !cc || x.in.includes(cc)) && (inTitle(x) || T.some((s) => standsAlone(s, x.re))))
     if (!hits.length) return null
     const best = hits.sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0))[0]
     const s = T.find((s) => standsAlone(s, best.re))
-    return { id: best.id, q: quote(s, best.re) }
+    return { id: best.id, q: s ? quote(s, best.re) : row.title }
   }
 
   const genericHit = S.find((s) => genericRe.test(s))
@@ -232,6 +266,7 @@ export function extract(row, cc) {
     ...row,
     // Some aggregators carry a listing without naming the advertiser.
     employer: row.employer || 'Not stated',
+    ...(!row.salary && textPay(S, cc) ? { salary: textPay(S, cc), salaryFrom: 'text' } : {}),
     // JobsDB runs the province together; every other board spaces it.
     state: row.state === 'Chonburi' ? 'Chon Buri' : row.state,
     // Ids only. The quote a count rests on is re-derivable from `sentences`

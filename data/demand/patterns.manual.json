@@ -860,7 +860,7 @@
       "name": "CyberArk Defender",
       "vendor": "CyberArk",
       "roadmap": null,
-      "pattern": "CyberArk (?:Certified )?Defender"
+      "pattern": "CyberArk (?:Certified )?Defender|\\bPAM-DEF\\b"
     },
     {
       "id": "cyberark-sentry",
@@ -1589,6 +1589,87 @@
       "roadmap": null,
       "pattern": "\\bP?SCMC\\b|Singapore Certified Management Consultant",
       "note": "Management consulting, not security; named in a Singapore security consulting advert. TÜV SÜD PSB certifies it against SS 680."
+    },
+    {
+      "id": "vmware-vcix",
+      "name": "VCIX",
+      "vendor": "VMware",
+      "roadmap": null,
+      "pattern": "\\bVCIX(?:-[A-Z]{2,4})?\\b|VMware Certified Implementation Expert",
+      "note": "Virtualisation and networking, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "pds-cdp",
+      "name": "Certified DevSecOps Professional",
+      "vendor": "Practical DevSecOps",
+      "roadmap": null,
+      "pattern": "Certified DevSecOps Professional",
+      "note": "Matched by its full name only: CDP is also a Cisco protocol and a data platform."
+    },
+    {
+      "id": "paloalto-pcsae",
+      "name": "PCSAE",
+      "vendor": "Palo Alto Networks",
+      "roadmap": null,
+      "pattern": "\\bPCSAE\\b|Palo Alto Networks Certified (?:XSOAR|Security Automation) Engineer"
+    },
+    {
+      "id": "c4-ccssa",
+      "name": "CCSSA",
+      "vendor": "C4 (CryptoCurrency Certification Consortium)",
+      "roadmap": null,
+      "pattern": "\\bCCSSA\\b|Cryptocurrency Security Standard Auditor"
+    },
+    {
+      "id": "ms-az-800",
+      "name": "AZ-800 / AZ-801",
+      "vendor": "Microsoft",
+      "roadmap": null,
+      "pattern": "\\bAZ-?80[01]\\b|Windows Server Hybrid Administrator",
+      "note": "Windows Server administration, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "juniper-jncie",
+      "name": "JNCIE",
+      "vendor": "Juniper",
+      "roadmap": null,
+      "pattern": "\\bJNCIE\\b"
+    },
+    {
+      "id": "imperva-idsc",
+      "name": "Imperva Data Security Certification",
+      "vendor": "Imperva (Thales)",
+      "roadmap": null,
+      "pattern": "\\bIDSC\\b|Imperva Data Security Certification"
+    },
+    {
+      "id": "istqb",
+      "name": "ISTQB",
+      "vendor": "ISTQB",
+      "roadmap": null,
+      "pattern": "\\bISTQB\\b",
+      "note": "Software testing, not security. Named in security advertisements, so counted as asked for."
+    },
+    {
+      "id": "magnet-mcce",
+      "name": "MCCE",
+      "vendor": "Magnet Forensics",
+      "roadmap": null,
+      "pattern": "\\bMCCE\\b|Magnet Certified Cloud Examiner"
+    },
+    {
+      "id": "netskope-admin",
+      "name": "Netskope Cloud Security Administrator",
+      "vendor": "Netskope",
+      "roadmap": null,
+      "pattern": "Netskope Certified Cloud Security Administrator"
+    },
+    {
+      "id": "netskope-architect",
+      "name": "Netskope Cloud Security Architect",
+      "vendor": "Netskope",
+      "roadmap": null,
+      "pattern": "Netskope Certified Cloud Security Architect"
     }
   ],
   "$comment_overrides": "Keyed by roadmap certification id. `pattern` replaces the generated one; `name` replaces the display name; `note` is carried through. A generated pattern is just the acronym, so anything with a spelled-out form, a plus sign, a slash or a collision needs one.",
@@ -2114,7 +2195,10 @@
     {
       "id": "sg-cyber-marks",
       "label": "Cyber Essentials / Cyber Trust (CSA)",
-      "pattern": "Cyber Trust(?:\\s+mark)?|CSA\\s+Cyber Essentials|Cyber Essentials\\s+(?:and|&|/)\\s+Cyber Trust"
+      "pattern": "Cyber Trust(?:\\s+mark)?|CSA\\s+Cyber Essentials|Cyber Essentials\\s+(?:and|&|/)\\s+Cyber Trust",
+      "in": [
+        "sg"
+      ]
     },
     {
       "id": "dptm",
@@ -2227,6 +2311,70 @@
       "id": "cpcsc",
       "label": "CPCSC",
       "pattern": "\\bCPCSC\\b|Canadian Program for Cyber Security Certification"
+    },
+    {
+      "id": "uae-ia",
+      "label": "UAE Information Assurance (NESA)",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bNESA\\b|UAE\\s+IA\\b|UAE\\s+IAS\\b|\\bSIA\\s+(?:IA|IAS|standards?|regulation)|UAE\\s+Information\\s+Assurance|Information\\s+Assurance\\s+(?:Regulation|Standards?)"
+    },
+    {
+      "id": "desc-isr",
+      "label": "Dubai ISR (DESC)",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bDESC\\b|Dubai\\s+Electronic\\s+Security\\s+Cent(?:er|re)|\\bISR\\b(?=[^.]{0,40}(?:Dubai|DESC|v\\d|standard|complian|regulation))|Dubai\\s+ISR|Information\\s+Security\\s+Regulation"
+    },
+    {
+      "id": "adhics",
+      "label": "ADHICS (Abu Dhabi health)",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bADHICS\\b|Abu\\s+Dhabi\\s+Healthcare\\s+Information\\s+and\\s+Cyber\\s+Security"
+    },
+    {
+      "id": "cbuae",
+      "label": "Central Bank of the UAE",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bCBUAE\\b|Central\\s+Bank\\s+of\\s+(?:the\\s+)?(?:UAE|United\\s+Arab\\s+Emirates)"
+    },
+    {
+      "id": "dfsa",
+      "label": "DFSA / ADGM regulators",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bDFSA\\b|\\bFSRA\\b|\\bADGM\\b|\\bDIFC\\b(?=[^.]{0,40}(?:regulat|data\\s+protection|law|complian))"
+    },
+    {
+      "id": "uae-pdpl",
+      "label": "PDPL (UAE data protection law)",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bPDPL\\b|Personal\\s+Data\\s+Protection\\s+Law|Federal\\s+Decree[- ]Law\\s+No\\.?\\s*45"
+    },
+    {
+      "id": "sama",
+      "label": "SAMA CSF (Saudi)",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bSAMA\\b"
+    },
+    {
+      "id": "nca-ecc",
+      "label": "NCA ECC (Saudi)",
+      "in": [
+        "ae"
+      ],
+      "pattern": "\\bNCA\\b(?=[^.]{0,30}(?:ECC|CCC|control|Saudi|KSA|complian|framework))|\\bECC[- ]?[12]\\b|NCA[- ]ECC"
     }
   ],
   "$comment_frameworks": "Named in the ad, not held by the candidate. Separate from certifications on purpose: 'experience with ISO 27001' is not 'holds ISO 27001 Lead Auditor'.",
@@ -2403,6 +2551,25 @@
       ],
       "kind": "rights",
       "pattern": "(?:legally\\s+)?(?:entitled|eligible|authori[sz]ed|permitted|able)\\s+to\\s+work\\s+in\\s+(?:Canada|that\\s+location|the\\s+country)|(?:eligibility|authori[sz]ation|right)\\s+to\\s+work\\s+in\\s+Canada|work\\s+permit|permis\\s+de\\s+travail|autorisé(?:e)?s?\\s+à\\s+travailler\\s+au\\s+Canada|(?:not|unable\\s+to|cannot|does\\s+not)\\s+(?:offer|provide|sponsor)[^.]{0,30}(?:sponsorship|visas?)|no\\s+(?:visa\\s+)?sponsorship|sponsorship\\s+is\\s+not\\s+(?:available|provided|offered)"
+    },
+    {
+      "id": "ae-national",
+      "label": "UAE nationals only",
+      "kind": "citizen",
+      "in": [
+        "ae"
+      ],
+      "pattern": "^(?!.*(?:prefer|priorit|encourag|advantag|desirable|a plus)).*(?:(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)\\s+only|(?:only|exclusively|solely)\\s+(?:for|open\\s+to|catered\\s+for|available\\s+to)\\s+(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)|(?:open|reserved|restricted|dedicated|catered|available|limited)\\s+(?:only\\s+|exclusively\\s+)?(?:to|for)\\s+(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)(?!\\s+and)|(?:must|should|needs?\\s+to|has\\s+to)\\s+be\\s+(?:an?\\s+)?(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)\\b|who\\s+are\\s+(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)\\b|(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)\\s+(?:is\\s+|status\\s+)?(?:required|mandatory|a\\s+must)|^\\W*(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)\\s*(?:\\(|\\.|$|with\\b)|(?:position|role|vacancy|opportunity|programme|program)\\s+is\\s+for\\s+(?:UAE\\s+nationals?|Emiratis?(?:\\s+nationals?)?|UAEN)|Emirati[sz]ation\\s+(?:programme|program|role|position|hire|vacancy|initiative|drive)|Family\\s+Book|Khulasat|للمواطنين فقط|مواطني دولة الإمارات)",
+      "title": "\\bUAEN\\b|\\bUAE\\s+Nationals?\\b|\\bEmiratis?\\b|Emirati[sz]ation|\\bNationals?\\s+only\\b"
+    },
+    {
+      "id": "ae-rights",
+      "label": "Already in the UAE",
+      "kind": "rights",
+      "in": [
+        "ae"
+      ],
+      "pattern": "(?:must|should|need\\s+to)\\s+(?:be\\s+)?(?:currently\\s+|already\\s+)?(?:based|located|residing|living|available|present)\\s+in\\s+(?:the\\s+)?(?:UAE|U\\.A\\.E|United\\s+Arab\\s+Emirates|Dubai|Abu\\s+Dhabi)|(?:UAE|Dubai|Abu\\s+Dhabi)[- ]based\\s+candidates?\\s+only|only\\s+(?:candidates?|applicants?)\\s+(?:currently\\s+)?(?:based|residing|living|available)\\s+in\\s+(?:the\\s+)?UAE|candidates?\\s+(?:currently\\s+)?(?:in|inside|within)\\s+(?:the\\s+)?UAE\\s+only|valid\\s+UAE\\s+(?:residence|residency)\\s+visa|(?:own|husband|spouse|father|family)(?:['’]s)?\\s+(?:sponsorship\\s+)?visa"
     }
   ],
   "$comment_residency": "Citizenship and residency gates, ranked: an ad saying 'citizens or permanent residents' takes the PR row, one saying 'must be an Australian citizen' takes citizen. Matched against the ad body only — SEEK appends a boilerplate 'right to work in Australia' question to nearly every posting, and counting that would make the signal meaningless. Each rule has a `kind` (citizen, resident or rights), which is how the Insights view groups them without knowing any country's rules by name, and may have `in`, the countries it applies to. A rule states who may apply: a sentence that only prefers citizens, or that also admits visa holders and anyone with work rights, is not a citizens-only rule and stands down to the weaker row or to none.",

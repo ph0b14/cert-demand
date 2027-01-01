@@ -48,7 +48,27 @@
     const per = { YEAR: 'per year', MONTH: 'per month', HOUR: 'per hour', DAY: 'per day', WEEK: 'per week' }[String(v.unitText || '').toUpperCase()] || ''
     return lo ? `${lo}${hi && hi !== lo ? ' - ' + hi : ''} ${per}`.trim() : ''
   }
-  const SITE = host.includes('careerbeacon')
+  // An employer's own careers site on the Phenom platform (the G42 group,
+  // ADNOC): the results page holds its vacancies as data, each with the
+  // brand that is hiring and its city, and __phList() notes them from there.
+  // The JobPosting block names a legal entity and no city, so the brand and
+  // the place noted from the results are the ones used.
+  const PHENOM = { 'careers.g42.ai': 'g42', 'jobs.adnoc.ae': 'adnoc' }[host]
+  // An employer's vacancies on Whitecarrot (Help AG). The same list holds
+  // its jobs in other countries, so only adverts whose JobPosting block is
+  // in the country being collected are read.
+  const WHITECARROT = host.endsWith('.whitecarrot.ai') ? host.split('.')[0] : null
+  const SITE = PHENOM
+    ? { key: PHENOM, source: 'employer', link: 'a[href*="/job/"]', id: /\/job\/([^/]+)\//, pay: () => '' }
+    : WHITECARROT
+    ? { key: WHITECARROT, source: 'employer', link: 'a[href*="/jobs/"]', id: /\/jobs\/([0-9a-f-]{36})/, pay: () => '', here: true,
+        // Not every advert there has a JobPosting block, so the page's own marked parts are read.
+        parse: (d) => {
+          const box = d.querySelector('[data-testid="job-description"]')
+          const t = (sel) => (d.querySelector(sel)?.textContent || '').replace(/\s+/g, ' ').trim()
+          return box && { title: t('[data-testid="job-desc-role-name"]'), employer: (d.title.split(' at ').pop() || '').trim(), loc: t('[data-testid="job-desc-location"]'), pay: '', html: box.innerHTML }
+        } }
+    : host.includes('careerbeacon')
     ? { key: 'careerbeacon', source: 'careerbeacon', cards: '.non_featured_job_container', link: 'a[href*="/job/"]', id: /\/((?:job|emplois?)(?:-\d+)?\/\d+)\//, pay: () => '', payLd: true }
     : host.includes('jobbank.gc.ca')
     ? { key: 'jobbank', source: 'jobbank', link: 'a[href*="/jobsearch/jobposting/"]', id: /\/jobposting\/(\d+)/, title: '.noctitle', more: '#moreresultbutton', parse: jobbank, pay: () => '' }
@@ -73,7 +93,7 @@
     return /thương lượng|negotiable|[₫$]|\d|USD|VND|triệu/i.test(t) && t.length < 60 ? t : ''
   }
   const GATE =
-    /secur|cyber|\bsoc\b|penetrat|pentest|threat|incident resp|forensic|\bgrc\b|vulnerab|\biam\b|identity|privacy|data protection|devsecops|red team|blue team|purple team|detection|\bciso\b|it risk|technology risk|tech risk|it audit|is audit|technology audit|it governance|malware|\bdfir\b|appsec|infosec|cryptograph|\bpki\b|zero trust|bảo mật|an ninh mạng|an toàn thông tin|an ninh thông tin|\battt\b|kiểm thử xâm nhập|mã độc|ứng cứu sự cố/i
+    /secur|cyber|\bsoc\b|penetrat|pentest|threat|incident resp|forensic|\bgrc\b|vulnerab|\biam\b|identity|privacy|data protection|devsecops|red team|blue team|purple team|detection|\bciso\b|it risk|technology risk|tech risk|it audit|is audit|technology audit|it governance|malware|\bdfir\b|appsec|infosec|cryptograph|\bpki\b|zero trust|\bsiem\b|\bedr\b|\bxdr\b|soar\b|netskope|firewall|\bwaf\b|\bdlp\b|\bpam\b|bảo mật|an ninh mạng|an toàn thông tin|an ninh thông tin|\battt\b|kiểm thử xâm nhập|mã độc|ứng cứu sự cố/i
   const DROP =
     /security (guard|supervisor|concierge|officer \(guard)|safety|cctv|technician|\bsales\b|account (manager|executive)|business development|recruit|lecturer|trainer|teacher|giảng viên|kinh doanh|bảo vệ|chứng khoán|securities|an ninh (tòa nhà|khách sạn|nội bộ)/i
   const blob = new Blob(['onmessage = (e) => setTimeout(() => postMessage(e.data), e.data.ms)'], { type: 'application/javascript' })
@@ -118,6 +138,24 @@
     return `cards ${seen.size}, new ${fresh}, noted in all ${Object.keys(list).length}`
   }
 
+  /** On a Phenom results page: note every vacancy the page holds. `brand` overrides the hiring brand when the site has one employer. */
+  window.__phList = (brand) => {
+    const jobs = window.phApp?.ddo?.eagerLoadRefineSearch?.data?.jobs || []
+    const base = location.pathname.replace(/\/search-results.*$/, '')
+    const list = load()
+    let fresh = 0
+    for (const j of jobs) {
+      const id = String(j.jobId || '')
+      if (!id || !j.title) continue
+      if (!list[id]) {
+        list[id] = { path: `${base}/job/${id}/${encodeURIComponent(String(j.title).replace(/[^A-Za-z0-9]+/g, '-'))}`, title: String(j.title).trim(), employer: brand || j.brand || j.businessUnit || '', loc: j.cityStateCountry || j.location || '' }
+        fresh++
+      }
+    }
+    localStorage.setItem(LIST, JSON.stringify(list))
+    return `vacancies ${jobs.length} of ${window.phApp?.ddo?.eagerLoadRefineSearch?.totalHits ?? '?'}, new ${fresh}, noted in all ${Object.keys(list).length}`
+  }
+
   window.__ldCands = () => Object.entries(load()).filter(([, x]) => GATE.test(x.title) && !DROP.test(x.title)).map(([id]) => id)
 
   window.__ldRead = async (paceMs = 12000) => {
@@ -147,6 +185,11 @@
           try { const j = JSON.parse(s.textContent); if (j && j['@type'] === 'JobPosting') { ld = j; break } } catch {}
         }
         if (!ld || String(ld.description || '').length < 150) { st.log.push(id + ' no advert text'); await sleep(paceMs); continue }
+        if (SITE.here) {
+          const want = { ae: /United Arab Emirates|\bUAE\b|"AE"/, sg: /Singapore|"SG"/, au: /Australia|"AU"/ }[localStorage.getItem('phk_country') || '']
+          const where = JSON.stringify(ld.jobLocation || '')
+          if (want && where.length > 4 && !want.test(where)) { st.elsewhere = (st.elsewhere || 0) + 1; st.log.push(id + ' elsewhere'); await sleep(paceMs); continue }
+        }
         document.getElementById('phk-ad')?.remove()
         const box = document.createElement('div')
         box.id = 'phk-ad'
@@ -167,9 +210,9 @@
           source: SITE.source,
           url: location.origin + list[id].path,
           title: String(ld.title || d.querySelector('h1')?.textContent || list[id].title).replace(/\s+/g, ' ').trim(),
-          employer: String(ld.hiringOrganization?.name || '').replace(/\s+/g, ' ').trim(),
+          employer: String(list[id].employer || ld.hiringOrganization?.name || '').replace(/\s+/g, ' ').trim(),
           body: '#phk-ad',
-          loc: addr.map((x) => [x.addressLocality, x.addressRegion].filter(Boolean).join(', ')).join(' | '),
+          loc: list[id].loc || addr.map((x) => [x.addressLocality, x.addressRegion].filter(Boolean).join(', ')).join(' | '),
           ...(SITE.key === 'govtnz' ? {} : { salary: pay || null }),
         }
         cap()

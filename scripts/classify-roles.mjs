@@ -88,7 +88,8 @@ export const EXCLUDE = re(
   // Physical/corporate protective security, by title. Thai adverts carry a
   // lot of this: loss prevention, facilities security and site supervision
   // sit under the same "security" keyword as the technical roles.
-  'loss prevention', 'facilities security', 'security supervisor',
+  // Not "Security Engineer – Data Loss Prevention": DLP is a security control.
+  '(?<!data )loss prevention', 'facilities security', 'security supervisor',
   // "Assurance" alone is not security: quality, credit and supplier
   // assurance all use the word and none of them is this field.
   'quality assurance', 'credit & assurance', 'credit and assurance',
@@ -236,7 +237,7 @@ export const RULES = [
   [re('identity', '\\biam\\b', 'entra id', 'access management', 'privileged access', 'gestion des identités', 'identités et (des )?accès'), 'iam'],
   // "Workday Security Analyst" configures who may see and do what in the HR
   // system: access management, not monitoring.
-  [re('workday'), 'iam'],
+  [re('workday', 'sailpoint', 'cyberark', 'forgerock', 'saviynt', '\\bokta\\b', 'beyondtrust', '\\bpam\\b'), 'iam'],
   [re('devsecops', 'platform security', 'pipeline security'), 'devsecops'],
   [re('cloud', '\\baws\\b', 'azure', '\\bgcp\\b', 'kubernetes',
       'infrastructure (&|and) security', 'security.*infrastructure'), 'cloud-eng'],
@@ -324,6 +325,15 @@ const FIELD = re(
   'privacy', 'pdpa', 'data protection', '\\bdpo\\b', 'technology risk', 'tech risk',
   // "Vice President CISO" and "Senior PKI / PQC Engineer" name the field by its initials.
   '\\bciso\\b', '\\bpki\\b',
+  // An identity product in the title names the field: "SailPoint Administrator", "CyberArk Engineer".
+  'sailpoint', 'cyberark', 'forgerock',
+  // A security control or product in the title names the field too: "SIEM & EDR
+  // Engineer", "Firewall Engineer", "Senior Netskope Engineer", "XSOAR Specialist".
+  '\\bedr\\b', '\\bxdr\\b', '\\bx?soar\\b', 'fortisoar', 'firewall', '\\bwaf\\b', '\\bdlp\\b', '\\bpam\\b',
+  'netskope', 'zscaler', 'qradar', 'crowdstrike', 'fortinet', 'fortigate', 'palo alto', 'check ?point',
+  // MSS and MSSP: managed security services.
+  '\\bmssp?\\b',
+  'saviynt', '\\bokta\\b', 'beyondtrust', 'proofpoint', 'forcepoint', 'imperva', 'tenable', 'qualys', 'encryption', '\\bhsm\\b',
   '\\b(it|is|ict|information (systems?|technology)|technology)\\b.{0,12}(audit|risk|governance|compliance)',
   '(audit|risk|governance|compliance).{0,20}\\b(it|ict|technology|information)\\b',
   'ไซเบอร์', 'ความมั่นคงปลอดภัย', 'ความปลอดภัย(ของ)?(ข้อมูล|สารสนเทศ|ระบบ)',

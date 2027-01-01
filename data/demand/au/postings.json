@@ -13695,7 +13695,7 @@
     "salary": null,
     "postedAgo": null,
     "bodyChars": 3878,
-    "role": "consultant",
+    "role": "iam",
     "certs": [
       "delinea-any"
     ],
@@ -40821,7 +40821,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "consultant",
+    "role": "iam",
     "duplicateOf": "seek-96258783"
   },
   {
@@ -40864,7 +40864,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "consultant"
+    "role": "iam"
   },
   {
     "id": "indeed-0fa3e8abfbc56a71",
@@ -72721,7 +72721,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "iam"
   },
   {
     "id": "jora-7f8c80f4fbfce323434c96e6649dbc4a",

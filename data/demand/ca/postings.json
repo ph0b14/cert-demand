@@ -14475,6 +14475,7 @@
       "cisco-ccnp",
       "cisco-ccie",
       "juniper-jncip",
+      "juniper-jncie",
       "cisco-ccie-security",
       "cisco-ccnp-security",
       "isc2-ccsp",
@@ -18232,6 +18233,7 @@
       "cisco-ccna",
       "redhat-rhcsa",
       "lf-lfcs",
+      "ms-az-800",
       "comptia-cysa-plus",
       "comptia-security-plus",
       "giac-gcih",
@@ -32124,7 +32126,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "iam"
   },
   {
     "id": "li-4505078371",
@@ -34931,9 +34933,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "consultant",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "iam"
   },
   {
     "id": "li-4484859590",
@@ -35787,9 +35787,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "iam"
   },
   {
     "id": "li-4482800634",
@@ -38379,9 +38377,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng",
-    "excluded": true,
-    "excludedWhy": "title names no security field"
+    "role": "iam"
   },
   {
     "id": "li-4489440980",
@@ -40491,7 +40487,7 @@
     "frameworks": [],
     "genericCert": true,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "iam"
   },
   {
     "id": "li-4502991603",
@@ -40774,7 +40770,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "iam"
   },
   {
     "id": "li-4496769474",
@@ -47320,7 +47316,8 @@
       "ms-az-700",
       "cisco-ccie",
       "fortinet-nse",
-      "juniper-jncip"
+      "juniper-jncip",
+      "juniper-jncie"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -50520,7 +50517,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "soc-role"
+    "role": "iam"
   },
   {
     "id": "li-4496282436",
@@ -50683,7 +50680,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "soc-role",
+    "role": "iam",
     "duplicateOf": "li-4502733086"
   },
   {

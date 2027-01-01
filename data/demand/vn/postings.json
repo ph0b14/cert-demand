@@ -4390,7 +4390,7 @@
     "frameworks": [],
     "genericCert": false,
     "dictionary": 3,
-    "role": "sec-eng"
+    "role": "iam"
   },
   {
     "id": "li-4469703517",
@@ -5841,7 +5841,8 @@
     "payChecked": "2026-12-30",
     "certs": [
       "cisco-ccnp",
-      "cisco-ccie"
+      "cisco-ccie",
+      "juniper-jncie"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -6019,7 +6020,8 @@
       "cisco-ccnp",
       "cisco-ccie",
       "juniper-jncip",
-      "juniper-jncia"
+      "juniper-jncia",
+      "juniper-jncie"
     ],
     "reviewCerts": [],
     "clearance": null,
@@ -6961,6 +6963,7 @@
       "cisco-ccnp",
       "ms-mcsa",
       "lpi-any",
+      "ms-az-800",
       "ceh",
       "comptia-security-plus",
       "oscp"
@@ -7756,7 +7759,8 @@
     "certs": [
       "cisco-ccnp",
       "cisco-ccie",
-      "juniper-jncip"
+      "juniper-jncip",
+      "juniper-jncie"
     ],
     "reviewCerts": [],
     "clearance": null,

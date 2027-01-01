@@ -158,9 +158,23 @@
     }
     return out
   }
+  // The United Arab Emirates' seven emirates, and the towns adverts name
+  // instead. As with Canada, the last one before a result card's badges is the
+  // advert's: "Abu Dhabi Commercial Bank  Dubai, United Arab Emirates" is Dubai.
+  const AE_PLACE = {
+    'abu dhabi': 'Abu Dhabi', 'al ain': 'Abu Dhabi', 'al dhafra': 'Abu Dhabi', ruwais: 'Abu Dhabi', mussafah: 'Abu Dhabi', 'masdar city': 'Abu Dhabi',
+    dubai: 'Dubai', 'jebel ali': 'Dubai', sharjah: 'Sharjah', ajman: 'Ajman', fujairah: 'Fujairah',
+    'ras al khaimah': 'Ras Al Khaimah', 'ras al-khaimah': 'Ras Al Khaimah', 'ras al khaima': 'Ras Al Khaimah',
+    'umm al quwain': 'Umm Al Quwain', 'umm al-quwain': 'Umm Al Quwain',
+  }
+  const AE_RE = new RegExp('\\b(' + Object.keys(AE_PLACE).join('|') + ')\\b', 'gi')
+  const aePlace = (t) => {
+    const m = [...t.matchAll(AE_RE)].pop()
+    return m ? AE_PLACE[m[1].toLowerCase()] : null
+  }
   const BADGES = /\s\((?:On-site|Hybrid|Remote)\)|\sPosted\s|\sViewed\b|\sReposted\s|\s\d+ (?:connections?|school|company)|\sActively|\sPromoted|\sBe an early|\sYou’d be/
   const STATE =
-    country === 'ca' ? /(?!)/ : country === 'nz' ? STATE_NZ : country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : country === 'my' ? STATE_MY : country === 'vn' ? STATE_VN : STATE_AU
+    country === 'ca' || country === 'ae' ? /(?!)/ : country === 'nz' ? STATE_NZ : country === 'th' ? STATE_TH : country === 'mm' ? STATE_MM : country === 'sg' ? /(?!)/ : country === 'my' ? STATE_MY : country === 'vn' ? STATE_VN : STATE_AU
   // A reader that fetched the advert instead of opening it passes the place
   // in `loc`: the page on screen is then a list of results, not the advert.
   const loc = given.loc !== undefined
@@ -192,6 +206,7 @@
   // Canada: from the place a reader passed, cut at a result card's badges; or
   // from the page's own place line. The advert's text is not searched.
   if (country === 'ca') state = caPlace(given.loc !== undefined ? String(given.loc).split(BADGES)[0] : loc)
+  if (country === 'ae') state = aePlace(given.loc !== undefined ? String(given.loc).split(BADGES)[0] : loc)
   if (state && country === 'nz') state = NZ_PLACE[state.toLowerCase().replace('’', "'")] || null
   if (state && country === 'vn') {
     let k = vnKey(state)
@@ -311,7 +326,7 @@
           : '') || null,
     sentences: kept,
     capturedAt: new Date().toISOString().slice(0, 10),
-    harness: 13,
+    harness: 14,
   }
   // The pay line was looked for on this visit, whether or not the advert prints one.
   if (seek || 'salary' in given) row.payChecked = row.capturedAt

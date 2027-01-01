@@ -1832,6 +1832,346 @@
     "jobtopgun-j19102-32": {
       "keep": false,
       "why": "CCTV monitoring for a guarding company; physical security"
+    },
+    "li-4503998919": {
+      "keep": true,
+      "why": "enforces MFA, session and permission controls and feeds the SIEM; in-house security engineering"
+    },
+    "li-4492009250": {
+      "keep": false,
+      "why": "academic teaching post at a university"
+    },
+    "li-4475999362": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "li-4465779492": {
+      "keep": false,
+      "why": "academic research post at a university"
+    },
+    "li-4494140626": {
+      "keep": true,
+      "why": "leads client engagements on key management, HSM and PKI architecture; security consulting"
+    },
+    "li-4498354011": {
+      "keep": false,
+      "why": "CCTV and access control systems integration; physical security"
+    },
+    "li-4503525188": {
+      "keep": true,
+      "why": "post-quantum cryptography discovery and migration engagements for clients; security consulting"
+    },
+    "li-4506682580": {
+      "keep": true,
+      "why": "post-quantum cryptography discovery and migration engagements for clients; security consulting"
+    },
+    "li-4462809623": {
+      "keep": false,
+      "why": "general software engineering on a security or identity product; product engineering, not security practice"
+    },
+    "li-4504756439": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4507549905": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4507548970": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4499879355": {
+      "keep": false,
+      "why": "CCTV, access control and video surveillance systems; physical security"
+    },
+    "li-4469332127": {
+      "keep": false,
+      "why": "ICT, ELV and security systems on construction projects; physical security"
+    },
+    "li-4491086364": {
+      "keep": false,
+      "why": "CCTV, fire alarm and telecommunications design; physical security"
+    },
+    "li-4506146601": {
+      "keep": true,
+      "why": "owns the IT risk register and key risk indicators; technology risk"
+    },
+    "li-4455155510": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455132921": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455151354": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455134619": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455146545": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4503517466": {
+      "keep": true,
+      "why": "post-quantum cryptography discovery and migration engagements for clients; security consulting"
+    },
+    "li-4455137492": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455150365": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455147578": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4503204191": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4504204862": {
+      "keep": false,
+      "why": "guarding company"
+    },
+    "li-4503489546": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4503817191": {
+      "keep": false,
+      "why": "sales"
+    },
+    "li-4455147352": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455145446": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455146371": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455153332": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455146444": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455151537": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4455136651": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4504912363": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4442620265": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4442629010": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4442621228": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4505208533": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4496457621": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4442619247": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4497543731": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4497754090": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4442607872": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4442624122": {
+      "keep": false,
+      "why": "enterprise risk, internal audit and financial controls advisory; not information security"
+    },
+    "li-4501803750": {
+      "keep": false,
+      "why": "lawyer, not security practice"
+    },
+    "li-4448725765": {
+      "keep": false,
+      "why": "general application and solution architecture, not security practice"
+    },
+    "li-4458162922": {
+      "keep": false,
+      "why": "general application and solution architecture, not security practice"
+    },
+    "li-4493691627": {
+      "keep": false,
+      "why": "geopolitical and physical security intelligence, not information security"
+    },
+    "li-4483464970": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4440121423": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4458630980": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4503159569": {
+      "keep": false,
+      "why": "presales or product management"
+    },
+    "li-4478309433": {
+      "keep": false,
+      "why": "insurance broking, not security practice"
+    },
+    "li-4506683501": {
+      "keep": false,
+      "why": "storage, backup and disaster recovery architecture; not information security"
+    },
+    "li-4471162868": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4471165623": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4468787764": {
+      "keep": false,
+      "why": "piecework training AI models, not a security job"
+    },
+    "li-4507328209": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4507326300": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4497533028": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4505585269": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4503650884": {
+      "keep": false,
+      "why": "physical, site or event security, not information security"
+    },
+    "li-4496868483": {
+      "keep": false,
+      "why": "CCTV, alarms and access control with enterprise risk; physical security"
+    },
+    "g42-3590": {
+      "keep": true,
+      "why": "post-quantum cryptography discovery and migration engagements for clients; security consulting"
+    },
+    "help-ag-c7c2b742-fef4-44fc-8407-619374c705dc": {
+      "keep": true,
+      "why": "designs managed security services (SOC, SIEM, MDR) for clients; security architecture"
+    },
+    "help-ag-4e6ab3d0-d0a5-434c-aaf3-071efd5c42db": {
+      "keep": true,
+      "why": "builds SOAR playbooks for security operations; security engineering"
+    },
+    "help-ag-45ae821e-2855-41af-830b-8ef2088ecfd2": {
+      "keep": true,
+      "why": "runs a client's Netskope SSE, CASB and DLP controls; security engineering"
+    },
+    "help-ag-f250c257-3d6b-4485-8957-45ea19663e3a": {
+      "keep": true,
+      "why": "builds SOAR playbooks for security operations; security engineering"
+    },
+    "help-ag-5aa797b3-4044-4ff3-a8f7-62d1ce67e429": {
+      "keep": true,
+      "why": "graduate programme rotating through SOC, GRC and IAM at a security company"
+    },
+    "li-4442753745": {
+      "keep": true,
+      "why": "builds SOAR playbooks for security operations; security engineering"
+    },
+    "li-4438199613": {
+      "keep": true,
+      "why": "builds SOAR playbooks for security operations; security engineering"
+    },
+    "li-4484947514": {
+      "keep": true,
+      "why": "runs a client's Netskope SSE, CASB and DLP controls; security engineering"
+    },
+    "li-4470423283": {
+      "keep": true,
+      "why": "deploys the vendor's security products for customers; security implementation"
+    },
+    "li-4387448864": {
+      "keep": true,
+      "why": "deploys the vendor's security products for customers; security implementation"
+    },
+    "li-4502053633": {
+      "keep": true,
+      "why": "deploys the vendor's security products for customers; security implementation"
+    },
+    "li-4490950192": {
+      "keep": true,
+      "why": "manages access management and privileged access; identity and access management"
+    },
+    "li-4505563993": {
+      "keep": false,
+      "why": "general IT, application and finance-system support with some security duties; not a security role"
+    },
+    "li-4504656481": {
+      "keep": false,
+      "why": "ServiceNow developer building ITSM and GRC modules; platform development, not security practice"
+    },
+    "li-4487233675": {
+      "keep": false,
+      "why": "fraud and financial-crime investigation, not information security"
+    },
+    "li-4442613537": {
+      "keep": false,
+      "why": "business continuity and crisis management, not information security"
+    },
+    "li-4485859059": {
+      "keep": false,
+      "why": "commercial lead for a vendor's security products; does not run security"
+    },
+    "li-4475434159": {
+      "keep": false,
+      "why": "academic teaching post at a university"
     }
   },
   "sameJob": {

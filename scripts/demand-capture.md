@@ -589,6 +589,84 @@ LinkedIn posts the same job once per city, so duplicates are heavy: 738.
   escaped.** The reader decodes them a second time; eight adverts were
   re-read after this was found.
 
+### United Arab Emirates
+
+First hunt 31 December 2026 to 1 January 2027: 391 adverts read, 267 counted.
+Geo id on LinkedIn: 104305776. Emirates are stored by name (`AE_PLACE` in the
+capture script takes the last one named before a result card's badges, so
+"Abu Dhabi Commercial Bank · Dubai" is Dubai).
+
+| source | how | notes |
+|---|---|---|
+| LinkedIn | `/jobs/search-results/?keywords=<role>&geoId=104305776`, the walker, 45 searches | 353 adverts read. The pool is small: "cyber security" repeats after 7 pages, and by the fifth role search almost every card is one already seen. Arabic searches return the same adverts |
+| Help AG | `help-ag.whitecarrot.ai/?page=1..4`, `__ldList()` then `__ldRead()` | 46 vacancies, 32 in the UAE; 28 were already held from LinkedIn. Pages without a JobPosting block are read from their marked parts |
+| G42 group | `careers.g42.ai/global/en/search-results?keywords=<word>&from=<n>`, `__phList()` then `__ldRead()` | Phenom platform; hosts CPX, Core42, Inception and others. 6 security vacancies, all already held |
+
+Checked and found to add nothing LinkedIn did not have: ADNOC (`jobs.adnoc.ae`,
+Phenom), the Technology Innovation Institute (`careers.tii.ae`, Phenom), First
+Abu Dhabi Bank and e& (both Oracle recruiting sites; e&'s is
+`peoplehub.eand.com`). Employer sites are a check on LinkedIn here, not a
+second source: 34 of 38 security adverts on the two that were read were
+already held.
+
+Not used, and why:
+
+- **Bayt**: its terms forbid using any "engine, software, tool, agent" to
+  navigate or search the site, and its robots file closes the job search.
+- **GulfTalent**: robots closes `/jobs/search` to everyone and the whole site
+  to Claude's agents by name.
+- **Dr.Job**: terms forbid robots, crawlers or scripts without permission.
+- **Dubizzle**: terms forbid compiling a collection from the site by any
+  means, manual included.
+- **Foundit Gulf, Indeed**: as in the other countries.
+- **Qureos, Khaleej Times, Glassdoor, Wuzzuf, Akhtaboot, Jobzella, Careerjet,
+  Jooble, Tanqeeb**: robots files close them, wholly or to Claude's agents.
+- **Naukrigulf, Dubai Careers (the Dubai Government portal), the federal
+  FAHR site**: no answer from where this was collected. Not worked around.
+- **Jora**: the UAE site is closed (it answers 410).
+- **Mashreq**: a bot check stands in front of its careers page.
+
+What the UAE needed that no other country had:
+
+- **A nationality rule read from the title.** About one advert in ten is kept
+  for UAE nationals and says so in its title, not its text: "SOC Analyst (UAE
+  National)", "Network and Security Engineer (UAEN only)", "Emirati Talent".
+  A residency rule may now carry a `title` pattern beside its sentence
+  pattern. In the text, "Emirati candidates are encouraged to apply" and
+  "UAE Nationals will be preferred" are not rules; "UAE Nationals with a
+  Family Book only" is.
+- **Pay from the advert's text.** LinkedIn prints no pay line for the UAE and
+  three adverts state a monthly figure in their own words. A country opts in
+  with `pay.inText` (its currency marks); only the figure is kept, never the
+  sentence, and the row is marked `salaryFrom: "text"`. A US-dollar hourly
+  rate on a card is not dirhams and is not counted.
+- **Frameworks**: NESA / UAE Information Assurance, Dubai ISR (DESC), ADHICS,
+  the Central Bank, DFSA / ADGM, the PDPL, and Saudi Arabia's SAMA and NCA,
+  which regional roles name. All are limited to the UAE with `in`.
+- **A second LinkedIn pass for titles that name only a product.** The title
+  gate let "SIEM & EDR Engineer", "XSOAR Specialist", "Senior Netskope
+  Engineer" and "BeyondTrust PAM Engineer" go by unread. A pass over twelve
+  searches with a gate that read only such titles found 14 adverts. The
+  walker's gate and the classifier's field list now include these words
+  (SIEM, EDR, XDR, SOAR, firewall, WAF, DLP, PAM, MSS and the main vendors'
+  names), so a first pass reads them. **The other eight countries were
+  collected with the old gate and have not had this second pass.**
+
+Judged by hand (see `reviewed.json`): piecework training AI models (Begun's
+"Expert Opportunity" adverts, Crewlia, Synthires), university teaching and
+research, CCTV and site security (hotels, an aluminium smelter, construction
+consultancies), KPMG's enterprise-risk and internal-audit GRC adverts (IT
+audit is kept), presales, a cyber-insurance broker, and a storage architect
+whose "data protection" is backup. Rescued: post-quantum cryptography
+consulting at CPX, SOAR and Netskope engineers, a technology risk head.
+
+Running a queue of searches unattended: keep the search words in
+`phk_queue`, store the advance step as `phk_adv` (it logs the finished
+search to `phk_log` and moves to the next) and call it between waits in one
+long batch. A batch whose reply times out still runs to the end; read
+`phk_log` afterwards. Rows stay in the page's storage across navigations,
+so flush every twenty or so, removing only the ids that were copied.
+
 ## Auditing what was counted
 
 `python3 scripts/demand-audit.py <cc>` prints four lists to read by hand and

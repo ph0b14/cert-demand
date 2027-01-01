@@ -173,7 +173,9 @@
       "id": "au",
       "label": "Australia",
       "demonym": "Australian",
-      "zones": ["Australia/"],
+      "zones": [
+        "Australia/"
+      ],
       "status": "live",
       "board": {
         "label": "SEEK “cyber security”",
@@ -200,15 +202,30 @@
         "scanNote": "Every title on these result pages was read and judged before any advert was opened. The spread is what sets the plausible size of the real pool."
       },
       "areas": "states",
-      "pay": { "period": "year", "symbol": "A$", "min": 30000, "max": 800000, "not": "USD|US\\$|CA\\$|CAD|NZD|NZ\\$|SGD|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
+      "pay": {
+        "period": "year",
+        "symbol": "A$",
+        "min": 30000,
+        "max": 800000,
+        "not": "USD|US\\$|CA\\$|CAD|NZD|NZ\\$|SGD|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)"
+      },
       "frameworkNote": "Essential Eight, the ISM, the PSPF and the SOCI Act are Australian government instruments; adverts in other countries rarely name them."
     },
     {
       "id": "nz",
-      "pay": { "period": "year", "symbol": "NZ$", "min": 30000, "max": 600000, "not": "USD|US\\$|AUD|A\\$|AU\\$|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
+      "pay": {
+        "period": "year",
+        "symbol": "NZ$",
+        "min": 30000,
+        "max": 600000,
+        "not": "USD|US\\$|AUD|A\\$|AU\\$|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)"
+      },
       "label": "New Zealand",
       "demonym": "New Zealand",
-      "zones": ["Pacific/Auckland", "Pacific/Chatham"],
+      "zones": [
+        "Pacific/Auckland",
+        "Pacific/Chatham"
+      ],
       "status": "live",
       "board": {
         "label": "SEEK “cyber security”",
@@ -235,10 +252,29 @@
     },
     {
       "id": "ca",
-      "pay": { "period": "year", "symbol": "C$", "min": 30000, "max": 800000, "not": "USD|US\\$|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
+      "pay": {
+        "period": "year",
+        "symbol": "C$",
+        "min": 30000,
+        "max": 800000,
+        "not": "USD|US\\$|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)"
+      },
       "label": "Canada",
       "demonym": "Canadian",
-      "zones": ["America/Toronto", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/St_Johns", "America/Regina", "America/Montreal", "America/Moncton", "America/Whitehorse", "America/Yellowknife", "America/Iqaluit"],
+      "zones": [
+        "America/Toronto",
+        "America/Vancouver",
+        "America/Edmonton",
+        "America/Winnipeg",
+        "America/Halifax",
+        "America/St_Johns",
+        "America/Regina",
+        "America/Montreal",
+        "America/Moncton",
+        "America/Whitehorse",
+        "America/Yellowknife",
+        "America/Iqaluit"
+      ],
       "status": "live",
       "board": {
         "label": "CareerBeacon “cyber security”",
@@ -271,10 +307,18 @@
     },
     {
       "id": "sg",
-      "pay": { "period": "month", "symbol": "S$", "min": 1500, "max": 60000, "not": "USD|US\\$|AUD|A\\$|MYR|\\bRM ?\\d|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)" },
+      "pay": {
+        "period": "month",
+        "symbol": "S$",
+        "min": 1500,
+        "max": 60000,
+        "not": "USD|US\\$|AUD|A\\$|MYR|\\bRM ?\\d|GBP|EUR|[£€]|^\\$[\\d.,]+K?/(?:yr|hr|mo|wk)"
+      },
       "label": "Singapore",
       "demonym": "Singaporean",
-      "zones": ["Asia/Singapore"],
+      "zones": [
+        "Asia/Singapore"
+      ],
       "status": "live",
       "board": {
         "label": "JobStreet “cyber security”",
@@ -306,10 +350,20 @@
     },
     {
       "id": "my",
-      "pay": { "period": "month", "symbol": "RM", "min": 1500, "max": 80000, "dots": true, "not": "USD|US\\$|SGD|S\\$|AUD|GBP|EUR|[£€]" },
+      "pay": {
+        "period": "month",
+        "symbol": "RM",
+        "min": 1500,
+        "max": 80000,
+        "dots": true,
+        "not": "USD|US\\$|SGD|S\\$|AUD|GBP|EUR|[£€]"
+      },
       "label": "Malaysia",
       "demonym": "Malaysian",
-      "zones": ["Asia/Kuala_Lumpur", "Asia/Kuching"],
+      "zones": [
+        "Asia/Kuala_Lumpur",
+        "Asia/Kuching"
+      ],
       "status": "live",
       "board": {
         "label": "JobStreet “cyber security”",
@@ -331,10 +385,20 @@
     },
     {
       "id": "vn",
-      "pay": { "period": "month", "symbol": "₫", "min": 3000000, "max": 400000000, "dots": true, "not": "USD|US\\$|\\$|SGD|EUR|JPY|[£€¥]" },
+      "pay": {
+        "period": "month",
+        "symbol": "₫",
+        "min": 3000000,
+        "max": 400000000,
+        "dots": true,
+        "not": "USD|US\\$|\\$|SGD|EUR|JPY|[£€¥]"
+      },
       "label": "Vietnam",
       "demonym": "Vietnamese",
-      "zones": ["Asia/Ho_Chi_Minh", "Asia/Saigon"],
+      "zones": [
+        "Asia/Ho_Chi_Minh",
+        "Asia/Saigon"
+      ],
       "status": "live",
       "board": {
         "label": "TopCV “cyber security”",
@@ -372,10 +436,18 @@
     },
     {
       "id": "th",
-      "pay": { "period": "month", "symbol": "฿", "min": 9000, "max": 600000, "not": "USD|US\\$|SGD|GBP|EUR|[£€$]" },
+      "pay": {
+        "period": "month",
+        "symbol": "฿",
+        "min": 9000,
+        "max": 600000,
+        "not": "USD|US\\$|SGD|GBP|EUR|[£€$]"
+      },
       "label": "Thailand",
       "demonym": "Thai",
-      "zones": ["Asia/Bangkok"],
+      "zones": [
+        "Asia/Bangkok"
+      ],
       "status": "live",
       "board": {
         "label": "JobsDB “cyber security”",
@@ -393,7 +465,10 @@
       "id": "mm",
       "label": "Myanmar",
       "demonym": "Myanmar",
-      "zones": ["Asia/Yangon", "Asia/Rangoon"],
+      "zones": [
+        "Asia/Yangon",
+        "Asia/Rangoon"
+      ],
       "status": "live",
       "board": {
         "label": "JobNet “security”",
@@ -416,6 +491,56 @@
       },
       "note": "Myanmar’s security job market is small, and some employers advertise only as pictures on Facebook, which are not read. Counted here: JobNet, LinkedIn and employers’ own hiring pages. One JobNet advert that closed in July 2026 is included, with its dates.",
       "areas": "regions"
+    },
+    {
+      "id": "ae",
+      "pay": {
+        "period": "month",
+        "symbol": "AED ",
+        "min": 2000,
+        "max": 250000,
+        "not": "USD|US\\$|\\$|SAR|QAR|GBP|EUR|INR|[£€₹]",
+        "inText": "AED|Dhs?\\.?|dirhams?"
+      },
+      "label": "United Arab Emirates",
+      "inName": "the United Arab Emirates",
+      "demonym": "UAE",
+      "zones": [
+        "Asia/Dubai"
+      ],
+      "status": "live",
+      "areas": "emirates",
+      "board": {
+        "label": "LinkedIn “cyber security”",
+        "listed": 375,
+        "on": "2026-12-31",
+        "note": "Result cards LinkedIn returned for the words before it began repeating them; it shows no total. Every title is judged before an advert is read.",
+        "scans": [
+          {
+            "page": "LinkedIn United Arab Emirates, 45 keyword searches in English and Arabic",
+            "titles": 7999,
+            "practitioner": 337
+          },
+          {
+            "page": "LinkedIn again for titles that name only a security product (SIEM, firewall, PAM), 12 searches",
+            "titles": 1803,
+            "practitioner": 14
+          },
+          {
+            "page": "Help AG’s own vacancies",
+            "titles": 46,
+            "practitioner": 32
+          },
+          {
+            "page": "G42 group careers (CPX, Core42, Inception and others), 8 keyword searches",
+            "titles": 33,
+            "practitioner": 6
+          }
+        ],
+        "scanNote": "Titles are result cards, so one advert met in several searches is counted each time it appeared. Every title was judged before any advert was opened. LinkedIn was walked role by role until searches returned nothing new. The careers sites of Help AG and the G42 group were read to test LinkedIn’s coverage: 34 of their 38 security adverts were already held. ADNOC, the Technology Innovation Institute, First Abu Dhabi Bank and e& listed no security vacancy that LinkedIn did not."
+      },
+      "frameworkNote": "NESA is the name adverts still use for the UAE Information Assurance standards, now issued by the Cyber Security Council; ISR is the Dubai Government’s Information Security Regulation, from the Dubai Electronic Security Center (DESC); ADHICS is Abu Dhabi’s health-sector security standard; the Central Bank of the UAE, and the DFSA and FSRA in the two financial free zones, regulate finance; the PDPL is the federal personal data protection law. Adverts for regional roles also name Saudi Arabia’s SAMA framework and NCA controls.",
+      "note": "Counted here: LinkedIn, plus the careers sites of Help AG and the G42 group. The country’s large boards are not used: Bayt, Dubizzle and Dr.Job forbid automated reading in their terms, GulfTalent’s robots file closes its search to it, Foundit and Indeed are not used for the same reasons as elsewhere, and Naukrigulf and the Dubai Government’s jobs portal could not be reached from where this was collected. The sample is therefore smaller than the market. About one advert in ten is kept for UAE nationals, usually said in the title (“UAE National”, “UAEN”, “Emirati”). Almost no advert prints pay; the few figures come from the advert’s own text and are monthly, in dirhams. Nearly all adverts are in Dubai or Abu Dhabi."
     }
   ]
 }
